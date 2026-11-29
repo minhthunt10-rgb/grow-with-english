@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập miễn phí – Ms. Minh Thư</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--g-dark:#3F6E2A;--g:#5A923F;--g-soft:#EAF3E2;--o:#E8742F;--o-soft:#FDE5D3;--cream:#FFFBF2;--ink:#2F3B2A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Be Vietnam Pro",sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+  header{background:linear-gradient(115deg,var(--g-dark),var(--g));color:#fff;text-align:center;padding:22px 16px 26px;border-bottom:5px solid var(--o)}
+  header img{width:68px;height:68px;border-radius:50%;border:3px solid #fff;background:var(--cream);object-fit:cover}
+  header h1{font-family:Lora,serif;font-size:22px;margin-top:8px}
+  header p{color:#FFE3C2;font-size:14px;margin-top:4px}
+  main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+  .intro{text-align:center;font-size:15px;line-height:1.55;margin-bottom:18px}
+  .intro b{color:var(--g-dark)}
+  .k{background:#fff;border:2px solid var(--g);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:4px 4px 0 var(--g-soft)}
+  .k h2{font-family:Lora,serif;color:var(--g-dark);font-size:19px}
+  .k small{display:block;color:#6b7563;font-size:13px;margin:2px 0 10px}
+  .k .b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .k a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:11px 8px;border-radius:11px;color:#fff;background:var(--g)}
+  .k a.np{background:var(--o)}
+  .k a span{display:block;font-weight:500;font-size:12px;opacity:.9}
+  .cta{margin-top:22px;text-align:center;background:#fff;border:2px dashed var(--o);border-radius:16px;padding:16px;font-size:14.5px;line-height:1.55}
+  .cta b{color:var(--o);font-size:18px}
+</style>
+</head>
+<body>
+<header>
+  <img src="../logo.png" alt="">
+  <h1>Bài tập miễn phí</h1>
+  <p>Tiếng Anh Ms. Minh Thư · Grow with English</p>
+</header>
+<main>
+  <p class="intro">Em chọn <b>khối lớp</b> của mình và làm thử<br><b>1 bài từ vựng</b> (có phát âm) và <b>1 bài ngữ pháp</b>. Chấm điểm ngay!</p>
+  <div id="list"></div>
+  <div class="cta">Muốn luyện đủ bài theo từng Unit cùng Ms?<br>Nhắn Zalo <b>0966.101.957</b></div>
+</main>
+<script src="data.js"></script>
+<script>
+  var h = '';
+  for (var k = 6; k <= 12; k++) {
+    var d = window.FREE[k];
+    h += '<div class="k"><h2>Khối ' + k + '</h2><small>' + d.unit + '</small><div class="b">' +
+      '<a href="bai.html?k=' + k + '&t=tv">📚 Từ vựng<span>' + d.words.length + ' từ · có phát âm</span></a>' +
+      '<a class="np" href="bai.html?k=' + k + '&t=np">✏️ Ngữ pháp<span>' + d.gram.title + '</span></a></div></div>';
+  }
+  document.getElementById('list').innerHTML = h;
+</script>
+</body>
+</html>

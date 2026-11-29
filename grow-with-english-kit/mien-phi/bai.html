@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập miễn phí – Ms. Minh Thư</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--g-dark:#3F6E2A;--g:#5A923F;--g-mid:#8DBB72;--g-soft:#EAF3E2;--o:#E8742F;--o-mid:#F4A774;--o-soft:#FDE5D3;--cream:#FFFBF2;--ink:#2F3B2A;--bad:#C8463B;--bad-soft:#FBE3E0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Be Vietnam Pro",sans-serif;background:var(--cream);color:var(--ink);font-size:16px}
+  header{background:linear-gradient(115deg,var(--g-dark),var(--g));color:#fff;padding:12px 16px;border-bottom:4px solid var(--o);position:sticky;top:0;z-index:5}
+  .hd{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .hd a{color:#fff;text-decoration:none;font-size:22px;line-height:1}
+  .hd div{flex:1;min-width:0}
+  .hd h1{font-family:Lora,serif;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hd p{font-size:12.5px;color:#FFE3C2}
+  .sc{background:#fff;color:var(--o);font-weight:700;border-radius:20px;padding:4px 11px;font-size:14px;white-space:nowrap}
+  main{max-width:640px;margin:0 auto;padding:16px 16px 50px}
+  h2{font-family:Lora,serif;color:var(--g-dark);font-size:19px;margin:22px 0 4px}
+  h2:first-child{margin-top:4px}
+  .lead{font-size:14px;color:#6b7563;margin-bottom:10px}
+  /* thẻ từ */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .wc{background:#fff;border:2px solid var(--g-mid);border-radius:14px;padding:10px 11px;position:relative}
+  .wc .em{font-size:30px;line-height:1}
+  .wc b{display:block;font-size:16.5px;color:var(--g-dark);margin-top:4px;padding-right:34px}
+  .wc .ip{font-size:13px;color:#6b7563}
+  .wc .vi{font-size:14px;margin-top:3px}
+  .wc .vi i{color:var(--o);font-style:normal;font-weight:600;font-size:12px}
+  .spk{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:none;background:var(--o);color:#fff;font-size:17px;cursor:pointer}
+  .spk:active{transform:scale(.92)}
+  /* câu hỏi */
+  .q{background:#fff;border:2px solid var(--g-soft);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+  .q.ok{border-color:var(--g-mid)} .q.no{border-color:#E9A59E}
+  .qt{font-weight:600;line-height:1.5;margin-bottom:9px}
+  .qt .n{display:inline-block;min-width:24px;height:24px;border-radius:7px;background:var(--g);color:#fff;text-align:center;font-size:13px;line-height:24px;margin-right:6px}
+  .play{border:none;background:var(--o);color:#fff;border-radius:10px;padding:8px 14px;font:600 15px "Be Vietnam Pro";cursor:pointer}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opts.one{grid-template-columns:1fr}
+  .opt{border:2px solid var(--g-soft);background:#fff;border-radius:10px;padding:9px 10px;font:500 15px "Be Vietnam Pro";color:var(--ink);text-align:left;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--g-mid)}
+  .opt.ok{background:var(--g-soft);border-color:var(--g);font-weight:700;color:var(--g-dark)}
+  .opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .opt:disabled{cursor:default}
+  .fl{display:flex;gap:8px}
+  .fl input{flex:1;min-width:0;border:2px solid var(--g-mid);border-radius:10px;padding:9px 10px;font:500 16px "Be Vietnam Pro"}
+  .fl input.ok{border-color:var(--g);background:var(--g-soft)} .fl input.no{border-color:var(--bad);background:var(--bad-soft)}
+  .fl button{border:none;background:var(--g);color:#fff;border-radius:10px;padding:0 14px;font:700 15px "Be Vietnam Pro";cursor:pointer}
+  .ex{margin-top:8px;font-size:14px;line-height:1.5;padding:7px 10px;border-radius:9px;background:var(--g-soft)}
+  .q.no .ex{background:var(--bad-soft)}
+  .ex .tr{display:block;color:#6b7563;font-style:italic}
+  .th{background:#fff;border:2px solid var(--o);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.6}
+  .th p+p{margin-top:6px}
+  .th b{color:var(--g-dark)} .th i{color:var(--o);font-style:normal;font-weight:600}
+  .res{margin-top:24px;background:#fff;border:2px solid var(--o);border-radius:16px;padding:18px;text-align:center}
+  .res .big{font:700 34px Lora,serif;color:var(--o)}
+  .res p{line-height:1.55;margin-top:6px}
+  .res .zl{display:inline-block;margin-top:12px;background:var(--g-dark);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 18px}
+  .res .again{display:block;margin:10px auto 0;border:none;background:none;color:var(--g-dark);font:600 14px "Be Vietnam Pro";text-decoration:underline;cursor:pointer}
+  @media (max-width:380px){.cards,.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <a href="./" aria-label="Chọn khối khác">‹</a>
+  <div><h1 id="ti"></h1><p id="su"></p></div>
+  <span class="sc" id="sc">0/0</span>
+</div></header>
+<main id="m"></main>
+<script src="data.js"></script>
+<script>
+var P = new URLSearchParams(location.search), K = +P.get('k') || 6, T = P.get('t') === 'np' ? 'np' : 'tv';
+var D = window.FREE[K] || window.FREE[6], M = document.getElementById('m');
+var total = 0, done = 0, right = 0;
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function norm(s){ return String(s).toLowerCase().replace(/[’']/g,"'").replace(/[\/,.!?]/g,' ').replace(/\s+/g,' ').trim(); }
+function shuf(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function blank(s){ return esc(s).replace('___', '<span style="color:var(--o);font-weight:700">_____</span>'); }
+
+/* phát âm */
+var VOICE = null;
+function pickVoice(){ var v = speechSynthesis.getVoices(); VOICE = v.filter(function(x){ return /^en-GB/.test(x.lang); })[0] || v.filter(function(x){ return /^en/.test(x.lang); })[0] || null; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(t){
+  if (!('speechSynthesis' in window)) { alert('Máy của em chưa hỗ trợ phát âm. Em thử mở bằng Chrome hoặc Safari nhé.'); return; }
+  speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = VOICE ? VOICE.lang : 'en-GB'; if (VOICE) u.voice = VOICE; u.rate = .85; speechSynthesis.speak(u);
+}
+
+function upd(){
+  document.getElementById('sc').textContent = right + '/' + total;
+  if (done === total) {
+    var pct = Math.round(right * 100 / total), msg = pct >= 90 ? 'Xuất sắc! Em nắm bài rất chắc 🎉' : pct >= 70 ? 'Tốt lắm! Em xem lại vài câu sai nhé 👍' : 'Em cố lên! Đọc lại phần giải thích rồi làm lại nhé 💪';
+    var r = document.createElement('div'); r.className = 'res';
+    r.innerHTML = '<div class="big">' + right + ' / ' + total + '</div><p><b>' + msg + '</b></p>' +
+      '<p>Đây là bài làm thử miễn phí. Muốn luyện đủ bài theo từng Unit, có Ms chấm chữa và báo kết quả cho ba mẹ, em nhắn Zalo Ms nhé!</p>' +
+      '<a class="zl" href="https://zalo.me/0966101957">Zalo Ms. Minh Thư · 0966.101.957</a>' +
+      '<button class="again" onclick="location.reload()">Làm lại bài này</button>' +
+      '<button class="again" onclick="location.href=\'bai.html?k=' + K + '&t=' + (T === 'tv' ? 'np' : 'tv') + '\'">Sang bài ' + (T === 'tv' ? 'ngữ pháp' : 'từ vựng') + ' khối ' + K + ' →</button>';
+    M.appendChild(r); r.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+function mark(box, ok, ex){
+  done++; if (ok) right++; box.classList.add(ok ? 'ok' : 'no');
+  var e = document.createElement('div'); e.className = 'ex'; e.innerHTML = (ok ? '✅ ' : '❌ ') + ex; box.appendChild(e); upd();
+}
+/* câu trắc nghiệm */
+function mcq(n, head, opts, k, ex, one){
+  total++;
+  var box = document.createElement('div'); box.className = 'q';
+  box.innerHTML = '<div class="qt"><span class="n">' + n + '</span>' + head + '</div><div class="opts' + (one ? ' one' : '') + '"></div>';
+  var wrap = box.querySelector('.opts');
+  opts.forEach(function(o, i){
+    var b = document.createElement('button'); b.className = 'opt'; b.textContent = o;
+    b.onclick = function(){
+      var bs = wrap.querySelectorAll('.opt'); bs.forEach(function(x){ x.disabled = true; });
+      bs[k].classList.add('ok'); if (i !== k) b.classList.add('no');
+      mark(box, i === k, i === k ? ex : 'Đáp án đúng: <b>' + esc(opts[k]) + '</b>. ' + ex);
+    };
+    wrap.appendChild(b);
+  });
+  return box;
+}
+function fill(n, head, ans, ex){
+  total++;
+  var box = document.createElement('div'); box.className = 'q';
+  box.innerHTML = '<div class="qt"><span class="n">' + n + '</span>' + head + '</div><div class="fl"><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án"><button>Kiểm tra</button></div>';
+  var inp = box.querySelector('input'), bt = box.querySelector('button');
+  function chk(){
+    if (!inp.value.trim()) { inp.focus(); return; }
+    var ok = ans.some(function(a){ return norm(a) === norm(inp.value); });
+    inp.disabled = bt.disabled = true; inp.classList.add(ok ? 'ok' : 'no');
+    mark(box, ok, ok ? ex : 'Đáp án đúng: <b>' + esc(ans[0].replace(' / ', ' … ')) + '</b>. ' + ex);
+  }
+  bt.onclick = chk; inp.onkeydown = function(e){ if (e.key === 'Enter') chk(); };
+  return box;
+}
+function sec(t, lead){ var h = document.createElement('h2'); h.textContent = t; M.appendChild(h); if (lead) { var p = document.createElement('p'); p.className = 'lead'; p.textContent = lead; M.appendChild(p); } }
+
+document.getElementById('ti').textContent = 'Khối ' + K + ' · ' + (T === 'tv' ? 'Từ vựng' : 'Ngữ pháp');
+document.getElementById('su').textContent = D.unit + (T === 'np' ? ' · ' + D.gram.title : '');
+document.title = 'Khối ' + K + ' ' + (T === 'tv' ? 'Từ vựng' : 'Ngữ pháp') + ' – Ms. Minh Thư';
+
+if (T === 'tv') {
+  var W = D.words;
+  sec('📚 Học từ mới', 'Bấm 🔊 để nghe phát âm. Học xong thì làm 3 bài bên dưới nhé.');
+  var c = document.createElement('div'); c.className = 'cards';
+  W.forEach(function(w, i){
+    var d = document.createElement('div'); d.className = 'wc';
+    d.innerHTML = '<div class="em">' + w.e + '</div><b>' + esc(w.w) + '</b><div class="ip">' + esc(w.p) + '</div><div class="vi"><i>(' + esc(w.c) + ')</i> ' + esc(w.v) + '</div><button class="spk" aria-label="Nghe">🔊</button>';
+    d.querySelector('.spk').onclick = function(){ say(w.w); };
+    c.appendChild(d);
+  });
+  M.appendChild(c);
+
+  function choices(i, f){ var o = shuf(W.filter(function(_, j){ return j !== i; })).slice(0, 3).concat([W[i]]); o = shuf(o); return {o: o.map(f), k: o.indexOf(W[i])}; }
+  var n = 0;
+  sec('🎧 Bài 1 · Nghe và chọn từ', 'Bấm nút nghe, rồi chọn từ em nghe được.');
+  shuf(W.map(function(_, i){ return i; })).forEach(function(i){
+    var ch = choices(i, function(w){ return w.w; });
+    var b = mcq(++n, '<button class="play">🔊 Nghe</button>', ch.o, ch.k, '<b>' + esc(W[i].w) + '</b> ' + esc(W[i].p) + ': ' + esc(W[i].v));
+    b.querySelector('.play').onclick = function(){ say(W[i].w); };
+    M.appendChild(b);
+  });
+  sec('💡 Bài 2 · Chọn nghĩa đúng');
+  shuf(W.map(function(_, i){ return i; })).forEach(function(i){
+    var ch = choices(i, function(w){ return w.v; });
+    M.appendChild(mcq(++n, esc(W[i].e + ' ' + W[i].w) + ' <span style="color:#6b7563;font-weight:500">' + esc(W[i].p) + '</span>', ch.o, ch.k, '<b>' + esc(W[i].w) + '</b> nghĩa là “' + esc(W[i].v) + '”.', true));
+  });
+  sec('✍️ Bài 3 · Chọn từ điền vào câu');
+  shuf(W.map(function(_, i){ return i; })).forEach(function(i){
+    var ch = choices(i, function(w){ return w.w; });
+    var b = mcq(++n, blank(W[i].s), ch.o, ch.k, esc(W[i].s.replace('___', W[i].w)) + '<span class="tr">' + esc(W[i].sv) + '</span>');
+    M.appendChild(b);
+  });
+} else {
+  var G = D.gram;
+  sec('📌 Ghi nhớ: ' + G.title);
+  var t = document.createElement('div'); t.className = 'th'; t.innerHTML = G.th; M.appendChild(t);
+  sec('✏️ Luyện tập', 'Câu có ngoặc: viết dạng đúng của từ. Câu có lựa chọn: bấm đáp án đúng.');
+  G.q.forEach(function(q, i){
+    M.appendChild(q.t === 'mcq' ? mcq(i + 1, blank(q.q), q.o, q.k, esc(q.e)) : fill(i + 1, blank(q.q), q.a, esc(q.e)));
+  });
+}
+upd();
+</script>
+</body>
+</html>
