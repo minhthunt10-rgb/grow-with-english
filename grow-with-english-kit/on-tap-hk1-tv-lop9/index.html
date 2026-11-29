@@ -302,7 +302,7 @@ if(!DN){
   $('list').innerHTML = lh + '</div>';
 } else {
   $('ttl').textContent = 'Ôn tập cuối HKI – Từ vựng · Đề ' + DN;
-  $('rule').innerHTML = 'Làm đủ ' + ALL.length + ' câu mới nộp được. Lần nộp đầu tiên được gửi cho cô; sau đó em có thể bấm <b>Làm lại để ôn</b>.';
+  $('rule').innerHTML = 'Làm đủ các phần mới nộp được. Lần nộp đầu tiên được gửi cho cô; sau đó em có thể bấm <b>Làm lại để ôn</b>.';
   load(); loadWho(); render();
   if(S.first !== undefined && !S.sent && !S.review && $('sName').value.trim()) send();
 }
