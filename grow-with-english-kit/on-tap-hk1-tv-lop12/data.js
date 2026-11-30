@@ -125,3 +125,262 @@ parts:[
 ]}
 ]}
 ];
+
+
+/* ===== ĐỀ 2 và ĐỀ 3 (tên tab, hướng dẫn lấy theo Đề 1) ===== */
+(function(){
+var B = window.DE[0].parts;
+function S(i, it){ var p = B[i]; return {tab:p.tab, t:p.t, k:p.k, say:p.say, lead:p.lead, items:it}; }
+function M(q, o, k, e, v){ return {t:'mcq', q:q, o:o, k:k, e:e, v:v}; }
+function A(o, k, e){ return {t:'mcq', q:'', o:o, k:k, e:e}; }
+function R(pass, o, k, e, v){ var r = M('', o, k, e, v); if(pass) r.pass = pass; return r; }
+function F(q, a, e, v, h){ var r = {t:'fill', q:q, a:a, e:e, v:v}; if(h) r.h = h; return r; }
+function W(q, h, a, e){ return F(q, a, e, undefined, h); }
+function V(w, p, a, e){ return {t:'vi', w:w, p:p, a:a, e:e}; }
+window.DE.push(
+{ // ĐỀ 2
+parts:[
+S(0,[
+ A(['w[a]ste','p[a]ckaging','r[a]pid','f[a]ctory'], 0, 'waste /weɪst/ – "a" đọc /eɪ/; packaging, rapid, factory – đọc /æ/.'),
+ A(['c[o]mpost','c[o]ntainer','c[o]ntaminate','c[o]llect'], 0, 'compost /ˈkɒmpɒst/ – "o" đọc /ɒ/; container, contaminate, collect – đọc /ə/.'),
+ A(['r[u]ral','r[u]bbish','c[u]stomer','s[u]n'], 0, 'rural /ˈrʊərəl/ – "u" đọc /ʊə/; rubbish, customer, sun – đọc /ʌ/.'),
+ A(['m[i]grate','c[i]tizen','l[i]festyle','h[i]gh-rise'], 1, 'citizen /ˈsɪtɪzn/ – "i" đọc /ɪ/; migrate, lifestyle, high-rise – đọc /aɪ/.'),
+ A(['recycl[ed]','reus[ed]','sort[ed]','clean[ed]'], 2, 'sorted /ˈsɔːtɪd/ – "ed" đọc /ɪd/; recycled, reused, cleaned – đọc /d/.'),
+ A(['[w]age','[w]ork','[w]rite','[w]orker'], 2, 'write /raɪt/ – "w" câm; wage, work, worker – "w" đọc /w/.'),
+ A(['pr[o]motion','pr[o]duct','c[o]lleague','c[o]ffee'], 0, 'promotion /prəˈməʊʃn/ – "o" đọc /ə/; product, colleague, coffee – đọc /ɒ/.'),
+ A(['[ch]emical','[ch]aracter','[ch]allenging','te[ch]nical'], 2, 'challenging /ˈtʃælɪndʒɪŋ/ – "ch" đọc /tʃ/; chemical, character, technical – đọc /k/.')
+]),
+S(1,[
+ A(['plastic','recycle','compost','product'], 1, 'recycle /ˌriːˈsaɪkl/ nhấn âm 2; plastic, compost, product nhấn âm 1.'),
+ A(['container','environment','organic','vegetable'], 3, 'vegetable /ˈvedʒtəbl/ nhấn âm 1; container, environment, organic nhấn âm 2.'),
+ A(['urban','city','migrate','expand'], 3, 'expand /ɪkˈspænd/ nhấn âm 2; urban, city, migrate nhấn âm 1.'),
+ A(['population','opportunity','urbanisation','unemployment'], 2, 'urbanisation /ˌɜːbənaɪˈzeɪʃn/ nhấn âm 4; population, opportunity, unemployment nhấn âm 3.'),
+ A(['salary','manager','employee','interview'], 2, 'employee /ɪmˌplɔɪˈiː/ nhấn âm 3; salary, manager, interview nhấn âm 1.'),
+ A(['career','colleague','office','pressure'], 0, 'career /kəˈrɪə/ nhấn âm 2; colleague, office, pressure nhấn âm 1.'),
+ A(['apply','require','succeed','offer'], 3, 'offer /ˈɒfə/ nhấn âm 1; apply, require, succeed nhấn âm 2.'),
+ A(['industrial','economic','residential','scientific'], 0, 'industrial /ɪnˈdʌstriəl/ nhấn âm 2; economic, residential, scientific nhấn âm 3.'),
+]),
+S(2,[
+ M('Put food waste in the ___ bin so it can become fertiliser.', ['compost','plastic','glass','metal'], 0, 'compost bin: thùng ủ phân hữu cơ.', 'Bỏ rác thực phẩm vào thùng ủ phân để nó thành phân bón.'),
+ M('Bring your own ___ bag when you go shopping.', ['single-use','reusable','disposable','plastic'], 1, 'reusable bag: túi dùng nhiều lần.', 'Hãy mang túi dùng nhiều lần khi đi mua sắm.'),
+ M('Turning off the lights when you leave a room helps ___ energy.', ['waste','use','save','spend'], 2, 'save energy: tiết kiệm năng lượng.', 'Tắt đèn khi rời phòng giúp tiết kiệm năng lượng.'),
+ M('Chemicals from factories can ___ rivers and lakes.', ['clean','protect','recycle','contaminate'], 3, 'contaminate: làm ô nhiễm.', 'Hóa chất từ nhà máy có thể làm ô nhiễm sông hồ.'),
+ M('Too much rubbish is sent to ___ every day.', ['landfills','gardens','parks','markets'], 0, 'landfill: bãi chôn lấp rác.', 'Mỗi ngày có quá nhiều rác bị đưa đến bãi chôn lấp.'),
+ M('Many farmers moved to the city because there were few jobs in ___ areas.', ['urban','rural','industrial','residential'], 1, 'rural areas: vùng nông thôn.', 'Nhiều nông dân chuyển lên thành phố vì ở nông thôn ít việc làm.'),
+ M('New ___ buildings are being built for people who move to the city.', ['agricultural','rural','residential','natural'], 2, 'residential buildings: tòa nhà dân cư.', 'Nhiều tòa nhà dân cư mới đang được xây cho người chuyển đến thành phố.'),
+ M('Poor ___ in slums can cause many diseases.', ['leisure','density','statistics','sanitation'], 3, 'sanitation: điều kiện vệ sinh.', 'Điều kiện vệ sinh kém ở khu ổ chuột có thể gây nhiều bệnh.'),
+ M('The city has ___ quickly over the last twenty years.', ['expanded','migrated','reduced','decomposed'], 0, 'expand: mở rộng.', 'Thành phố đã mở rộng nhanh chóng trong hai mươi năm qua.'),
+ M('People in cities have better access to health care and ___.', ['farming','education','pollution','congestion'], 1, 'access to education: tiếp cận giáo dục.', 'Người dân thành phố được tiếp cận y tế và giáo dục tốt hơn.'),
+ M('Many people live in ___ apartments in the city centre.', ['rural','wide','high-rise','country'], 2, 'high-rise apartments: căn hộ cao tầng.', 'Nhiều người sống trong căn hộ cao tầng ở trung tâm.'),
+ M('She sent her CV to apply ___ the job.', ['to','with','in','for'], 3, 'apply for a job: ứng tuyển công việc.', 'Cô ấy gửi CV để ứng tuyển công việc đó.'),
+ M('He was very nervous before the job ___.', ['interview','salary','colleague','career'], 0, 'job interview: buổi phỏng vấn xin việc.', 'Anh ấy rất lo lắng trước buổi phỏng vấn xin việc.'),
+ M('My ___ are friendly and always help me at work.', ['customers','colleagues','employers','candidates'], 1, 'colleagues: đồng nghiệp (giúp mình ở chỗ làm).', 'Đồng nghiệp của tôi thân thiện và luôn giúp tôi trong công việc.'),
+ M('A ___ job lets you work only a few hours a day.', ['full-time','nine-to-five','part-time','overtime'], 2, 'part-time job: việc bán thời gian.', 'Công việc bán thời gian cho phép bạn chỉ làm vài giờ mỗi ngày.'),
+ M('Doctors and pilots often work under a lot of ___.', ['bonus','leisure','wage','pressure'], 3, 'work under pressure: làm việc dưới áp lực.', 'Bác sĩ và phi công thường làm việc dưới nhiều áp lực.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) We should [cut down on] the use of plastic.', ['reduce','increase','recycle','continue'], 0, 'cut down on = reduce: cắt giảm.', 'Chúng ta nên cắt giảm việc dùng đồ nhựa.'),
+ M('(TRÁI nghĩa) This bag is made of [harmful] materials.', ['dangerous','harmless','toxic','plastic'], 1, 'harmful (có hại) ≠ harmless (vô hại).', 'Chiếc túi này làm từ vật liệu có hại.'),
+ M('(ĐỒNG nghĩa) Plastic waste is a big [problem] for the environment.', ['solution','benefit','issue','advantage'], 2, 'problem = issue: vấn đề.', 'Rác thải nhựa là một vấn đề lớn với môi trường.'),
+ M('(TRÁI nghĩa) Unemployment in the city has [increased] recently.', ['grown','risen','doubled','decreased'], 3, 'increase (tăng) ≠ decrease (giảm).', 'Tỉ lệ thất nghiệp ở thành phố gần đây đã tăng.'),
+ M('(ĐỒNG nghĩa) The city has a lot of [modern] buildings.', ['up-to-date','old','traditional','historic'], 0, 'modern = up-to-date: hiện đại.', 'Thành phố có nhiều tòa nhà hiện đại.'),
+ M('(TRÁI nghĩa) Life in the countryside is often [peaceful].', ['quiet','noisy','calm','relaxing'], 1, 'peaceful (yên bình) ≠ noisy (ồn ào).', 'Cuộc sống ở nông thôn thường yên bình.'),
+ M('(ĐỒNG nghĩa) He was [employed] as a manager last year.', ['fired','retired','hired','trained'], 2, 'employ = hire: thuê, tuyển dụng.', 'Năm ngoái anh ấy được tuyển làm quản lý.'),
+ M('(TRÁI nghĩa) This job is quite [challenging] for young people.', ['difficult','demanding','hard','easy'], 3, 'challenging (đầy thử thách) ≠ easy (dễ).', 'Công việc này khá thử thách với người trẻ.')
+]),
+S(4,[
+ V('fertiliser','n',['phân bón','phân'],'fertiliser /ˈfɜːtəlaɪzə/ (n): phân bón.'),
+ V('organic','adj',['hữu cơ'],'organic /ɔːˈɡænɪk/ (adj): hữu cơ.'),
+ V('contaminate','v',['làm ô nhiễm','gây ô nhiễm','nhiễm bẩn','làm nhiễm bẩn','ô nhiễm'],'contaminate /kənˈtæmɪneɪt/ (v): làm ô nhiễm.'),
+ V('disposable','adj',['dùng một lần','dùng 1 lần','dùng xong bỏ','sử dụng một lần'],'disposable /dɪˈspəʊzəbl/ (adj): dùng một lần.'),
+ V('container','n',['hộp đựng','đồ đựng','vật chứa','thùng chứa','hộp','bình chứa'],'container /kənˈteɪnə/ (n): hộp/vật đựng.'),
+ V('rural','adj',['nông thôn','thuộc nông thôn','(thuộc) nông thôn','ở nông thôn','vùng quê'],'rural /ˈrʊərəl/ (adj): (thuộc) nông thôn.'),
+ V('sanitation','n',['vệ sinh','điều kiện vệ sinh','hệ thống vệ sinh','vệ sinh môi trường'],'sanitation /ˌsænɪˈteɪʃn/ (n): điều kiện vệ sinh.'),
+ V('slum','n',['khu ổ chuột','khu nhà ổ chuột','ổ chuột'],'slum /slʌm/ (n): khu ổ chuột.'),
+ V('expand','v',['mở rộng','phát triển','lan rộng','bành trướng'],'expand /ɪkˈspænd/ (v): mở rộng.'),
+ V('density','n',['mật độ'],'density /ˈdensəti/ (n): mật độ.'),
+ V('colleague','n',['đồng nghiệp'],'colleague /ˈkɒliːɡ/ (n): đồng nghiệp.'),
+ V('candidate','n',['ứng viên','ứng cử viên','người dự tuyển','thí sinh'],'candidate /ˈkændɪdət/ (n): ứng viên.'),
+ V('salary','n',['lương','tiền lương','lương tháng','mức lương'],'salary /ˈsæləri/ (n): lương.'),
+ V('rewarding','adj',['đáng làm','bổ ích','xứng đáng','đáng giá','mang lại sự hài lòng','đem lại sự hài lòng','có ý nghĩa'],'rewarding /rɪˈwɔːdɪŋ/ (adj): đáng làm, bổ ích.'),
+ V('apply for','v',['ứng tuyển','xin việc','nộp đơn','nộp đơn xin','xin','đăng ký'],'apply for (v): ứng tuyển, nộp đơn xin.')
+]),
+S(5,[
+ W('rác thải (n) → ___','w…',['waste','rubbish','trash','garbage'],'waste /weɪst/: rác thải.'),
+ W('tái sử dụng (v) → ___','r…',['reuse'],'reuse /ˌriːˈjuːz/: tái sử dụng.'),
+ W('hóa chất (n) → ___','c…',['chemical','chemicals'],'chemical /ˈkemɪkl/: hóa chất.'),
+ W('bìa các-tông (n) → ___','c…',['cardboard'],'cardboard /ˈkɑːdbɔːd/: bìa các-tông.'),
+ W('phân loại (v) → ___','s…',['sort'],'sort /sɔːt/: phân loại.'),
+ W('quá trình đô thị hóa (n) → ___','u…',['urbanisation','urbanization'],'urbanisation /ˌɜːbənaɪˈzeɪʃn/: đô thị hóa.'),
+ W('di cư (v) → ___','m…',['migrate'],'migrate /maɪˈɡreɪt/: di cư.'),
+ W('sự thiếu hụt (n) → ___','s…',['shortage'],'shortage /ˈʃɔːtɪdʒ/: sự thiếu hụt.'),
+ W('(thuộc) dân cư (adj) → ___','r…',['residential'],'residential /ˌrezɪˈdenʃl/: (thuộc) dân cư.'),
+ W('cơ hội (n) → ___','o…',['opportunity','opportunities'],'opportunity /ˌɒpəˈtjuːnəti/: cơ hội.'),
+ W('người chủ, nhà tuyển dụng (n) → ___','e…',['employer'],'employer /ɪmˈplɔɪə/: người chủ, nhà tuyển dụng.'),
+ W('nhân viên (n) → ___','e…',['employee'],'employee /ɪmˈplɔɪiː/: nhân viên.'),
+ W('kinh nghiệm (n) → ___','e…',['experience'],'experience /ɪkˈspɪəriəns/: kinh nghiệm.'),
+ W('sự nghiệp (n) → ___','c…',['career'],'career /kəˈrɪə/: sự nghiệp.'),
+ W('toàn thời gian (adj) → ___','f…',['full-time','full time'],'full-time: toàn thời gian.')
+]),
+S(6,[
+ M('We should buy products that are ___ friendly.', ['environment','environmental','environmentally','environmentalist'], 2, 'Bổ nghĩa cho tính từ "friendly" → trạng từ environmentally (environmentally friendly: thân thiện với môi trường).', 'Chúng ta nên mua sản phẩm thân thiện với môi trường.'),
+ M('Plastic bags are ___ to wildlife.', ['harm','harmful','harmfully','harmless'], 1, 'be + tính từ + to → harmful (có hại); harmless nghĩa ngược ngữ cảnh.', 'Túi ni-lông có hại cho động vật hoang dã.'),
+ M('The ___ of rubbish is very important for recycling.', ['separate','separately','separation','separated'], 2, 'Sau "The", trước "of" cần danh từ → separation (sự tách riêng).', 'Việc phân tách rác rất quan trọng cho tái chế.'),
+ M('We need to raise people\'s ___ of green living.', ['aware','unaware','awareness','awarely'], 2, 'Sau sở hữu cách cần danh từ → awareness (nhận thức).', 'Chúng ta cần nâng cao nhận thức của mọi người về sống xanh.'),
+ M('Factories ___ the water in this river with chemicals.', ['contaminated','contamination','contaminant','contaminating'], 0, 'Câu cần động từ chính (quá khứ) → contaminated (làm ô nhiễm).', 'Các nhà máy đã làm ô nhiễm nước sông này bằng hóa chất.'),
+ M('The city is becoming more and more ___.', ['crowd','crowded','crowdedly','crowding'], 1, 'become + (more and more) + tính từ → crowded (đông đúc).', 'Thành phố ngày càng đông đúc.'),
+ M('___ has created many jobs, but also caused pollution.', ['Industry','Industrial','Industrialise','Industrialisation'], 3, 'Chủ ngữ cần danh từ chỉ quá trình → Industrialisation (công nghiệp hóa).', 'Công nghiệp hóa đã tạo nhiều việc làm nhưng cũng gây ô nhiễm.'),
+ M('Many ___ from the countryside work in factories in the city.', ['migrants','migrate','migration','migratory'], 0, 'Chủ ngữ số nhiều chỉ người → migrants (người di cư).', 'Nhiều người di cư từ nông thôn làm việc trong nhà máy ở thành phố.'),
+ M('Life in big cities is often ___ than life in the countryside.', ['convenient','more convenient','convenience','conveniently'], 1, 'Có "than" → so sánh hơn more convenient (tiện lợi hơn).', 'Cuộc sống ở thành phố lớn thường tiện lợi hơn ở nông thôn.'),
+ M('The ___ of the city has led to a shortage of housing.', ['grow','grown','growth','growing'], 2, 'Sau "The", trước "of" cần danh từ → growth (sự tăng trưởng).', 'Sự phát triển của thành phố đã dẫn đến thiếu nhà ở.'),
+ M('The company plans to ___ 50 new workers next month.', ['employment','employer','employee','employ'], 3, 'plan to + động từ nguyên thể → employ (tuyển dụng).', 'Công ty dự định tuyển 50 công nhân mới vào tháng tới.'),
+ M('She is a very ___ worker; she always finishes her tasks on time.', ['rely','reliable','reliably','reliance'], 1, 'Trước danh từ "worker" cần tính từ → reliable (đáng tin cậy).', 'Cô ấy là nhân viên rất đáng tin cậy; luôn hoàn thành việc đúng hạn.'),
+ M('He gave up his job to ___ his dream of becoming a chef.', ['pursuit','pursuer','pursue','pursued'], 2, 'to + động từ nguyên thể → pursue (theo đuổi).', 'Anh ấy bỏ việc để theo đuổi ước mơ làm đầu bếp.'),
+ M('You should prepare ___ before a job interview.', ['careful','care','carefulness','carefully'], 3, 'Bổ nghĩa cho động từ "prepare" → trạng từ carefully (cẩn thận).', 'Bạn nên chuẩn bị cẩn thận trước buổi phỏng vấn xin việc.'),
+ M('The job offers good chances of ___.', ['promotion','promote','promoted','promotional'], 0, 'Sau giới từ "of" cần danh từ → promotion (sự thăng chức).', 'Công việc này có nhiều cơ hội thăng tiến.')
+]),
+S(7,[
+ R('Our school has started a "Green School" project. Every class has three bins to {1} rubbish: one for paper, one for plastic and one for food waste. Food waste is turned into {2} for the school garden. Students are asked to bring {3} water bottles instead of buying plastic ones. We also turn off lights and fans to {4} energy. Thanks to the project, the amount of rubbish sent to {5} has gone down by half.',
+   ['sort','throw','burn','buy'], 0, 'sort rubbish: phân loại rác.', 'Trường chúng tôi bắt đầu dự án "Trường học xanh". Mỗi lớp có ba thùng để phân loại rác.'),
+ R('', ['plastic','compost','chemicals','packaging'], 1, 'turn food waste into compost: ủ rác thực phẩm thành phân.', 'Rác thực phẩm được ủ thành phân cho vườn trường.'),
+ R('', ['disposable','single-use','reusable','paper'], 2, 'reusable water bottles: bình nước dùng nhiều lần.', 'Học sinh được yêu cầu mang bình nước dùng nhiều lần thay vì mua chai nhựa.'),
+ R('', ['waste','use','spend','save'], 3, 'save energy: tiết kiệm năng lượng.', 'Chúng tôi cũng tắt đèn, quạt để tiết kiệm năng lượng.'),
+ R('', ['landfill','gardens','markets','factories'], 0, 'rubbish sent to landfill: rác đưa ra bãi chôn lấp.', 'Nhờ dự án, lượng rác đưa ra bãi chôn lấp đã giảm một nửa.'),
+ R('Urbanisation brings both benefits and problems. On the one hand, people in cities have more job {1} and better access to education and health care. On the other hand, cities are getting more and more {2}. There is a {3} of housing, so many poor people have to live in slums with bad {4}. The government needs to build more {5} housing and improve public services.',
+   ['shortages','opportunities','problems','pressures'], 1, 'job opportunities: cơ hội việc làm.', 'Đô thị hóa mang lại cả lợi ích và vấn đề. Một mặt, người dân thành phố có nhiều cơ hội việc làm hơn…'),
+ R('', ['overcrowded','peaceful','rural','empty'], 0, 'overcrowded: quá đông đúc.', 'Mặt khác, các thành phố ngày càng quá đông đúc.'),
+ R('', ['density','growth','shortage','supply'], 2, 'a shortage of housing: thiếu nhà ở.', 'Nhà ở bị thiếu…'),
+ R('', ['leisure','sanitation','statistics','infrastructure'], 1, 'bad sanitation: điều kiện vệ sinh kém.', '… nên nhiều người nghèo phải sống ở khu ổ chuột với điều kiện vệ sinh kém.'),
+ R('', ['expensive','luxury','high-rise','affordable'], 3, 'affordable housing: nhà ở giá phải chăng.', 'Chính phủ cần xây thêm nhà ở giá phải chăng và cải thiện dịch vụ công.'),
+ R('Getting your first job is not easy. First, you should write a good CV that shows your skills and {1}. Then, look for job {2} online or in newspapers and apply for the ones that suit you. If the {3} likes your CV, you will be invited to an interview. During the interview, be confident and answer the questions {4}. Finally, remember that every job, even a {5} one, can give you useful experience.',
+   ['experience','salary','colleagues','bonus'], 0, 'skills and experience: kỹ năng và kinh nghiệm.', 'Có công việc đầu tiên không dễ. Trước hết, bạn nên viết CV tốt thể hiện kỹ năng và kinh nghiệm.'),
+ R('', ['interviews','advertisements','wages','shifts'], 1, 'job advertisements: quảng cáo tuyển dụng.', 'Sau đó, tìm quảng cáo tuyển dụng trên mạng hoặc báo và ứng tuyển vị trí phù hợp.'),
+ R('', ['employee','candidate','employer','colleague'], 2, 'employer: nhà tuyển dụng (đọc CV, mời phỏng vấn).', 'Nếu nhà tuyển dụng thích CV của bạn, bạn sẽ được mời phỏng vấn.'),
+ R('', ['nervous','careless','honest','honestly'], 3, 'Bổ nghĩa cho động từ "answer" → trạng từ honestly (trung thực).', 'Trong buổi phỏng vấn, hãy tự tin và trả lời câu hỏi trung thực.'),
+ R('', ['part-time','careful','qualified','responsible'], 0, 'even a part-time one: kể cả việc bán thời gian.', 'Cuối cùng, nhớ rằng mọi công việc, kể cả việc bán thời gian, đều cho bạn kinh nghiệm hữu ích.')
+])
+]},
+{ // ĐỀ 3
+parts:[
+S(0,[
+ A(['pl[a]stic','b[a]g','p[a]ck','c[a]rton'], 3, 'carton /ˈkɑːtn/ – "a" đọc /ɑː/; plastic, bag, pack – đọc /æ/.'),
+ A(['b[o]ttle','pr[o]duct','r[o]bot','c[o]tton'], 2, 'robot /ˈrəʊbɒt/ – "o" đọc /əʊ/; bottle, product, cotton – đọc /ɒ/.'),
+ A(['c[i]ty','m[i]grant','c[i]tizen','l[i]mit'], 1, 'migrant /ˈmaɪɡrənt/ – "i" đọc /aɪ/; city, citizen, limit – đọc /ɪ/.'),
+ A(['h[ou]sing','cr[ow]ded','t[ow]n','gr[ow]th'], 3, 'growth /ɡrəʊθ/ – đọc /əʊ/; housing, crowded, town – đọc /aʊ/.'),
+ A(['employ[ed]','hir[ed]','train[ed]','work[ed]'], 3, 'worked /wɜːkt/ – "ed" đọc /t/; employed, hired, trained – đọc /d/.'),
+ A(['[c]areer','[c]olleague','offi[c]e','[c]ustomer'], 2, 'office /ˈɒfɪs/ – "c" đọc /s/; career, colleague, customer – đọc /k/.'),
+ A(['s[a]lary','m[a]nager','c[a]ndidate','w[a]ge'], 3, 'wage /weɪdʒ/ – "a" đọc /eɪ/; salary, manager, candidate – đọc /æ/.'),
+ A(['[s]ort','[s]ugar','[s]ave','[s]afe'], 1, 'sugar /ˈʃʊɡə/ – "s" đọc /ʃ/; sort, save, safe – đọc /s/.')
+]),
+S(1,[
+ A(['rubbish','pollute','garbage','nature'], 1, 'pollute /pəˈluːt/ nhấn âm 2; rubbish, garbage, nature nhấn âm 1.'),
+ A(['chemical','energy','fertiliser','disposable'], 3, 'disposable /dɪˈspəʊzəbl/ nhấn âm 2; chemical, energy, fertiliser nhấn âm 1.'),
+ A(['district','suburb','citizen','resource'], 3, 'resource /rɪˈsɔːs/ nhấn âm 2; district, suburb, citizen nhấn âm 1.'),
+ A(['crowded','urban','modern','unique'], 3, 'unique /juˈniːk/ nhấn âm 2; crowded, urban, modern nhấn âm 1.'),
+ A(['employer','manager','computer','important'], 1, 'manager /ˈmænɪdʒə/ nhấn âm 1; employer, computer, important nhấn âm 2.'),
+ A(['promotion','experience','candidate','reliable'], 2, 'candidate /ˈkændɪdət/ nhấn âm 1; promotion, experience, reliable nhấn âm 2.'),
+ A(['pressure','balance','retire','training'], 2, 'retire /rɪˈtaɪə/ nhấn âm 2; pressure, balance, training nhấn âm 1.'),
+ A(['material','environment','ecology','agriculture'], 3, 'agriculture /ˈæɡrɪkʌltʃə/ nhấn âm 1; material, environment, ecology nhấn âm 2.')
+]),
+S(2,[
+ M('Glass and paper can be ___ and made into new products.', ['recycled','thrown','burnt','wasted'], 0, 'recycle: tái chế (làm thành sản phẩm mới).', 'Thủy tinh và giấy có thể tái chế thành sản phẩm mới.'),
+ M('___ vegetables are grown without chemicals.', ['Plastic','Organic','Disposable','Fresh'], 1, 'organic vegetables: rau hữu cơ (không hóa chất).', 'Rau hữu cơ được trồng không dùng hóa chất.'),
+ M('Use a cloth bag instead of a ___ plastic bag.', ['reusable','durable','disposable','strong'], 2, 'disposable plastic bag: túi ni-lông dùng một lần.', 'Dùng túi vải thay cho túi ni-lông dùng một lần.'),
+ M('Leaving the tap running is a ___ of water.', ['save','use','plan','waste'], 3, 'a waste of water: sự lãng phí nước.', 'Để vòi nước chảy là lãng phí nước.'),
+ M('We can make toys from old ___ boxes.', ['cardboard','compost','chemical','landfill'], 0, 'cardboard boxes: hộp bìa các-tông.', 'Chúng ta có thể làm đồ chơi từ hộp các-tông cũ.'),
+ M('Many people moved to the ___ to escape the noise of the city centre.', ['slums','suburbs','skyscrapers','factories'], 1, 'suburbs: vùng ngoại ô.', 'Nhiều người chuyển ra ngoại ô để tránh ồn ào ở trung tâm.'),
+ M('Urbanisation has led to a ___ in the number of farmers.', ['rise','growth','decrease','increase'], 2, 'farmers giảm khi đô thị hóa → decrease.', 'Đô thị hóa đã làm giảm số lượng nông dân.'),
+ M('There is a serious ___ of clean water in some poor areas of the city.', ['density','supply','plenty','shortage'], 3, 'a shortage of: sự thiếu hụt.', 'Một số khu nghèo của thành phố thiếu nước sạch trầm trọng.'),
+ M('The government is building more ___ to reduce traffic jams.', ['flyovers','slums','landfills','farms'], 0, 'flyovers: cầu vượt.', 'Chính phủ đang xây thêm cầu vượt để giảm ùn tắc.'),
+ M('City life offers many ___ activities such as cinemas and shopping centres.', ['farming','leisure','working','rural'], 1, 'leisure activities: hoạt động giải trí.', 'Cuộc sống thành phố có nhiều hoạt động giải trí như rạp phim, trung tâm mua sắm.'),
+ M('Hà Nội is the ___ centre of Viet Nam.', ['agricultural','rural','political','natural'], 2, 'political centre: trung tâm chính trị.', 'Hà Nội là trung tâm chính trị của Việt Nam.'),
+ M('There were more than 100 ___ for the manager position.', ['employers','colleagues','customers','candidates'], 3, 'candidates: ứng viên.', 'Có hơn 100 ứng viên cho vị trí quản lý.'),
+ M('My uncle ___ last year after working for 35 years.', ['retired','hired','applied','promoted'], 0, 'retire: nghỉ hưu.', 'Chú tôi nghỉ hưu năm ngoái sau 35 năm làm việc.'),
+ M('She got a ___ to sales manager because of her hard work.', ['vacancy','promotion','pressure','shift'], 1, 'get a promotion: được thăng chức.', 'Cô ấy được thăng chức trưởng phòng bán hàng nhờ chăm chỉ.'),
+ M('A good ___ balance helps you stay healthy and happy.', ['job-life','life-job','work-life','life-work'], 2, 'work-life balance: cân bằng công việc – cuộc sống.', 'Cân bằng công việc – cuộc sống giúp bạn khỏe mạnh và vui vẻ.'),
+ M('He has a lot of ___ in teaching; he has taught for 20 years.', ['salary','bonus','career','experience'], 3, 'experience: kinh nghiệm.', 'Thầy ấy có nhiều kinh nghiệm dạy học; đã dạy 20 năm.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) Please [throw away] the rubbish in the right bin.', ['dispose of','pick up','keep','reuse'], 0, 'throw away = dispose of: vứt bỏ.', 'Hãy vứt rác vào đúng thùng.'),
+ M('(TRÁI nghĩa) Glass bottles are [reusable].', ['recyclable','disposable','useful','strong'], 1, 'reusable (dùng lại được) ≠ disposable (dùng một lần).', 'Chai thủy tinh có thể dùng lại.'),
+ M('(ĐỒNG nghĩa) Too much plastic is [harmful] to sea animals.', ['useful','safe','damaging','helpful'], 2, 'harmful = damaging: có hại.', 'Quá nhiều nhựa có hại cho động vật biển.'),
+ M('(TRÁI nghĩa) The city centre is very [crowded] at weekends.', ['busy','packed','full','empty'], 3, 'crowded (đông) ≠ empty (vắng).', 'Trung tâm thành phố rất đông vào cuối tuần.'),
+ M('(ĐỒNG nghĩa) Housing in the city centre is very [costly].', ['expensive','cheap','affordable','free'], 0, 'costly = expensive: đắt đỏ.', 'Nhà ở trung tâm thành phố rất đắt đỏ.'),
+ M('(TRÁI nghĩa) Many young people [leave] their hometown to work in cities.', ['abandon','return to','move from','escape'], 1, 'leave (rời đi) ≠ return to (quay về).', 'Nhiều người trẻ rời quê lên thành phố làm việc.'),
+ M('(ĐỒNG nghĩa) She was [promoted] to head of department.', ['fired','moved down','given a higher position','retired'], 2, 'be promoted = be given a higher position: được thăng chức.', 'Cô ấy được thăng chức trưởng phòng.'),
+ M('(TRÁI nghĩa) He has a [full-time] job in a bank.', ['nine-to-five','permanent','well-paid','part-time'], 3, 'full-time (toàn thời gian) ≠ part-time (bán thời gian).', 'Anh ấy làm toàn thời gian ở ngân hàng.')
+]),
+S(4,[
+ V('cardboard','n',['bìa các-tông','bìa cứng','giấy bìa','bìa carton','các-tông','carton'],'cardboard /ˈkɑːdbɔːd/ (n): bìa các-tông.'),
+ V('chemical','n',['hóa chất','hoá chất','chất hóa học'],'chemical /ˈkemɪkl/ (n): hóa chất.'),
+ V('green living','n',['sống xanh','lối sống xanh','cuộc sống xanh'],'green living (n): lối sống xanh.'),
+ V('throw away','v',['vứt bỏ','vứt đi','ném đi','bỏ đi','vứt'],'throw away (v): vứt bỏ.'),
+ V('sort','v',['phân loại','sắp xếp','phân chia'],'sort /sɔːt/ (v): phân loại.'),
+ V('suburb','n',['ngoại ô','vùng ngoại ô','ngoại thành'],'suburb /ˈsʌbɜːb/ (n): vùng ngoại ô.'),
+ V('shortage','n',['sự thiếu hụt','thiếu hụt','sự thiếu','tình trạng thiếu','thiếu'],'shortage /ˈʃɔːtɪdʒ/ (n): sự thiếu hụt.'),
+ V('flyover','n',['cầu vượt'],'flyover /ˈflaɪəʊvə/ (n): cầu vượt.'),
+ V('leisure','n',['giải trí','thời gian rảnh','sự thư giãn','thời gian rỗi','nghỉ ngơi'],'leisure /ˈleʒə/ (n): giải trí, thời gian rảnh.'),
+ V('rural area','n',['vùng nông thôn','nông thôn','khu vực nông thôn','vùng quê'],'rural area (n): vùng nông thôn.'),
+ V('employee','n',['nhân viên','người lao động','người làm thuê'],'employee /ɪmˈplɔɪiː/ (n): nhân viên.'),
+ V('promotion','n',['thăng chức','sự thăng chức','thăng tiến','sự thăng tiến','đề bạt'],'promotion /prəˈməʊʃn/ (n): sự thăng chức.'),
+ V('retire','v',['nghỉ hưu','về hưu'],'retire /rɪˈtaɪə/ (v): nghỉ hưu.'),
+ V('work-life balance','n',['cân bằng công việc và cuộc sống','cân bằng công việc cuộc sống','cân bằng công việc','cân bằng giữa công việc và cuộc sống'],'work-life balance (n): cân bằng công việc – cuộc sống.'),
+ V('part-time','adj',['bán thời gian','làm thêm','bán thời'],'part-time (adj): bán thời gian.')
+]),
+S(5,[
+ W('phân hữu cơ (n) → ___','c…',['compost'],'compost /ˈkɒmpɒst/: phân ủ hữu cơ.'),
+ W('dùng một lần (adj) → ___','d…',['disposable'],'disposable /dɪˈspəʊzəbl/: dùng một lần.'),
+ W('hữu cơ (adj) → ___','o…',['organic'],'organic /ɔːˈɡænɪk/: hữu cơ.'),
+ W('hộp/vật đựng (n) → ___','c…',['container','containers'],'container /kənˈteɪnə/: vật đựng.'),
+ W('tiết kiệm (năng lượng) (v) → ___','s…',['save'],'save /seɪv/: tiết kiệm.'),
+ W('vùng ngoại ô (n) → ___','s…',['suburb','suburbs'],'suburb /ˈsʌbɜːb/: vùng ngoại ô.'),
+ W('khu ổ chuột (n) → ___','s…',['slum','slums'],'slum /slʌm/: khu ổ chuột.'),
+ W('mở rộng (v) → ___','e…',['expand'],'expand /ɪkˈspænd/: mở rộng.'),
+ W('mật độ (n) → ___','d…',['density'],'density /ˈdensəti/: mật độ.'),
+ W('vệ sinh (môi trường) (n) → ___','s…',['sanitation'],'sanitation /ˌsænɪˈteɪʃn/: điều kiện vệ sinh.'),
+ W('đồng nghiệp (n) → ___','c…',['colleague','colleagues'],'colleague /ˈkɒliːɡ/: đồng nghiệp.'),
+ W('ứng viên (n) → ___','c…',['candidate','candidates'],'candidate /ˈkændɪdət/: ứng viên.'),
+ W('lương (tháng) (n) → ___','s…',['salary'],'salary /ˈsæləri/: lương.'),
+ W('nghỉ hưu (v) → ___','r…',['retire'],'retire /rɪˈtaɪə/: nghỉ hưu.'),
+ W('buổi phỏng vấn (n) → ___','i…',['interview'],'interview /ˈɪntəvjuː/: buổi phỏng vấn.')
+]),
+S(6,[
+ M('Paper bags are more ___ than plastic ones.', ['environment-friendly','environment','environmentalist','environmentally'], 0, 'more + tính từ → environment-friendly (thân thiện với môi trường).', 'Túi giấy thân thiện với môi trường hơn túi ni-lông.'),
+ M('We should reduce the ___ of plastic in daily life.', ['use','useful','usefully','usable'], 0, 'Sau "the", trước "of" cần danh từ → use (việc sử dụng).', 'Chúng ta nên giảm việc dùng nhựa trong đời sống hằng ngày.'),
+ M('Factories must stop the ___ of waste into rivers.', ['dump','dumped','dumping','dumps'], 2, 'Sau "the", trước "of" cần danh từ → dumping (việc xả, đổ).', 'Các nhà máy phải ngừng xả thải ra sông.'),
+ M('Living green is not always ___.', ['expense','expensively','expend','expensive'], 3, 'be + tính từ → expensive (đắt đỏ).', 'Sống xanh không phải lúc nào cũng tốn kém.'),
+ M('Old clothes can be ___ to make bags.', ['used','use','useful','user'], 0, 'Bị động can be + V3 → used.', 'Quần áo cũ có thể được dùng để làm túi.'),
+ M('The population of the city has grown ___.', ['dramatic','dramatically','drama','dramatise'], 1, 'Bổ nghĩa cho động từ "grown" → trạng từ dramatically (đáng kể).', 'Dân số thành phố đã tăng đáng kể.'),
+ M('Many people live in ___ conditions in slums.', ['poverty','poorly','poor','poorness'], 2, 'Trước danh từ "conditions" cần tính từ → poor (nghèo nàn).', 'Nhiều người sống trong điều kiện nghèo nàn ở khu ổ chuột.'),
+ M('The city government made a ___ to build a new metro line.', ['decide','decisive','decisively','decision'], 3, 'Sau "a" cần danh từ → decision (quyết định).', 'Chính quyền thành phố quyết định xây tuyến tàu điện ngầm mới.'),
+ M('Traffic in big cities is often ___.', ['terrible','terribly','terror','terrify'], 0, 'be + tính từ → terrible (tệ hại).', 'Giao thông ở các thành phố lớn thường rất tệ.'),
+ M('___ is becoming a big problem as more people move to cities.', ['Homeless','Homelessness','Homelessly','Home'], 1, 'Chủ ngữ cần danh từ → Homelessness (tình trạng vô gia cư).', 'Tình trạng vô gia cư đang thành vấn đề lớn khi nhiều người chuyển lên thành phố.'),
+ M('He hopes to find a job with a good ___.', ['payable','paid','salary','salaried'], 2, 'Sau "a good" cần danh từ → salary (lương).', 'Anh ấy mong tìm được việc có lương tốt.'),
+ M('This job requires good ___ skills.', ['communicate','communicative','communicatively','communication'], 3, 'Danh từ làm bổ ngữ trước "skills" → communication skills (kỹ năng giao tiếp).', 'Công việc này đòi hỏi kỹ năng giao tiếp tốt.'),
+ M('She was ___ for the job because she had no experience.', ['unsuitable','suitable','suit','suitably'], 0, 'be + tính từ; lý do "không có kinh nghiệm" → unsuitable (không phù hợp).', 'Cô ấy không phù hợp với công việc vì không có kinh nghiệm.'),
+ M('He felt very ___ after working twelve hours.', ['exhausting','exhausted','exhaust','exhaustion'], 1, 'Cảm xúc của người → tính từ -ed: exhausted (kiệt sức).', 'Anh ấy kiệt sức sau mười hai giờ làm việc.'),
+ M('Teachers play an ___ role in society.', ['importance','importantly','important','import'], 2, 'Trước danh từ "role" cần tính từ → important (quan trọng).', 'Giáo viên đóng vai trò quan trọng trong xã hội.')
+]),
+S(7,[
+ R('Every year, Viet Nam produces millions of tonnes of plastic {1}. Much of it ends up in rivers and the sea, where it harms fish and other sea {2}. To solve this problem, many supermarkets now use banana leaves instead of plastic {3} to wrap vegetables. Some cafés give a discount to customers who bring their own {4} cups. These small changes show that green living is not difficult, and everyone can {5} to protecting the environment.',
+   ['waste','bottles','bags','products'], 0, 'plastic waste: rác thải nhựa.', 'Mỗi năm Việt Nam thải ra hàng triệu tấn rác nhựa.'),
+ R('', ['plants','creatures','foods','places'], 1, 'sea creatures: sinh vật biển.', 'Phần lớn trôi ra sông biển, gây hại cho cá và sinh vật biển.'),
+ R('', ['packaging','compost','leaves','gardens'], 0, 'plastic packaging: bao bì nhựa.', 'Để giải quyết, nhiều siêu thị dùng lá chuối thay bao bì nhựa để gói rau.'),
+ R('', ['disposable','paper','reusable','single-use'], 2, 'own reusable cups: cốc dùng nhiều lần của riêng mình.', 'Một số quán cà phê giảm giá cho khách tự mang cốc dùng nhiều lần.'),
+ R('', ['contribute','damage','harm','pollute'], 0, 'contribute to: góp phần vào.', 'Những thay đổi nhỏ cho thấy sống xanh không khó và ai cũng có thể góp phần bảo vệ môi trường.'),
+ R('Ho Chi Minh City is the largest city in Viet Nam, with a population of over nine million. Every year, thousands of {1} from other provinces come to the city to look for work. This has led to problems such as traffic {2}, air pollution and a shortage of {3}. To deal with these problems, the city has built new metro lines and {4} to reduce traffic jams. It is also developing new {5} areas outside the city centre.',
+   ['tourists','migrants','farmers','students'], 1, 'migrants from other provinces come to look for work: người di cư đến tìm việc.', 'TP. HCM là thành phố lớn nhất Việt Nam, hơn chín triệu dân. Mỗi năm hàng nghìn người di cư từ tỉnh khác đến tìm việc.'),
+ R('', ['congestion','density','sanitation','leisure'], 0, 'traffic congestion: ùn tắc giao thông.', 'Điều này dẫn đến các vấn đề như ùn tắc giao thông, ô nhiễm không khí…'),
+ R('', ['employment','pollution','housing','traffic'], 2, 'a shortage of housing: thiếu nhà ở.', '… và thiếu nhà ở.'),
+ R('', ['slums','landfills','farms','flyovers'], 3, 'flyovers: cầu vượt (giảm ùn tắc).', 'Để giải quyết, thành phố đã xây tuyến metro và cầu vượt để giảm ùn tắc.'),
+ R('', ['residential','rural','agricultural','natural'], 0, 'residential areas: khu dân cư.', 'Thành phố cũng đang phát triển các khu dân cư mới bên ngoài trung tâm.'),
+ R('Many young people today want a job that is not only well-paid but also {1}. They want to feel that their work is useful. Some choose to work for companies with {2} working hours so they can have a good work-life {3}. Others prefer to start their own business. Whatever job you choose, you need to keep learning new skills. Employers always look for {4} workers who are hard-working and can work well with their {5}.',
+   ['boring','tiring','stressful','rewarding'], 3, 'rewarding: mang lại sự hài lòng ("feel that their work is useful").', 'Nhiều người trẻ ngày nay muốn công việc không chỉ lương cao mà còn mang lại sự hài lòng.'),
+ R('', ['flexible','fixed','long','night'], 0, 'flexible working hours: giờ làm linh hoạt.', 'Một số chọn công ty có giờ làm linh hoạt…'),
+ R('', ['pressure','balance','salary','shift'], 1, 'work-life balance: cân bằng công việc – cuộc sống.', '… để có sự cân bằng công việc – cuộc sống tốt.'),
+ R('', ['lazy','careless','reliable','rude'], 2, 'reliable workers: nhân viên đáng tin cậy.', 'Nhà tuyển dụng luôn tìm nhân viên đáng tin cậy…'),
+ R('', ['salaries','colleagues','customers','vacancies'], 1, 'work well with their colleagues: làm việc tốt với đồng nghiệp.', '… chăm chỉ và làm việc tốt với đồng nghiệp.')
+])
+]}
+);
+})();
