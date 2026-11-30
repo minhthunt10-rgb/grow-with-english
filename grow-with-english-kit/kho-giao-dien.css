@@ -1,0 +1,39 @@
+/* Giao diện chung cho các trang bài tập bên trong Kho (đồng bộ với trang menu).
+   Chỉ đổi màu, nền, viền, bóng — KHÔNG đổi font của từng trang.
+   Nạp sau <style> của trang, dùng selector mạnh hơn để ghi đè. */
+:root:root{--bg:#f6f3ea;--card:#fffdf8;--ink:#1f2a1a;--mute:#66705f;--line:#e4dfcf;--brand:#2f5a1f;--green:#4f8a35;--orange:#e06f2a;
+  --kho-tint-o:#fbe9dc;--kho-tint-g:#e9f1e2;
+  --kho-shadow:0 1px 2px rgba(40,50,20,.05),0 4px 14px rgba(40,50,20,.06);
+  --kho-shadow-h:0 2px 4px rgba(40,50,20,.06),0 12px 28px rgba(40,50,20,.11)}
+@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){--bg:#11160f;--card:#1a2217;--ink:#ebefe5;--mute:#a4ae9b;--line:#2c3727;--brand:#9fd07f;--green:#8cc56b;--orange:#f0965c;
+  --kho-tint-o:#3a2719;--kho-tint-g:#22301d;--kho-shadow:0 1px 2px rgba(0,0,0,.3);--kho-shadow-h:0 8px 24px rgba(0,0,0,.4)}}
+:root:root[data-theme="dark"]{--bg:#11160f;--card:#1a2217;--ink:#ebefe5;--mute:#a4ae9b;--line:#2c3727;--brand:#9fd07f;--green:#8cc56b;--orange:#f0965c;
+  --kho-tint-o:#3a2719;--kho-tint-g:#22301d;--kho-shadow:0 1px 2px rgba(0,0,0,.3);--kho-shadow-h:0 8px 24px rgba(0,0,0,.4)}
+
+html body{background:var(--bg)}
+
+/* Phần đầu xanh đậm */
+html body .banner{position:relative;overflow:hidden;background:linear-gradient(135deg,#5a9a3c 0%,#3f7d2b 50%,#2c6020 100%);
+  color:#f6f1e4;border:0;border-radius:18px;padding:18px 22px 24px;box-shadow:0 10px 30px rgba(44,96,32,.2)}
+html body .banner:after{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(232,190,120,.25);box-shadow:0 0 0 28px rgba(232,190,120,.05),0 0 0 70px rgba(232,190,120,.04)}
+html body .banner>*{position:relative;z-index:1}
+html body .banner .brandrow{border-bottom:1px solid rgba(232,190,120,.35)}
+html body .banner .brandrow img{border-radius:50%;background:#fffdf8;padding:3px;box-shadow:0 0 0 2px rgba(232,190,120,.55)}
+html body .banner .brandrow .gwe{color:#f6f1e4}
+html body .banner .brandrow .msm{color:#fbe3b4}
+html body .banner h1{color:#fff}
+html body .banner p{color:#eef4e6}
+html body .banner .back{color:#fbe3b4}
+html body .banner .back:hover{color:#fff}
+html body .banner label{color:#e8eedf}
+html body .banner a:not(.back):not(.btn){color:#f1b27f}
+
+/* Thẻ, khung */
+html body .card,html body .box{border-color:var(--line);border-radius:16px;box-shadow:var(--kho-shadow)}
+html body .mlink{border-radius:14px;box-shadow:var(--kho-shadow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+html body .mlink:hover{transform:translateY(-1px);box-shadow:var(--kho-shadow-h);border-color:color-mix(in srgb,var(--orange) 45%,var(--line))}
+html body .mlink .num{background:var(--kho-tint-o);color:var(--orange)}
+html body .mlink .go{color:var(--mute);transition:transform .15s ease,color .15s ease}
+html body .mlink:hover .go{transform:translateX(3px);color:var(--orange)}
+@media (prefers-reduced-motion:reduce){html body .mlink,html body .mlink .go{transition:none}html body .mlink:hover{transform:none}}
