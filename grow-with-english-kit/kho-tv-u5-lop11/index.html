@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kho flashcard Unit 5 · Lớp 11</title>
+<title>Bộ flashcard Unit 5 · Lớp 11</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
 /* Kho flashcard Khối 11 · Unit 5. ?b=N mở bài N. Bài tập tự sinh từ data.js.
@@ -209,7 +209,7 @@ h3{font:700 20px/1.3 var(--f-display);margin:0;color:var(--orange)}
   <div class="brandrow"><img src="../logo.png" alt="Logo Grow with English"><span class="gwe">Grow with English</span><span class="msm">Tiếng Anh Ms. Minh Thư</span></div>
   <a class="back" href="../#kho-flashcard" data-gv hidden>← Kho bài tập</a><a class="back" id="toList" href="./" hidden>← Danh sách bài</a>
 <script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
-  <h1 id="h1">Kho flashcard Unit 5 · Lớp 11</h1>
+  <h1 id="h1">Bộ flashcard Unit 5 · Lớp 11</h1>
   <p id="sub">Global Success 11 · Global Warming · thẻ từ và các chặng luyện tập: nghe, nghĩa, từ loại, điền câu, ghép đôi, viết, nói, đồng – trái nghĩa.</p>
 </header>
 <main id="main"></main>
@@ -838,7 +838,7 @@ function redo(){ S = fresh(S); save(); go(0); }
 function send(){
   if(!SHEET_URL || !S.first) return;
   var inf = info();
-  var payload = {type:'wordform', name:(inf.n || '').trim(), cls:(inf.c || '').trim(), unit:'Kho flashcard Unit 5 · Lớp 11',
+  var payload = {type:'wordform', name:(inf.n || '').trim(), cls:(inf.c || '').trim(), unit:'Bộ flashcard Unit 5 · Lớp 11',
     section:title() + (S.first.noSpeak ? ' (không chấm phần nói)' : ''), score:S.first.score, max:S.first.max, wrong:S.first.wrong};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
     .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '✓ Đã gửi kết quả cho cô.'; } })
