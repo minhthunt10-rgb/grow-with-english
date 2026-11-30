@@ -4,7 +4,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
 /* Kho flashcard Khối 7 · Unit 6. ?b=N mở bài N. Bài tập tự sinh từ data.js.
-   Thẻ từ → 7 chặng chọn tự do (A Nghe, B Nghĩa, C Từ loại, D Điền câu, E Ghép đôi, F Viết từ, G Nói) → Kết quả. */
+   Thẻ từ → các chặng chọn tự do (A Nghe, B Nghĩa, C Từ loại, D Điền câu, E Ghép đôi, F Viết từ, G Nói, H Đồng – trái nghĩa nếu bài có sy/an) → Kết quả.
+   Trường thêm của từ: sy đồng nghĩa · an trái nghĩa (tiếng Anh, nhiều từ cách nhau dấu phẩy) · nt lưu ý (hiện ở mặt sau thẻ + phần giải thích). */
 :root{
   --bg:#f7f6f0; --card:#ffffff; --ink:#22301c; --mute:#5d6957; --line:#e2e4d8;
   --brand:#3f6e2a; --brand-ink:#ffffff; --hi:#fde5d3; --hi-line:#e8a274; --green:#5a923f; --orange:#e8742f;
@@ -105,6 +106,8 @@ h3{font:700 20px/1.3 var(--f-display);margin:0;color:var(--orange)}
 .fc .back2 .vi{font-weight:600;color:var(--ink)}
 .fc .back2 .en{color:var(--mute)}
 .fc.open .back2{display:block}
+.rel{display:block;margin-top:4px;font-size:13px;color:var(--brand)}
+.note{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 .fc.open .tap{display:none}
 .fc .tap{font-size:12px;color:var(--mute);margin-top:auto}
 .fc .say{position:absolute;top:10px;right:10px}
@@ -206,13 +209,13 @@ h3{font:700 20px/1.3 var(--f-display);margin:0;color:var(--orange)}
   <a class="back" href="../#kho-flashcard" data-gv hidden>← Kho bài tập</a><a class="back" id="toList" href="./" hidden>← Danh sách bài</a>
 <script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
   <h1 id="h1">Kho flashcard Unit 6 · Lớp 7</h1>
-  <p id="sub">Global Success 7 · A Visit to a School · thẻ từ và 7 chặng luyện tập: nghe, nghĩa, từ loại, điền câu, ghép đôi, viết, nói.</p>
+  <p id="sub">Global Success 7 · A Visit to a School · thẻ từ và các chặng luyện tập: nghe, nghĩa, từ loại, điền câu, ghép đôi, viết, nói, đồng – trái nghĩa.</p>
 </header>
 <main id="main"></main>
 </div>
 <script>
 var SHEET_URL = window.GWE_SHEET_URL || '';
-var LESSONS = window.K7_LESSONS || [], UNITS = window.K7_UNITS || {};
+var LESSONS = window.KHO_LESSONS || [], UNITS = window.KHO_UNITS || {};
 var B = parseInt(new URLSearchParams(location.search).get('b'), 10) || 0;
 if(B < 1 || B > LESSONS.length || !LESSONS[B - 1].items.length) B = 0;
 var PFX = 'gwe-k7u6';
@@ -345,7 +348,7 @@ function build(){
   var r = rng(B * 7919), order = shuffle(IT.map(function(_, i){ return i; }), r);
   var n = IT.length, third = Math.ceil(n / 3);
   var setA = order.slice(0, third), setB = order.slice(third, 2 * third), setD = order.slice(2 * third);
-  function add(P){ P.qs.forEach(function(q, i){ q.id = P.key + (i + 1); q.part = P; QMAP[q.id] = q; }); PARTS.push(P); }
+  function add(P){ if(!P.qs.length) return; P.qs.forEach(function(q, i){ q.id = P.key + (i + 1); q.part = P; QMAP[q.id] = q; }); PARTS.push(P); }
 
   add({key:'A', kind:'listen', name:'Nghe từ', icon:'🎧', skill:'Nghe', lead:'Bấm loa để nghe (bấm <b>Chậm</b> để nghe chậm), rồi chọn từ em nghe được.',
     qs:setA.map(function(i){
@@ -386,6 +389,21 @@ function build(){
   shuffle(IT.map(function(_, i){ return i; }), rng(B * 104729)).forEach(function(i){ var k = bare(IT[i]); if(!seen[k] && sp.length < N_SPEAK){ seen[k] = 1; sp.push(i); } });
   add({key:'G', kind:'speak', name:'Luyện nói', icon:'🎤', skill:'Phát âm', lead:'Bấm loa nghe mẫu, rồi bấm <b>🎤 Bấm để nói</b> và đọc to. Mỗi từ có 3 lần thử, máy nghe ra đúng là được điểm.',
     qs:sp.map(function(i){ return {it:IT[i], idx:i}; })});
+  var synQs = [], r2 = rng(B * 4241);
+  function first(x){ return String(x || '').split(',')[0].trim(); }
+  var synPool = uniq([].concat.apply([], IT.map(function(x){ return [bare(x), first(x.sy), first(x.an)]; })).filter(Boolean));
+  IT.forEach(function(it){
+    ['sy','an'].forEach(function(f){
+      if(!it[f]) return;
+      var good = first(it[f]), mine = [bare(it)].concat(String(it.sy || '').split(','), String(it.an || '').split(',')).map(function(x){ return norm(x); });
+      var wrong = [], other = f === 'sy' ? first(it.an) : first(it.sy);
+      if(other) wrong.push(other);
+      shuffle(synPool, r2).forEach(function(x){ if(wrong.length < 3 && mine.indexOf(norm(x)) < 0 && wrong.indexOf(x) < 0) wrong.push(x); });
+      var o = shuffle([good].concat(wrong.slice(0, 3)), r2);
+      synQs.push({it:it, mode:f, o:o, a:o.indexOf(good)});
+    });
+  });
+  if(synQs.length) add({key:'H', kind:'syn', name:'Đồng – trái nghĩa', icon:'🔁', skill:'Từ vựng', lead:'Đọc từ, rồi chọn từ <b>đồng nghĩa (=)</b> hoặc <b>trái nghĩa (≠)</b> theo yêu cầu.', qs:shuffle(synQs, r2)});
   STEPS = [{key:'cards', name:'Thẻ từ', icon:'📚'}].concat(PARTS).concat([{key:'res', name:'Kết quả', icon:'🏆'}]);
 }
 function sim(a, b){ var s = 0; if(a[0] === b[0]) s += 2; if(a.slice(-2) === b.slice(-2)) s += 1; if((a.indexOf(' ') < 0) === (b.indexOf(' ') < 0)) s += 1.5; return s - Math.abs(a.length - b.length) / 3; }
@@ -423,7 +441,7 @@ function scoreNow(){
     p.qs.forEach(function(q){
       if(right(q)) return;
       var got = p.kind === 'match' ? 'ghép sai lần đầu' : p.kind === 'speak' ? 'máy nghe: ' + ((S.sp[q.idx] || {}).h || '—') : p.kind === 'type' ? ((S.w[q.id] || {}).v || '—') : q.o[S.a[q.id]];
-      wrong.push({n:q.id, root:bare(q.it), got:got, ans:p.kind === 'pos' ? q.o[q.a] : p.kind === 'gap' ? ans(q.it) : bare(q.it), type:p.key + '. ' + p.name, mean:q.it.vi});
+      wrong.push({n:q.id, root:bare(q.it), got:got, ans:(p.kind === 'pos' || p.kind === 'syn') ? q.o[q.a] : p.kind === 'gap' ? ans(q.it) : bare(q.it), type:p.key + '. ' + p.name, mean:q.it.vi});
     });
     by.push(p.key + ': ' + ps[0] + '/' + ps[1]); sc += ps[0]; max += ps[1];
   });
@@ -449,15 +467,20 @@ function mapHtml(title){
     h += '<button class="st' + (d ? ' ok' : got ? ' doing' : '') + '" data-step="' + i + '"><span class="ic" aria-hidden="true">' + p.icon + '</span><b>' + p.key + '. ' + esc(p.name) + '</b><span>' + st + '</span></button>';
   });
   h += '</div>';
-  if(allDone()) h += '<div class="nav"><span class="msg ok">Em đã xong cả 7 chặng!</span><button class="btn" data-step="' + (STEPS.length - 1) + '">Xem kết quả 🏆</button></div>';
+  if(allDone()) h += '<div class="nav"><span class="msg ok">Em đã xong cả ' + PARTS.length + ' chặng!</span><button class="btn" data-step="' + (STEPS.length - 1) + '">Xem kết quả 🏆</button></div>';
   return h;
 }
 function exHtml(q){
   var it = q.it, ok = right(q), h = '<div class="ex' + (ok ? '' : ' bad') + '">';
-  h += '<p>' + (ok ? '✓ Đúng rồi! ' : '✗ Đáp án: ') + '<b>' + esc(q.part.kind === 'pos' ? q.o[q.a] : bare(it)) + '</b>' + (q.part.kind === 'pos' ? '' : ' ' + sayBtn(spoken(it))) + '</p>';
+  var kk = q.part.kind, ansTxt = (kk === 'pos' || kk === 'syn') ? q.o[q.a] : bare(it);
+  h += '<p>' + (ok ? '✓ Đúng rồi! ' : '✗ Đáp án: ') + '<b>' + esc(ansTxt) + '</b>' + (kk === 'pos' ? '' : ' ' + sayBtn(kk === 'syn' ? ansTxt : spoken(it))) + '</p>';
   h += '<p><b>' + esc(bare(it)) + '</b> <span class="tag">' + esc(posLabel(it.p)) + '</span> ' + (it.i ? '<span class="ipa">' + esc(it.i) + '</span> ' : '') + '= ' + esc(it.vi) + '</p>';
-  h += '<p>' + filled(it, true) + '</p><p class="vi">' + esc(it.sv) + '</p>';
+  h += '<p>' + filled(it, true) + '</p><p class="vi">' + esc(it.sv) + '</p>' + relHtml(it);
   return h + '</div>';
+}
+function relHtml(it){
+  var r = (it.sy ? '<b>=</b> ' + esc(it.sy) : '') + (it.sy && it.an ? ' &nbsp; ' : '') + (it.an ? '<b>≠</b> ' + esc(it.an) : '');
+  return (r ? '<span class="rel">' + r + '</span>' : '') + (it.nt ? '<span class="note">📌 ' + esc(it.nt) + '</span>' : '');
 }
 function optsHtml(q){
   var v = S.a[q.id], answered = v !== undefined, h = '<div class="opts">';
@@ -491,6 +514,8 @@ function qOneHtml(p){
   } else if(p.kind === 'gap'){
     var v = S.a[q.id], fill = v === undefined ? '&nbsp;' : esc(q.o[v]), cls = 'gap' + (answered ? (right(q) ? ' ok' : ' bad') : '');
     h += '<div class="prompt">' + esc(it.s).replace('___', '<span class="' + cls + '">' + fill + '</span>') + '</div><span class="hint">' + it.e + ' Gợi ý: ' + esc(it.vi) + '</span>' + optsHtml(q);
+  } else if(p.kind === 'syn'){
+    h += '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(bare(it)) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="tag">' + esc(posLabel(it.p)) + '</span> <span class="hint">' + esc(it.vi) + '</span></div></div><p class="prompt" style="font-size:16px;margin:10px 0 0">Chọn từ <b>' + (q.mode === 'sy' ? 'ĐỒNG NGHĨA (=)' : 'TRÁI NGHĨA (≠)') + '</b> với <b>' + esc(bare(it)) + '</b>:</p>' + optsHtml(q);
   } else if(p.kind === 'type'){
     h += typeQ(q);
   } else if(p.kind === 'speak'){
@@ -684,7 +709,7 @@ function cardsHtml(){
   h += '<h3>📚 Thẻ từ · ' + IT.length + ' từ</h3><p class="lead">Chạm thẻ để lật xem nghĩa và câu ví dụ, bấm loa để nghe phát âm.' + (S.started ? '' : ' Học xong thì điền tên ở cuối và bấm <b>Bắt đầu</b>.') + '</p><div class="deck">';
   IT.forEach(function(it, i){
     h += '<div class="fc' + (S.c[i] ? ' open' : '') + '" data-card="' + i + '" role="button" tabindex="0"><span class="em" aria-hidden="true">' + it.e + '</span><span class="ph">' + esc(bare(it)) + '</span><span class="tag">' + esc(posLabel(it.p)) + '</span>' + (it.i ? '<span class="ipa">' + esc(it.i) + '</span>' : '') + sayBtn(spoken(it)) +
-      '<span class="tap">Chạm để xem nghĩa</span><span class="back2"><span class="vi">' + esc(it.vi) + '</span><br><i>' + esc(it.s.replace('___', ans(it))) + '</i><br><span class="en">' + esc(it.sv) + '</span></span></div>';
+      '<span class="tap">Chạm để xem nghĩa</span><span class="back2"><span class="vi">' + esc(it.vi) + '</span><br><i>' + esc(it.s.replace('___', ans(it))) + '</i><br><span class="en">' + esc(it.sv) + '</span>' + relHtml(it) + '</span></div>';
   });
   h += '</div><p class="msg">Đã lật ' + seen + '/' + IT.length + ' thẻ.</p>';
   if(!S.started){
@@ -697,7 +722,7 @@ function cardsHtml(){
 function resultHtml(){
   if(!allDone()){
     var left = PARTS.filter(function(p){ return !partDone(p); });
-    return '<div class="qcard"><div class="done"><div class="em">🧭</div><h3 style="margin-top:6px">Còn ' + left.length + ' chặng chưa xong</h3><p class="lead">Em làm hết 7 chặng thì điểm mới được tính và gửi cho cô: ' + left.map(function(p){ return p.key + '. ' + esc(p.name); }).join(', ') + '.</p></div>' + mapHtml() + '</div>';
+    return '<div class="qcard"><div class="done"><div class="em">🧭</div><h3 style="margin-top:6px">Còn ' + left.length + ' chặng chưa xong</h3><p class="lead">Em làm hết ' + PARTS.length + ' chặng thì điểm mới được tính và gửi cho cô: ' + left.map(function(p){ return p.key + '. ' + esc(p.name); }).join(', ') + '.</p></div>' + mapHtml() + '</div>';
   }
   var sc = scoreNow(), h = '<div class="qcard done"><div class="em">🏆</div><h3 style="margin-top:6px">' + (nick() ? 'Chúc mừng ' + esc(nick()) + '! · ' : '') + 'Kết quả Bài ' + B + '</h3><p class="big" style="margin:8px 0">' + sc.score + '/' + sc.max + '</p>';
   h += '<p class="msg">' + (S.review ? 'Lần ôn lại' : 'Lần làm chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first.score + '/' + S.first.max : '') + (speakOff() ? ' · (không chấm phần nói)' : '') + '</p>';
@@ -738,7 +763,7 @@ function go(i){
 
 /* ---------- trang danh sách + tra cứu kho ---------- */
 function hub(){
-  var total = 0, h = '<div class="card"><h2>Cách học</h2><ol class="howto"><li>Chọn một bài bên dưới (mỗi bài khoảng 25 từ).</li><li>Lật <b>thẻ từ</b> để học nghĩa, nghe phát âm.</li><li>Làm 7 chặng theo thứ tự em thích: 🎧 Nghe · 💡 Nghĩa · 🏷️ Từ loại · ✏️ Điền câu · 🧩 Ghép đôi · ⌨️ Viết từ · 🎤 Nói.</li><li>Xong cả 7 chặng là có điểm và nhận xét theo từng kỹ năng.</li></ol></div><div class="hub">', lastU = null;
+  var total = 0, h = '<div class="card"><h2>Cách học</h2><ol class="howto"><li>Chọn một bài bên dưới (mỗi bài khoảng 25 từ).</li><li>Lật <b>thẻ từ</b> để học nghĩa, nghe phát âm.</li><li>Làm các chặng theo thứ tự em thích: 🎧 Nghe · 💡 Nghĩa · 🏷️ Từ loại · ✏️ Điền câu · 🧩 Ghép đôi · ⌨️ Viết từ · 🎤 Nói · 🔁 Đồng – trái nghĩa (bài có).</li><li>Các bài <b>Mở rộng</b> luyện họ từ (word form) và cụm từ đi kèm (collocation).</li><li>Xong hết các chặng là có điểm và nhận xét theo từng kỹ năng.</li></ol></div><div class="hub">', lastU = null;
   LESSONS.forEach(function(ls, i){
     var b = i + 1, st = load(PFX + '-b' + b), n = ls.items.length; total += n;
     if(ls.u !== lastU){ lastU = ls.u; h += '<h3 class="unit-h">' + esc(UNITS[ls.u] || ('Unit ' + ls.u)) + '</h3>'; }
