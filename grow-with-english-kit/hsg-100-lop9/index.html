@@ -96,6 +96,11 @@ h3:first-child{margin-top:0}
 .msg.ok{color:var(--ok);font-weight:600}
 .score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .score .big{font:700 34px/1 var(--f-display);color:var(--brand)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;padding:4px 0 12px;margin:10px 0 4px;border-bottom:1px solid var(--line)}
+.tab{min-width:0;overflow:hidden;font:600 12px var(--f-body);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 8px;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.tab b{color:var(--orange)} .tab span{margin-left:auto;flex:0 0 auto;font-weight:500;font-size:12px;color:var(--mute);background:var(--chip);border-radius:999px;padding:0 7px}
+.tab.full span{background:var(--ok-bg);color:var(--ok)}
+.tab.on{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)} .tab.on b{color:var(--brand-ink)} .tab.on span{background:rgba(255,255,255,.25);color:var(--brand-ink)}
 </style></head>
 <body><div class="wrap">
 <header class="banner">
@@ -119,16 +124,19 @@ h3:first-child{margin-top:0}
 <script src="../config.js"></script>
 <script src="data.js"></script>
 <script>
+/* Chia 9 phần thành 9 tab: mỗi lần chỉ hiện 1 phần, nộp riêng từng phần (lần nộp đầu của mỗi phần gửi cô). */
 var SHEET_URL = window.GWE_SHEET_URL || '';
 var UNIT = 'Grade 9 - HSG 100 cau (De 8-11)';
-var D = window.NP, P = D.parts, L = 'ABCDE', KEY = 'gwe-hsg-100-lop9';
-var S = {a:{}, done:false};
-var ALL = []; P.forEach(function(p, pi){ p.items.forEach(function(it, i){ ALL.push({p:pi, i:i, it:it, id:pi + '-' + i}); }); });
+var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCDEFGHI', KEY = 'gwe-hsg-100-lop9-tab';
+var TAB = ['Chọn đáp án','Dạng từ','Tìm lỗi sai','Giới từ','Đọc điền','Đọc hiểu','Điền 1 từ','Viết lại câu','Từ cho sẵn'];
+var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
+var START = [], c0 = 0; P.forEach(function(p){ START.push(c0); c0 += p.items.length; });
+var TOTAL = c0;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function load(){ try{ var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if(o && o.a) S = o; }catch(e){} }
+function load(){ try{ var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if(o && o.a){ S = o; ['dn','first','sent','rev'].forEach(function(k){ S[k] = S[k] || {}; }); } }catch(e){} }
 function saveWho(){ try{ localStorage.setItem('gwe-who', JSON.stringify({n:$('sName').value, c:$('sClass').value})); }catch(e){} }
 function loadWho(){ try{ var o = JSON.parse(localStorage.getItem('gwe-who') || 'null'); if(o){ $('sName').value = o.n || ''; $('sClass').value = o.c || ''; } }catch(e){} }
 
@@ -144,6 +152,7 @@ function full(it, typed){
   var ns = norm(it.s), nt = norm(typed);
   return (nt === ns || nt.indexOf(ns + ' ') === 0) ? typed : it.s + ' ' + typed;
 }
+function X(pi, i){ return {p:pi, i:i, it:P[pi].items[i], id:pi + '-' + i}; }
 function isRight(x){
   var it = x.it, a = S.a[x.id];
   if(it.t === 'mcq') return Array.isArray(it.k) ? it.k.indexOf(a) >= 0 : a === it.k;
@@ -151,94 +160,115 @@ function isRight(x){
   return it.a.some(function(r){ return norm(r) === v; });
 }
 function answered(x){ var a = S.a[x.id]; return x.it.t === 'mcq' ? a !== undefined : !!norm(a); }
-function score(){ var n = 0; ALL.forEach(function(x){ if(isRight(x)) n++; }); return n; }
+function partScore(pi){ var n = 0; P[pi].items.forEach(function(it, i){ if(isRight(X(pi, i))) n++; }); return n; }
+function partDone(pi){ var n = 0; P[pi].items.forEach(function(it, i){ if(answered(X(pi, i))) n++; }); return n; }
+
+function tabsHtml(){
+  var h = '<nav class="tabs" role="tablist">';
+  P.forEach(function(p, pi){
+    var tot = p.items.length, lab, st = '';
+    if(S.first[pi] !== undefined){ lab = '✓ ' + S.first[pi] + '/' + tot; st = ' full'; } else lab = partDone(pi) + '/' + tot;
+    h += '<button class="tab' + (pi === S.tab ? ' on' : '') + st + '" data-tab="' + pi + '" role="tab"><b>' + LT[pi] + '</b> ' + esc(TAB[pi]) + '<span>' + lab + '</span></button>';
+  });
+  return h + '</nav>';
+}
+function updTabs(){ var t = document.querySelector('.tabs'); if(t) t.outerHTML = tabsHtml(); }
+function summary(){
+  var got = 0, max = 0, cnt = 0;
+  P.forEach(function(p, pi){ if(S.first[pi] !== undefined){ got += S.first[pi]; max += p.items.length; cnt++; } });
+  return {got:got, max:max, cnt:cnt};
+}
 
 function render(){
-  var h = '<h2>Bài tập</h2><p class="lead">' + ALL.length + ' câu. Làm xong tất cả rồi bấm <b>Nộp bài</b> ở cuối trang.</p>';
-  if(S.done){
-    var sc = score();
-    h += '<div class="score"><span class="big">' + sc + '/' + ALL.length + '</span><span class="msg">' + (S.review ? 'Lần ôn lại' : 'Lần nộp chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first + '/' + ALL.length : '') + '</span></div>';
-    h += '<p class="msg' + (S.sent ? ' ok' : '') + '" id="sendMsg">' + (S.sent ? '✓ Đã gửi kết quả cho cô.' : (S.review ? '' : 'Đang gửi kết quả cho cô…')) + '</p>';
-    h += '<div class="row" style="margin-top:4px"><button class="btn ghost" data-act="redo">Làm lại để ôn</button></div>';
+  if(S.tab === undefined || S.tab >= P.length) S.tab = 0;
+  var pi = S.tab, p = P[pi], done = !!S.dn[pi], sm = summary();
+  var h = '<p class="lead">Đề có ' + P.length + ' phần, ' + TOTAL + ' câu. Mỗi lần làm <b>một phần</b>, xong bấm <b>Nộp phần</b> ở cuối.'
+    + (sm.cnt ? ' Đã nộp ' + sm.cnt + '/' + P.length + ' phần · đúng ' + sm.got + '/' + sm.max + ' câu.' : '') + '</p>';
+  h += tabsHtml();
+  h += '<h3>' + esc(p.t) + '</h3><p class="lead">' + esc(p.lead) + '</p>';
+  if(done){
+    h += '<div class="score"><span class="big">' + partScore(pi) + '/' + p.items.length + '</span><span class="msg">' + (S.rev[pi] ? 'Lần ôn lại' : 'Lần nộp chính')
+      + ' · Điểm lần đầu gửi cô: ' + S.first[pi] + '/' + p.items.length + '</span></div>'
+      + '<p class="msg' + (S.sent[pi] ? ' ok' : '') + '" id="sendMsg">' + (S.sent[pi] ? '✓ Đã gửi kết quả phần này cho cô.' : (S.rev[pi] ? '' : 'Đang gửi kết quả cho cô…')) + '</p>';
   }
-  var n = 0;
-  P.forEach(function(p, pi){
-    h += '<h3>' + esc(p.t) + '</h3><p class="lead">' + esc(p.lead) + '</p>';
-    if(p.bank) h += '<div class="bank">' + p.bank.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
-    if(p.pass) h += '<div class="pass">' + p.pass.split('\n\n').map(function(t){ return '<p>' + esc(t).replace(/\((\d+)\) ___/g, '<span class="gap">($1) ______</span>') + '</p>'; }).join('') + '</div>';
-    p.items.forEach(function(it, i){
-      var id = pi + '-' + i, x = {p:pi, i:i, it:it, id:id}, ok = S.done ? isRight(x) : null, a = S.a[id];
-      n++;
-      h += '<div class="q">';
-      if(it.t === 'fill'){
-        var inp = '<input class="blank' + (S.done ? (ok ? ' ok' : ' bad') : '') + '" data-id="' + id + '" value="' + esc(a || '') + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (S.done ? ' readonly' : '') + ' aria-label="Câu ' + n + '">';
-        h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q).replace('___', inp) + '</p>';
-      } else if(it.t === 'mcq'){
-        h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q).replace(/___/g, '_______').replace(/\[(.+?)\]/g, '<u>$1</u>') + '</p><div class="opts' + (it.o.length === 3 ? ' three' : '') + '">';
-        it.o.forEach(function(o, j){
-          var cls = 'opt';
-          if(S.done){ if(Array.isArray(it.k) ? it.k.indexOf(j) >= 0 : j === it.k) cls += ' right'; else if(a === j) cls += ' wrong'; } else if(a === j) cls += ' sel';
-          h += '<button class="' + cls + '" data-id="' + id + '" data-j="' + j + '"' + (S.done ? ' disabled' : '') + '><b>' + L[j] + '.</b>' + esc(o).replace(/\[(.+?)\]/g, '<u>$1</u>') + '</button>';
-        });
-        h += '</div>';
-      } else {
-        h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q) + '</p><div class="wbox"><span class="arr">→</span><div class="in' + (S.done ? (ok ? ' ok' : ' bad') : '') + '"><span class="st">' + esc(it.s) + ' …</span><textarea rows="1" data-id="' + id + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (S.done ? ' readonly' : '') + ' aria-label="Câu ' + n + '">' + esc(a || '') + '</textarea></div></div>';
-      }
-      if(S.done){
-        var ans = it.t === 'mcq' ? [].concat(it.k).map(function(k){ return L[k] + '. ' + it.o[k].replace(/[\[\]]/g, ''); }).join(' / ') : it.a[0];
-        h += '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (ok ? '✓ Đúng: ' : '✗ Đáp án: ') + esc(ans) + '</p>'
-          + (it.t !== 'mcq' && it.a.length > 1 ? '<p class="msg">Cũng đúng: ' + it.a.slice(1).map(esc).join(' · ') + '</p>' : '')
-          + '<p>' + esc(it.e) + '</p>' + (it.v ? '<p class="vi">Dịch: ' + esc(it.v) + '</p>' : '') + '</div>';
-      }
+  if(p.pass) h += '<div class="pass">' + p.pass.split('\n\n').map(function(t){ return '<p>' + esc(t).replace(/\((\d+)\) ___/g, '<span class="gap">($1) ______</span>') + '</p>'; }).join('') + '</div>';
+  p.items.forEach(function(it, i){
+    var x = X(pi, i), id = x.id, ok = done ? isRight(x) : null, a = S.a[id], n = START[pi] + i + 1;
+    h += '<div class="q">';
+    if(it.t === 'fill'){
+      var inp = '<input class="blank' + (done ? (ok ? ' ok' : ' bad') : '') + '" data-id="' + id + '" value="' + esc(a || '') + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (done ? ' readonly' : '') + ' aria-label="Câu ' + n + '">';
+      h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q).replace('___', inp) + '</p>';
+    } else if(it.t === 'mcq'){
+      h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q).replace(/___/g, '_______').replace(/\[(.+?)\]/g, '<u>$1</u>') + '</p><div class="opts' + (it.o.length === 3 ? ' three' : '') + '">';
+      it.o.forEach(function(o, j){
+        var cls = 'opt';
+        if(done){ if(Array.isArray(it.k) ? it.k.indexOf(j) >= 0 : j === it.k) cls += ' right'; else if(a === j) cls += ' wrong'; } else if(a === j) cls += ' sel';
+        h += '<button class="' + cls + '" data-id="' + id + '" data-j="' + j + '"' + (done ? ' disabled' : '') + '><b>' + L[j] + '.</b>' + esc(o).replace(/\[(.+?)\]/g, '<u>$1</u>') + '</button>';
+      });
       h += '</div>';
-    });
+    } else {
+      h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q) + '</p><div class="wbox"><span class="arr">→</span><div class="in' + (done ? (ok ? ' ok' : ' bad') : '') + '"><span class="st">' + esc(it.s) + ' …</span><textarea rows="1" data-id="' + id + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (done ? ' readonly' : '') + ' aria-label="Câu ' + n + '">' + esc(a || '') + '</textarea></div></div>';
+    }
+    if(done){
+      var ans = it.t === 'mcq' ? [].concat(it.k).map(function(k){ return L[k] + '. ' + it.o[k].replace(/[\[\]]/g, ''); }).join(' / ') : it.a[0];
+      h += '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (ok ? '✓ Đúng: ' : '✗ Đáp án: ') + esc(ans) + '</p>'
+        + (it.t !== 'mcq' && it.a.length > 1 ? '<p class="msg">Cũng đúng: ' + it.a.slice(1).map(esc).join(' · ') + '</p>' : '')
+        + '<p>' + esc(it.e) + '</p>' + (it.v ? '<p class="vi">Dịch: ' + esc(it.v) + '</p>' : '') + '</div>';
+    }
+    h += '</div>';
   });
-  if(!S.done) h += '<div class="row"><button class="btn" data-act="submit">Nộp bài</button><span class="msg" id="subMsg"></span></div>';
+  h += '<div class="row">';
+  if(!done) h += '<button class="btn" data-act="submit">Nộp phần ' + LT[pi] + '</button><span class="msg" id="subMsg"></span>';
+  else h += '<button class="btn ghost" data-act="redo">Làm lại phần này để ôn</button>';
+  if(pi < P.length - 1) h += '<button class="btn' + (done ? '' : ' ghost') + '" data-tab="' + (pi + 1) + '">Phần tiếp: ' + esc(TAB[pi + 1]) + ' →</button>';
+  h += '</div>';
   $('main').innerHTML = h;
   [].forEach.call(document.querySelectorAll('textarea[data-id]'), grow);
 }
 function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
-function skills(){
-  var m = {}, out = [];
-  P.forEach(function(p, pi){ var s = m[p.k] || (m[p.k] = {k:p.k, got:0, max:0}); if(!s.n){ s.n = 1; out.push(s); }
-    p.items.forEach(function(it, i){ s.max++; if(S.firstOk && S.firstOk[pi + '-' + i]) s.got++; }); });
-  return out.map(function(s){ return {k:s.k, got:s.got, max:s.max}; });
-}
-function send(){
+function send(pi){
   if(!SHEET_URL) return;
-  var sc = S.first, max = ALL.length, pct = Math.round(sc / max * 100), secs = [];
-  P.forEach(function(p, pi){ var g = 0; p.items.forEach(function(it, i){ if(S.firstOk && S.firstOk[pi + '-' + i]) g++; }); secs.push({id:'p' + pi, title:p.t, score:g, max:p.items.length}); });
-  var payload = {name:$('sName').value.trim(), cls:$('sClass').value.trim(), unit:UNIT, latest:'all', sections:secs,
-    total:sc, max:max, pct:pct, skills:skills(),
-    comment:'HSG 100 câu ' + pct + '%: ' + (pct >= 80 ? 'làm tốt.' : pct >= 50 ? 'cần xem lại giải thích các câu sai.' : 'cần ôn lại cấu trúc, cụm từ và làm lại.')};
+  var secs = [], sk = {}, skl = [];
+  P.forEach(function(p, k){
+    if(S.first[k] === undefined) return;
+    secs.push({id:'p' + k, title:LT[k] + '. ' + TAB[k], score:S.first[k], max:p.items.length});
+    var s = sk[p.k]; if(!s){ s = sk[p.k] = {k:p.k, got:0, max:0}; skl.push(s); }
+    s.got += S.first[k]; s.max += p.items.length;
+  });
+  var sm = summary(), pct = Math.round(sm.got / sm.max * 100);
+  var payload = {name:$('sName').value.trim(), cls:$('sClass').value.trim(), unit:UNIT, latest:'p' + pi, sections:secs,
+    total:sm.got, max:sm.max, pct:pct, skills:skl,
+    comment:'HSG 100 câu – đã nộp ' + sm.cnt + '/' + P.length + ' phần, ' + pct + '%: ' + (pct >= 80 ? 'làm tốt.' : pct >= 50 ? 'cần xem lại giải thích các câu sai.' : 'cần ôn lại cấu trúc, cụm từ và làm lại.')};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
-    .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '✓ Đã gửi kết quả cho cô.'; } })
-    .catch(function(){ var m = $('sendMsg'); if(m){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
+    .then(function(){ S.sent[pi] = true; save(); var m = $('sendMsg'); if(m && S.tab === pi){ m.className = 'msg ok'; m.textContent = '✓ Đã gửi kết quả phần này cho cô.'; } })
+    .catch(function(){ var m = $('sendMsg'); if(m && S.tab === pi){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
 }
 function submit(){
-  var msg = $('subMsg'), miss = [];
+  var pi = S.tab, msg = $('subMsg'), miss = [];
   if(!$('sName').value.trim() || !$('sClass').value.trim()){ msg.className = 'msg warn'; msg.textContent = 'Em nhập họ tên và lớp ở trên trước nhé.'; $('sName').focus(); return; }
-  ALL.forEach(function(x, k){ if(!answered(x)) miss.push(k + 1); });
+  P[pi].items.forEach(function(it, i){ if(!answered(X(pi, i))) miss.push(START[pi] + i + 1); });
   if(miss.length){ msg.className = 'msg warn'; msg.textContent = 'Còn ' + miss.length + ' câu chưa làm: ' + miss.join(', '); return; }
-  S.done = true;
-  var firstTime = S.first === undefined;
-  if(firstTime){ S.first = score(); S.firstOk = {}; ALL.forEach(function(x){ if(isRight(x)) S.firstOk[x.id] = 1; }); S.review = false; }
+  S.dn[pi] = true;
+  var firstTime = S.first[pi] === undefined;
+  if(firstTime) S.first[pi] = partScore(pi);
   save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'});
-  if(firstTime) send();
+  if(firstTime) send(pi);
 }
+function goTab(t){ S.tab = t; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
 
 document.addEventListener('click', function(e){
   var o = e.target.closest('.opt');
-  if(o && !o.disabled){ S.a[o.dataset.id] = +o.dataset.j; save(); render(); return; }
+  if(o && !o.disabled){ S.a[o.dataset.id] = +o.dataset.j; save(); [].forEach.call(document.querySelectorAll('.opt[data-id="' + o.dataset.id + '"]'), function(b){ b.classList.toggle('sel', b === o); }); updTabs(); return; }
+  var tb = e.target.closest('[data-tab]'); if(tb){ goTab(+tb.dataset.tab); return; }
   var b = e.target.closest('[data-act]'); if(!b) return;
   if(b.dataset.act === 'submit') submit();
-  else if(b.dataset.act === 'redo'){ S.a = {}; S.done = false; S.review = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
-  else if(b.dataset.act === 'resend') send();
+  else if(b.dataset.act === 'redo'){ var pi = S.tab; P[pi].items.forEach(function(it, i){ delete S.a[pi + '-' + i]; }); S.dn[pi] = false; S.rev[pi] = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
+  else if(b.dataset.act === 'resend') send(S.tab);
 });
 document.addEventListener('input', function(e){
   var t = e.target;
-  if(t.dataset && t.dataset.id && !S.done){ S.a[t.dataset.id] = t.value.replace(/\n/g, ' '); save(); if(t.tagName === 'TEXTAREA') grow(t); }
+  if(t.dataset && t.dataset.id && !S.dn[S.tab]){ S.a[t.dataset.id] = t.value.replace(/\n/g, ' '); save(); if(t.tagName === 'TEXTAREA') grow(t); updTabs(); }
   if(t.id === 'sName' || t.id === 'sClass') saveWho();
 });
 document.addEventListener('keydown', function(e){
@@ -250,8 +280,8 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-$('rule').innerHTML = 'Làm đủ ' + ALL.length + ' câu mới nộp được. Lần nộp đầu tiên được gửi cho cô; sau đó em có thể bấm <b>Làm lại để ôn</b>.';
+$('rule').innerHTML = 'Đề chia ' + P.length + ' phần. Làm đủ các câu của một phần mới nộp được phần đó. Lần nộp đầu của mỗi phần được gửi cho cô; sau đó em có thể bấm <b>Làm lại phần này để ôn</b>.';
 load(); loadWho(); render();
-if(S.first !== undefined && !S.sent && !S.review && $('sName').value.trim()) send();
+P.forEach(function(p, pi){ if(S.first[pi] !== undefined && !S.sent[pi] && !S.rev[pi] && $('sName').value.trim()) send(pi); });
 </script>
 </body></html>
