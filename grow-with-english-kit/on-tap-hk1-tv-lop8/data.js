@@ -384,3 +384,270 @@ S(7,[
 ]}
 );
 })();
+
+/* ===== ĐỀ 4 và ĐỀ 5: ưu tiên cụm từ, cụm động từ, cụm giới từ ===== */
+(function(){
+var B = window.DE[0].parts;
+var LEAD = {
+ 2:'Chọn từ / cụm từ đúng để hoàn thành câu (chú ý cụm từ cố định, cụm động từ).',
+ 3:'Chọn từ / cụm từ ĐỒNG NGHĨA hoặc TRÁI NGHĨA (xem yêu cầu đầu câu) với phần gạch chân.',
+ 4:'Gõ nghĩa tiếng Việt của cụm từ tiếng Anh (gõ có dấu hoặc không dấu đều được).',
+ 5:'Viết cụm từ tiếng Anh có nghĩa cho sẵn (chữ cái đầu đã gợi ý trong ô).'
+};
+function S(i, it){
+ if(i === 6) return {tab:'Giới từ', t:'G · Điền giới từ / tiểu từ', k:'tv', lead:'Điền MỘT giới từ hoặc tiểu từ thích hợp vào chỗ trống (in, on, at, for, up, off…).', items:it};
+ var p = B[i]; return {tab:p.tab, t:p.t, k:p.k, say:p.say, lead:LEAD[i] || p.lead, items:it};
+}
+function M(q, o, k, e, v){ return {t:'mcq', q:q, o:o, k:k, e:e, v:v}; }
+function A(o, k, e){ return {t:'mcq', q:'', o:o, k:k, e:e}; }
+function R(pass, o, k, e, v){ var r = M('', o, k, e, v); if(pass) r.pass = pass; return r; }
+function F(q, a, e, v, h){ var r = {t:'fill', q:q, a:a, e:e, v:v}; if(h) r.h = h; return r; }
+function W(q, h, a, e){ return F(q, a, e, undefined, h); }
+function V(w, p, a, e){ return {t:'vi', w:w, p:p, a:a, e:e}; }
+window.DE.push(
+{ // ĐỀ 4
+parts:[
+S(0,[
+ A(['h[ou]se','m[ou]ntain','gr[ou]p','gr[ou]nd'], 2, 'group /ɡruːp/ – "ou" đọc /uː/; house, mountain, ground – đọc /aʊ/.'),
+ A(['c[a]ttle','f[a]mily','r[a]ise','h[a]bit'], 2, 'raise /reɪz/ – "a" đọc /eɪ/; cattle, family, habit – đọc /æ/.'),
+ A(['w[ea]ve','f[ea]st','m[ea]l','br[ea]kfast'], 3, 'breakfast /ˈbrekfəst/ – "ea" đọc /e/; weave, feast, meal – đọc /iː/.'),
+ A(['hous[es]','cloth[es]','dress[es]','villag[es]'], 1, 'clothes /kləʊðz/ – "es" đọc /z/; houses, dresses, villages – đọc /ɪz/.'),
+ A(['[ch]ild','[ch]urch','[ch]aracter','[ch]opsticks'], 2, 'character /ˈkærəktə/ – "ch" đọc /k/; child, church, chopsticks – đọc /tʃ/.'),
+ A(['c[oo]k','f[oo]d','b[oo]k','l[oo]k'], 1, 'food /fuːd/ – "oo" đọc /uː/; cook, book, look – đọc /ʊ/.'),
+ A(['cel[e]brate','r[e]lative','m[e]mber','r[e]turn'], 3, 'return /rɪˈtɜːn/ – "e" đọc /ɪ/; celebrate, relative, member – đọc /e/.'),
+ A(['wash[ed]','danc[ed]','visit[ed]','cook[ed]'], 2, 'visited /ˈvɪzɪtɪd/ – "ed" đọc /ɪd/; washed, danced, cooked – đọc /t/.')
+]),
+S(1,[
+ A(['custom','culture','festival','tradition'], 3, 'tradition /trəˈdɪʃn/ nhấn âm 2; custom, culture, festival nhấn âm 1.'),
+ A(['ethnic','village','attract','minor'], 2, 'attract /əˈtrækt/ nhấn âm 2; ethnic, village, minor nhấn âm 1.'),
+ A(['ancestor','relative','festival','important'], 3, 'important /ɪmˈpɔːtnt/ nhấn âm 2; ancestor, relative, festival nhấn âm 1.'),
+ A(['lifestyle','habit','prefer','member'], 2, 'prefer /prɪˈfɜː/ nhấn âm 2; lifestyle, habit, member nhấn âm 1.'),
+ A(['remember','celebrate','decorate','visitor'], 0, 'remember /rɪˈmembə/ nhấn âm 2; celebrate, decorate, visitor nhấn âm 1.'),
+ A(['follow','behave','gather','worship'], 1, 'behave /bɪˈheɪv/ nhấn âm 2; follow, gather, worship nhấn âm 1.'),
+ A(['traditional','particular','generation','community'], 2, 'generation /ˌdʒenəˈreɪʃn/ nhấn âm 3; traditional, particular, community nhấn âm 2.'),
+ A(['ancestor','reunion','encourage','tradition'], 0, 'ancestor /ˈænsestə/ nhấn âm 1; reunion, encourage, tradition nhấn âm 2.')
+]),
+S(2,[
+ M('The Ede people ___ part in the gong festival every spring.', ['take','make','do','join'], 0, 'take part in: tham gia.', 'Người Ê-đê tham gia lễ hội cồng chiêng mỗi mùa xuân.'),
+ M('Ethnic minorities are proud ___ their traditional costumes.', ['in','of','on','with'], 1, 'be proud of: tự hào về.', 'Các dân tộc thiểu số tự hào về trang phục truyền thống của mình.'),
+ M('The girls help their mothers ___ after the younger children.', ['take','care','look','keep'], 2, 'look after: chăm sóc, trông nom.', 'Các cô gái giúp mẹ trông các em nhỏ.'),
+ M('The custom of giving lucky money has been ___ down for generations.', ['given','put','taken','passed'], 3, 'pass down: truyền lại (qua các thế hệ).', 'Phong tục lì xì đã được truyền lại qua nhiều thế hệ.'),
+ M('On the first day of Tet, we often ___ a visit to our grandparents.', ['pay','give','take','go'], 0, 'pay a visit to sb: đến thăm ai.', 'Ngày mùng Một Tết, chúng tôi thường đến thăm ông bà.'),
+ M('It is the ___ to wear áo dài on special occasions.', ['habit','custom','culture','belief'], 1, 'it is the custom to + V: theo phong tục thì…', 'Theo phong tục, người ta mặc áo dài vào những dịp đặc biệt.'),
+ M('According to Vietnamese table ___, younger people wait for the oldest to start eating.', ['behaviours','actions','styles','manners'], 3, 'table manners: phép lịch sự trên bàn ăn.', 'Theo phép lịch sự trên bàn ăn của người Việt, người nhỏ tuổi chờ người lớn tuổi nhất ăn trước.'),
+ M('Families often ___ their ancestors on the anniversary of their death.', ['follow','believe','worship','behave'], 2, 'worship ancestors: thờ cúng tổ tiên.', 'Các gia đình thường cúng tổ tiên vào ngày giỗ.'),
+ M('I like to hang ___ with my friends at the weekend.', ['up','out','on','off'], 1, 'hang out (with sb): đi chơi (với ai).', 'Tôi thích đi chơi với bạn bè vào cuối tuần.'),
+ M('Many people are used to ___ fast food.', ['eat','ate','eating','eaten'], 2, 'be used to + V-ing: quen với việc…', 'Nhiều người đã quen ăn đồ ăn nhanh.'),
+ M('We should keep in ___ with our old friends.', ['hand','mind','line','touch'], 3, 'keep in touch with: giữ liên lạc với.', 'Chúng ta nên giữ liên lạc với bạn cũ.'),
+ M('My dad has decided to give ___ smoking.', ['up','off','in','away'], 0, 'give up: từ bỏ.', 'Bố tôi đã quyết định bỏ thuốc lá.'),
+ M('My sister has recently taken ___ yoga to stay healthy.', ['off','up','on','over'], 1, 'take up: bắt đầu (một sở thích, môn tập).', 'Chị tôi mới bắt đầu tập yoga để giữ sức khỏe.'),
+ M('Teenagers spend a lot of time ___ social media.', ['in','at','on','for'], 2, 'spend time on sth: dành thời gian vào việc gì.', 'Thanh thiếu niên dành nhiều thời gian cho mạng xã hội.'),
+ M('Because of the storm, all lessons were held ___.', ['online','offline','inline','outline'], 0, 'held online: tổ chức trực tuyến.', 'Vì bão, tất cả buổi học được tổ chức trực tuyến.'),
+ M('My grandparents prefer a quiet way of ___ in the countryside.', ['lives','alive','lively','life'], 3, 'way of life: lối sống.', 'Ông bà tôi thích lối sống yên bình ở nông thôn.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) Many students [took part in] the folk dance festival.', ['participated in','gave up','looked after','set up'], 0, 'take part in = participate in: tham gia.', 'Nhiều học sinh tham gia lễ hội múa dân gian.'),
+ M('(TRÁI nghĩa) My grandfather [gave up] smoking last year.', ['stopped','started','quit','avoided'], 1, 'give up (bỏ) ≠ start (bắt đầu).', 'Ông tôi bỏ thuốc lá năm ngoái.'),
+ M('(ĐỒNG nghĩa) My mother [looks after] the family very well.', ['looks for','looks at','takes care of','looks up'], 2, 'look after = take care of: chăm sóc.', 'Mẹ tôi chăm sóc gia đình rất chu đáo.'),
+ M('(TRÁI nghĩa) The young couple decided to [break with] tradition and have a small wedding.', ['ignore','leave','change','follow'], 3, 'break with tradition (phá lệ) ≠ follow tradition (theo truyền thống).', 'Đôi bạn trẻ quyết định không theo truyền thống và tổ chức đám cưới nhỏ.'),
+ M('(ĐỒNG nghĩa) We [get together] with our relatives at Tet.', ['meet','leave','argue','call'], 0, 'get together = meet: gặp gỡ, sum họp.', 'Chúng tôi sum họp với họ hàng vào dịp Tết.'),
+ M('(TRÁI nghĩa) She [is fond of] cooking traditional food.', ['likes','dislikes','loves','enjoys'], 1, 'be fond of (thích) ≠ dislike (không thích).', 'Cô ấy thích nấu món ăn truyền thống.'),
+ M('(ĐỒNG nghĩa) Let\'s [find out] more about the Cham people.', ['forget','hide','discover','avoid'], 2, 'find out = discover: tìm hiểu, khám phá.', 'Hãy tìm hiểu thêm về người Chăm.'),
+ M('(TRÁI nghĩa) Please [turn on] the light; it\'s dark.', ['switch on','open','start','turn off'], 3, 'turn on (bật) ≠ turn off (tắt).', 'Làm ơn bật đèn lên; trời tối rồi.')
+]),
+S(4,[
+ V('take part in','v',['tham gia','tham dự'],'take part in (v): tham gia.'),
+ V('look after','v',['chăm sóc','trông nom','trông','coi sóc','chăm'],'look after (v): chăm sóc.'),
+ V('pass down','v',['truyền lại','lưu truyền','truyền','truyền cho','để lại'],'pass down (v): truyền lại.'),
+ V('be proud of','v',['tự hào về','tự hào','hãnh diện'],'be proud of: tự hào về.'),
+ V('stilt house','n',['nhà sàn'],'stilt house (n): nhà sàn.'),
+ V('terraced field','n',['ruộng bậc thang','ruộng bậc thềm'],'terraced field (n): ruộng bậc thang.'),
+ V('ethnic minority','n',['dân tộc thiểu số','người dân tộc thiểu số','dân tộc ít người'],'ethnic minority (n): dân tộc thiểu số.'),
+ V('table manners','n',['phép lịch sự trên bàn ăn','phép lịch sự khi ăn','quy tắc ăn uống','phép tắc ăn uống','cách cư xử trên bàn ăn','văn hóa ăn uống','phép ăn uống','lịch sự khi ăn'],'table manners (n): phép lịch sự trên bàn ăn.'),
+ V('family reunion','n',['đoàn tụ gia đình','sum họp gia đình','đoàn viên','gia đình đoàn tụ','gia đình sum họp','họp mặt gia đình','sum vầy'],'family reunion (n): sum họp gia đình.'),
+ V('worship ancestors','v',['thờ cúng tổ tiên','thờ tổ tiên','cúng tổ tiên','thờ phụng tổ tiên'],'worship ancestors (v): thờ cúng tổ tiên.'),
+ V('hang out','v',['đi chơi','tụ tập','la cà','chơi'],'hang out (v): đi chơi.'),
+ V('take up','v',['bắt đầu','theo học','bắt đầu tập','bắt đầu học','theo đuổi'],'take up (v): bắt đầu (một sở thích, môn học).'),
+ V('keep in touch','v',['giữ liên lạc','liên lạc'],'keep in touch (v): giữ liên lạc.'),
+ V('way of life','n',['lối sống','cách sống','nếp sống'],'way of life (n): lối sống.'),
+ V('be used to','v',['quen với','đã quen','quen'],'be used to + V-ing: quen với việc gì.')
+]),
+S(5,[
+ W('nhà rông, nhà cộng đồng (cụm 2 từ) → ___','c…',['communal house','communal houses'],'communal house: nhà rông.'),
+ W('trang phục truyền thống (cụm 2 từ) → ___','t…',['traditional costume','traditional costumes','traditional clothes','traditional clothing'],'traditional costume: trang phục truyền thống.'),
+ W('dệt vải (cụm động từ, 2 từ) → ___','w…',['weave cloth'],'weave cloth: dệt vải.'),
+ W('nuôi gia súc (cụm 2 từ) → ___','r…',['raise cattle'],'raise cattle: chăn nuôi gia súc.'),
+ W('điệu múa dân gian (cụm 2 từ) → ___','f…',['folk dance','folk dances'],'folk dance: múa dân gian.'),
+ W('tiền lì xì (cụm 2 từ) → ___','l…',['lucky money'],'lucky money: tiền lì xì.'),
+ W('thăm họ hàng (cụm 2 từ) → ___','v…',['visit relatives','visit our relatives','visit my relatives'],'visit relatives: thăm họ hàng.'),
+ W('tuân theo truyền thống (cụm động từ) → ___','f…',['follow tradition','follow traditions','follow a tradition','follow the tradition','follow the traditions'],'follow tradition: theo truyền thống.'),
+ W('ăn ở ngoài, ăn tiệm (cụm động từ) → ___','e…',['eat out'],'eat out: ăn ở ngoài.'),
+ W('tụ họp, gặp gỡ (cụm động từ) → ___','g…',['get together'],'get together: tụ họp.'),
+ W('từ bỏ (cụm động từ) → ___','g…',['give up'],'give up: từ bỏ.'),
+ W('lớn lên (cụm động từ) → ___','g…',['grow up'],'grow up: lớn lên.'),
+ W('tìm ra, tìm hiểu (cụm động từ) → ___','f…',['find out'],'find out: tìm ra, tìm hiểu.'),
+ W('trực tiếp, mặt đối mặt (adj) → ___','f…',['face-to-face','face to face'],'face-to-face: trực tiếp.'),
+ W('mua sắm trực tuyến (cụm 2 từ) → ___','o…',['online shopping','shop online','shopping online'],'online shopping: mua sắm trực tuyến.')
+]),
+S(6,[
+ F('The Tay people are famous ___ their folk songs.',['for'],'be famous for: nổi tiếng về.','Người Tày nổi tiếng với các làn điệu dân ca.'),
+ F('My sister is interested ___ learning about ethnic cultures.',['in'],'be interested in: quan tâm, thích.','Chị tôi thích tìm hiểu văn hóa các dân tộc.'),
+ F('Many ethnic groups live ___ mountainous areas.',['in'],'live in + nơi chốn (khu vực): sống ở.','Nhiều dân tộc sống ở vùng núi.'),
+ F('The festival takes place ___ the first day of the lunar new year.',['on'],'on + ngày cụ thể.','Lễ hội diễn ra vào ngày đầu năm âm lịch.'),
+ F('We usually visit our grandparents ___ Tet.',['at','during'],'at Tet / during Tet: vào dịp Tết.','Chúng tôi thường về thăm ông bà dịp Tết.'),
+ F('Many ethnic minorities depend ___ farming for their living.',['on','upon'],'depend on: phụ thuộc vào.','Nhiều dân tộc thiểu số sống phụ thuộc vào nghề nông.'),
+ F('Children should be polite ___ older people.',['to'],'be polite to sb: lễ phép với ai.','Trẻ em nên lễ phép với người lớn tuổi.'),
+ F('She is good ___ weaving cloth.',['at'],'be good at: giỏi về.','Cô ấy dệt vải rất giỏi.'),
+ F('They have set ___ a new school for ethnic children.',['up'],'set up: thành lập, xây dựng.','Họ đã lập một ngôi trường mới cho trẻ em dân tộc.'),
+ F('Please put ___ your coat; it\'s cold outside.',['on'],'put on: mặc vào.','Mặc áo khoác vào nhé; ngoài trời lạnh.'),
+ F('I\'m looking forward ___ the Mid-Autumn Festival.',['to'],'look forward to: mong chờ.','Tôi đang mong chờ Tết Trung thu.'),
+ F('My brother gets ___ well with his classmates.',['on','along'],'get on/along well with: hòa hợp với.','Anh tôi rất hòa hợp với các bạn cùng lớp.'),
+ F('My grandparents are not used ___ using smartphones.',['to'],'be used to + V-ing: quen với việc…','Ông bà tôi chưa quen dùng điện thoại thông minh.'),
+ F('Many teenagers are addicted ___ online games.',['to'],'be addicted to: nghiện.','Nhiều thanh thiếu niên nghiện trò chơi trực tuyến.'),
+ F('We should cut down ___ fast food.',['on'],'cut down on: cắt giảm.','Chúng ta nên ăn bớt đồ ăn nhanh.')
+]),
+S(7,[
+ R('The Hmong people mainly live {1} the mountains in the north of Viet Nam. They live in wooden houses and grow rice and corn on {2} fields. Hmong women are good {3} weaving and making colourful clothes. The Hmong are famous {4} their New Year festival, when young people take {5} in folk games and play the khèn.',
+   ['in','on','at','to'], 0, 'live in the mountains: sống ở vùng núi.', 'Người Mông chủ yếu sống ở vùng núi phía Bắc Việt Nam.'),
+ R('', ['stilt','terraced','communal','floating'], 1, 'terraced fields: ruộng bậc thang.', 'Họ sống trong nhà gỗ, trồng lúa và ngô trên ruộng bậc thang.'),
+ R('', ['in','on','at','for'], 2, 'be good at: giỏi về.', 'Phụ nữ Mông giỏi dệt vải và may quần áo sặc sỡ.'),
+ R('', ['of','with','by','for'], 3, 'be famous for: nổi tiếng về.', 'Người Mông nổi tiếng với lễ hội mừng năm mới…'),
+ R('', ['part','place','care','over'], 0, 'take part in: tham gia.', '… khi thanh niên tham gia trò chơi dân gian và thổi khèn.'),
+ R('In Viet Nam, Tet is the most important time for family {1}. Before Tet, people clean and decorate their houses. On New Year\'s Eve, families gather to {2} their ancestors. On the first day of the new year, children wish their grandparents good health and receive lucky {3}. Many of these customs have been passed {4} from generation to generation. Young people should keep these traditions {5} because they are an important part of our culture.',
+   ['meetings','reunions','parties','members'], 1, 'family reunions: sum họp gia đình.', 'Ở Việt Nam, Tết là dịp quan trọng nhất để gia đình sum họp.'),
+ R('', ['follow','believe','worship','celebrate'], 2, 'worship ancestors: cúng tổ tiên.', 'Trước Tết, mọi người dọn dẹp, trang trí nhà cửa. Đêm Giao thừa, gia đình quây quần cúng tổ tiên.'),
+ R('', ['cash','coins','paper','money'], 3, 'lucky money: tiền lì xì.', 'Mùng Một, trẻ em chúc ông bà mạnh khỏe và nhận tiền lì xì.'),
+ R('', ['down','up','on','off'], 0, 'pass down: truyền lại.', 'Nhiều phong tục được truyền lại từ thế hệ này sang thế hệ khác.'),
+ R('', ['live','alive','living','life'], 1, 'keep sth alive: giữ gìn, duy trì.', 'Người trẻ nên gìn giữ những truyền thống này vì chúng là một phần quan trọng của văn hóa.'),
+ R('Our lifestyles have changed a lot. In the past, people often {1} together for meals, but now many people eat {2} or order food online. Teenagers spend hours {3} their phones and hang {4} with friends on social media. However, some young people are trying to cut down {5} screen time and take up outdoor activities.',
+   ['got','went','kept','turned'], 0, 'get together: tụ họp.', 'Lối sống của chúng ta đã thay đổi nhiều. Trước đây mọi người thường quây quần ăn cơm…'),
+ R('', ['on','up','out','off'], 2, 'eat out: ăn ở ngoài.', '… nhưng giờ nhiều người ăn ngoài hoặc đặt đồ ăn trên mạng.'),
+ R('', ['in','on','at','with'], 1, 'on their phones: dùng điện thoại.', 'Thanh thiếu niên dành hàng giờ trên điện thoại…'),
+ R('', ['up','on','off','out'], 3, 'hang out: đi chơi, giao lưu.', '… và giao lưu với bạn bè trên mạng xã hội.'),
+ R('', ['on','in','at','to'], 0, 'cut down on: cắt giảm.', 'Tuy nhiên, một số bạn trẻ đang cố giảm thời gian dùng màn hình và bắt đầu chơi thể thao ngoài trời.')
+])
+]},
+{ // ĐỀ 5
+parts:[
+S(0,[
+ A(['b[a]mboo','c[a]ttle','b[a]nk','n[a]me'], 3, 'name /neɪm/ – "a" đọc /eɪ/; bamboo, cattle, bank – đọc /æ/.'),
+ A(['r[i]ce','l[i]fe','v[i]llage','t[i]me'], 2, 'village /ˈvɪlɪdʒ/ – "i" đọc /ɪ/; rice, life, time – đọc /aɪ/.'),
+ A(['h[o]me','g[o]ng','p[o]t','c[o]stume'], 0, 'home /həʊm/ – "o" đọc /əʊ/; gong, pot, costume – đọc /ɒ/.'),
+ A(['pass[ed]','wish[ed]','decorat[ed]','watch[ed]'], 2, 'decorated /ˈdekəreɪtɪd/ – "ed" đọc /ɪd/; passed, wished, watched – đọc /t/.'),
+ A(['[th]ey','[th]ank','[th]ink','[th]ree'], 0, 'they /ðeɪ/ – "th" đọc /ð/; thank, think, three – đọc /θ/.'),
+ A(['r[ea]d','gr[ea]t','m[ea]t','t[ea]'], 1, 'great /ɡreɪt/ – "ea" đọc /eɪ/; read, meat, tea – đọc /iː/.'),
+ A(['b[ow]l','gr[ow]','kn[ow]','h[ow]'], 3, 'how /haʊ/ – "ow" đọc /aʊ/; bowl, grow, know – đọc /əʊ/.'),
+ A(['custom[s]','relative[s]','habit[s]','ancestor[s]'], 2, 'habits /ˈhæbɪts/ – "s" đọc /s/; customs, relatives, ancestors – đọc /z/.')
+]),
+S(1,[
+ A(['costume','bamboo','culture','village'], 1, 'bamboo /bæmˈbuː/ nhấn âm 2; costume, culture, village nhấn âm 1.'),
+ A(['harvest','ancestor','festival','tradition'], 3, 'tradition /trəˈdɪʃn/ nhấn âm 2; harvest, ancestor, festival nhấn âm 1.'),
+ A(['decorate','celebrate','behaviour','generous'], 2, 'behaviour /bɪˈheɪvjə/ nhấn âm 2; decorate, celebrate, generous nhấn âm 1.'),
+ A(['connect','media','habit','gadget'], 0, 'connect /kəˈnekt/ nhấn âm 2; media, habit, gadget nhấn âm 1.'),
+ A(['addicted','popular','convenient','important'], 1, 'popular /ˈpɒpjələ/ nhấn âm 1; addicted, convenient, important nhấn âm 2.'),
+ A(['relax','active','modern','outdoor'], 0, 'relax /rɪˈlæks/ nhấn âm 2; active, modern, outdoor nhấn âm 1.'),
+ A(['entertainment','information','education','technology'], 3, 'technology /tekˈnɒlədʒi/ nhấn âm 2; entertainment, information, education nhấn âm 3.'),
+ A(['visit','offer','respect','worship'], 2, 'respect /rɪˈspekt/ nhấn âm 2; visit, offer, worship nhấn âm 1.')
+]),
+S(2,[
+ M('Many people in the mountains ___ cattle such as buffaloes and cows.', ['raise','rise','plant','grow'], 0, 'raise cattle: chăn nuôi gia súc.', 'Nhiều người vùng núi nuôi trâu bò.'),
+ M('My grandmother taught me how to ___ cloth on a loom.', ['sew','weave','wear','wash'], 1, 'weave cloth (on a loom): dệt vải (trên khung cửi).', 'Bà dạy tôi dệt vải trên khung cửi.'),
+ M('The Cham people are well ___ for their towers and pottery.', ['famous','popular','known','good'], 2, 'be well known for: nổi tiếng về.', 'Người Chăm nổi tiếng với tháp và gốm.'),
+ M('We should ___ attention to good table manners.', ['give','take','make','pay'], 3, 'pay attention to: chú ý đến.', 'Chúng ta nên chú ý đến phép lịch sự trên bàn ăn.'),
+ M('You should ___ your shoes before entering a Japanese house.', ['take off','put on','turn off','get off'], 0, 'take off: cởi (giày, áo).', 'Bạn nên cởi giày trước khi vào nhà người Nhật.'),
+ M('My family has a ___ of visiting the pagoda on the first day of Tet.', ['condition','tradition','situation','position'], 1, 'have a tradition of + V-ing: có truyền thống…', 'Gia đình tôi có truyền thống đi chùa ngày mùng Một Tết.'),
+ M('I usually ___ my free time playing badminton.', ['cost','take','spend','pay'], 2, 'spend time + V-ing: dành thời gian làm gì.', 'Tôi thường dành thời gian rảnh chơi cầu lông.'),
+ M('My parents don\'t allow me to stay ___ late on weekdays.', ['on','off','in','up'], 3, 'stay up late: thức khuya.', 'Bố mẹ không cho tôi thức khuya vào ngày thường.'),
+ M('We can do our shopping ___ the Internet.', ['on','at','by','in'], 0, 'on the Internet: trên mạng.', 'Chúng ta có thể mua sắm trên mạng.'),
+ M('Teenagers are spending too much time ___ screens.', ['across','in front of','under','among'], 1, 'in front of screens: trước màn hình.', 'Thanh thiếu niên đang dành quá nhiều thời gian trước màn hình.'),
+ M('My brother is ___ of playing computer games.', ['keen','interested','fond','good'], 2, 'be fond of: thích (keen on, interested in, good at dùng giới từ khác).', 'Anh tôi thích chơi trò chơi máy tính.'),
+ M('I\'m crazy ___ K-pop music.', ['of','at','in','about'], 3, 'be crazy about: mê, cuồng.', 'Tôi mê nhạc K-pop.'),
+ M('We often ___ a picnic in the park at weekends.', ['have','make','do','play'], 0, 'have a picnic: đi dã ngoại.', 'Chúng tôi thường đi dã ngoại ở công viên vào cuối tuần.'),
+ M('My grandparents ___ a living by growing vegetables.', ['win','earn','gain','take'], 1, 'earn a living: kiếm sống.', 'Ông bà tôi kiếm sống bằng nghề trồng rau.'),
+ M('In the past, people ___ letters to keep in touch.', ['said','told','wrote','spoke'], 2, 'write letters: viết thư.', 'Ngày xưa người ta viết thư để giữ liên lạc.'),
+ M('She was brought ___ in a small village in Ha Giang.', ['on','off','out','up'], 3, 'be brought up: được nuôi dạy, lớn lên.', 'Cô ấy được nuôi dạy ở một bản nhỏ tại Hà Giang.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) The Cham people [are famous for] their pottery.', ['are well known for','are tired of','are afraid of','are bored with'], 0, 'be famous for = be well known for: nổi tiếng về.', 'Người Chăm nổi tiếng về đồ gốm.'),
+ M('(TRÁI nghĩa) Please [take off] your hat when you enter the pagoda.', ['remove','put on','hang up','throw away'], 1, 'take off (cởi) ≠ put on (đội, mặc vào).', 'Hãy bỏ mũ khi vào chùa.'),
+ M('(ĐỒNG nghĩa) We should [carry on] our family traditions.', ['stop','change','continue','forget'], 2, 'carry on = continue: tiếp tục, duy trì.', 'Chúng ta nên tiếp nối truyền thống gia đình.'),
+ M('(TRÁI nghĩa) More young people [show interest in] traditional crafts.', ['care about','are keen on','like','lose interest in'], 3, 'show interest in (quan tâm) ≠ lose interest in (mất hứng thú).', 'Ngày càng nhiều bạn trẻ quan tâm đến nghề thủ công truyền thống.'),
+ M('(ĐỒNG nghĩa) My grandparents [brought up] five children.', ['raised','carried','lifted','built'], 0, 'bring up = raise: nuôi dạy.', 'Ông bà tôi nuôi dạy năm người con.'),
+ M('(TRÁI nghĩa) Teenagers today often [stay up late].', ['wake up late','go to bed early','sleep in','get up late'], 1, 'stay up late (thức khuya) ≠ go to bed early (đi ngủ sớm).', 'Thanh thiếu niên ngày nay thường thức khuya.'),
+ M('(ĐỒNG nghĩa) I [ran into] an old friend at the market.', ['avoided','called','met by chance','waited for'], 2, 'run into = meet by chance: tình cờ gặp.', 'Tôi tình cờ gặp một người bạn cũ ở chợ.'),
+ M('(TRÁI nghĩa) The villagers want to [keep] their old traditions.', ['maintain','preserve','follow','abandon'], 3, 'keep (giữ) ≠ abandon (từ bỏ).', 'Dân làng muốn giữ gìn những truyền thống xưa.')
+]),
+S(4,[
+ V('communal house','n',['nhà rông','nhà cộng đồng','nhà sinh hoạt cộng đồng','nhà văn hóa','nhà chung','đình làng','nhà làng'],'communal house (n): nhà rông, nhà cộng đồng.'),
+ V('raise cattle','v',['nuôi gia súc','chăn nuôi gia súc','nuôi trâu bò','chăn nuôi','nuôi bò','nuôi trâu'],'raise cattle (v): chăn nuôi gia súc.'),
+ V('folk song','n',['dân ca','bài hát dân gian','bài dân ca','ca dao'],'folk song (n): dân ca.'),
+ V('weave cloth','v',['dệt vải','dệt'],'weave cloth (v): dệt vải.'),
+ V('traditional costume','n',['trang phục truyền thống','quần áo truyền thống','trang phục dân tộc','y phục truyền thống'],'traditional costume (n): trang phục truyền thống.'),
+ V('lucky money','n',['tiền lì xì','lì xì','tiền mừng tuổi','mừng tuổi','tiền may mắn'],'lucky money (n): tiền lì xì.'),
+ V('pay a visit','v',['đến thăm','thăm','ghé thăm','viếng thăm'],'pay a visit (to sb) (v): đến thăm (ai).'),
+ V('break with tradition','v',['phá vỡ truyền thống','phá bỏ truyền thống','không theo truyền thống','bỏ truyền thống','phá lệ','từ bỏ truyền thống'],'break with tradition (v): không theo truyền thống.'),
+ V('bring up','v',['nuôi dạy','nuôi nấng','nuôi','nuôi lớn','dạy dỗ'],'bring up (v): nuôi dạy.'),
+ V('carry on','v',['tiếp tục','duy trì','tiếp nối'],'carry on (v): tiếp tục.'),
+ V('eat out','v',['ăn ngoài','ăn ở ngoài','ăn tiệm','ăn nhà hàng','đi ăn ngoài','ăn hàng'],'eat out (v): ăn ở ngoài.'),
+ V('stay up late','v',['thức khuya'],'stay up late (v): thức khuya.'),
+ V('be fond of','v',['thích','yêu thích','mê'],'be fond of: thích.'),
+ V('be addicted to','v',['nghiện','bị nghiện','mê'],'be addicted to: nghiện.'),
+ V('screen time','n',['thời gian dùng màn hình','thời gian xem màn hình','thời gian sử dụng màn hình','thời gian dùng thiết bị','thời gian sử dụng thiết bị','thời gian dùng điện thoại','thời gian trước màn hình','thời gian màn hình'],'screen time (n): thời gian dùng màn hình.')
+]),
+S(5,[
+ W('ruộng bậc thang (cụm 2 từ) → ___','t…',['terraced field','terraced fields','terraced rice field','terraced rice fields'],'terraced field: ruộng bậc thang.'),
+ W('nhà sàn (cụm 2 từ) → ___','s…',['stilt house','stilt houses'],'stilt house: nhà sàn.'),
+ W('dân tộc thiểu số (cụm 2 từ) → ___','e…',['ethnic minority','ethnic minorities','ethnic group','ethnic groups'],'ethnic minority: dân tộc thiểu số.'),
+ W('tham gia (cụm động từ, 3 từ) → ___','t…',['take part in'],'take part in: tham gia.'),
+ W('chăm sóc (cụm động từ) → ___','l…',['look after','take care of'],'look after: chăm sóc.'),
+ W('truyền lại (cụm động từ) → ___','p…',['pass down','hand down','pass on'],'pass down: truyền lại.'),
+ W('tự hào về (có "be") → ___','b…',['be proud of'],'be proud of: tự hào về.'),
+ W('thờ cúng tổ tiên (cụm 2 từ) → ___','w…',['worship ancestors','worship the ancestors','worship our ancestors'],'worship ancestors: thờ cúng tổ tiên.'),
+ W('sum họp gia đình (cụm 2 từ) → ___','f…',['family reunion','family reunions'],'family reunion: sum họp gia đình.'),
+ W('phép lịch sự trên bàn ăn (cụm 2 từ) → ___','t…',['table manners'],'table manners: phép lịch sự trên bàn ăn.'),
+ W('đi chơi với bạn bè (cụm động từ, 2 từ) → ___','h…',['hang out'],'hang out: đi chơi.'),
+ W('bắt đầu (một sở thích) (cụm động từ) → ___','t…',['take up'],'take up: bắt đầu (sở thích).'),
+ W('giữ liên lạc (cụm 3 từ) → ___','k…',['keep in touch','keep in contact'],'keep in touch: giữ liên lạc.'),
+ W('lối sống (cụm 3 từ) → ___','w…',['way of life'],'way of life: lối sống.'),
+ W('cắt giảm (cụm động từ, 3 từ) → ___','c…',['cut down on'],'cut down on: cắt giảm.')
+]),
+S(6,[
+ F('Hmong girls are skilful ___ embroidery.',['at','in'],'be skilful at/in: khéo léo về.','Các cô gái Mông thêu thùa khéo léo.'),
+ F('Many tourists are interested ___ the culture of the Ede.',['in'],'be interested in: quan tâm đến.','Nhiều du khách quan tâm đến văn hóa người Ê-đê.'),
+ F('The Kinh make ___ about 86% of the population.',['up'],'make up: chiếm (tỉ lệ).','Người Kinh chiếm khoảng 86% dân số.'),
+ F('Tet usually falls ___ late January or February.',['in'],'in + tháng.','Tết thường rơi vào cuối tháng Một hoặc tháng Hai.'),
+ F('We often go to the pagoda ___ New Year\'s Eve.',['on'],'on + ngày cụ thể (New Year\'s Eve).','Chúng tôi thường đi chùa đêm Giao thừa.'),
+ F('My grandparents believe ___ good luck at Tet.',['in'],'believe in: tin vào.','Ông bà tôi tin vào điều may mắn dịp Tết.'),
+ F('Children are not allowed to sweep the house ___ the first day of Tet.',['on'],'on + ngày.','Trẻ em không được quét nhà ngày mùng Một Tết.'),
+ F('Each family puts a tray of five fruits ___ the altar.',['on'],'on the altar: trên bàn thờ.','Mỗi nhà bày mâm ngũ quả trên bàn thờ.'),
+ F('Her lifestyle is very different ___ her sister\'s.',['from'],'be different from: khác với.','Lối sống của cô ấy rất khác chị mình.'),
+ F('Teenagers today are keen ___ online games.',['on'],'be keen on: thích.','Thanh thiếu niên ngày nay thích trò chơi trực tuyến.'),
+ F('I usually go ___ with my friends at weekends.',['out'],'go out: đi chơi.','Tôi thường đi chơi với bạn vào cuối tuần.'),
+ F('Turn ___ your phone before you go to bed.',['off'],'turn off: tắt.','Tắt điện thoại trước khi đi ngủ.'),
+ F('My mum is worried ___ my screen time.',['about'],'be worried about: lo lắng về.','Mẹ tôi lo về thời gian dùng màn hình của tôi.'),
+ F('We should take care ___ our health.',['of'],'take care of: chăm sóc.','Chúng ta nên chăm sóc sức khỏe.'),
+ F('He has given ___ eating junk food.',['up'],'give up: từ bỏ.','Anh ấy đã bỏ ăn đồ ăn vặt.')
+]),
+S(7,[
+ R('Viet Nam has 54 ethnic groups. The Kinh make {1} the majority of the population, while the others are ethnic {2}. Each group has its own language, costumes and customs. Many ethnic people live in stilt houses and earn their {3} by farming. They often grow rice on terraced fields and {4} cattle. Their folk songs and dances are passed {5} from one generation to the next.',
+   ['up','out','off','on'], 0, 'make up: chiếm.', 'Việt Nam có 54 dân tộc. Người Kinh chiếm đa số dân số…'),
+ R('', ['majorities','minorities','members','cultures'], 1, 'ethnic minorities: dân tộc thiểu số.', '… còn lại là các dân tộc thiểu số. Mỗi dân tộc có ngôn ngữ, trang phục và phong tục riêng.'),
+ R('', ['life','live','living','lively'], 2, 'earn a living: kiếm sống.', 'Nhiều người dân tộc sống trong nhà sàn và kiếm sống bằng nghề nông.'),
+ R('', ['grow','plant','make','raise'], 3, 'raise cattle: chăn nuôi gia súc.', 'Họ thường trồng lúa trên ruộng bậc thang và nuôi gia súc.'),
+ R('', ['down','up','off','over'], 0, 'pass down: truyền lại.', 'Dân ca và điệu múa của họ được truyền từ thế hệ này sang thế hệ khác.'),
+ R('Table manners are important in Vietnamese culture. Before a meal, younger people should {1} the older people to eat first. You should not stick your chopsticks {2} in a bowl of rice. During the meal, it is polite to pay {3} to others and offer them food. When you finish eating, you should put your chopsticks {4} on the table neatly. Following these customs shows {5} for others.',
+   ['invite','order','force','push'], 0, 'invite sb to do sth: mời ai làm gì.', 'Phép lịch sự trên bàn ăn rất quan trọng trong văn hóa Việt. Trước bữa ăn, người nhỏ tuổi nên mời người lớn ăn trước.'),
+ R('', ['upside','upright','uphill','upstairs'], 1, 'upright: thẳng đứng.', 'Không nên cắm đũa thẳng đứng vào bát cơm.'),
+ R('', ['care','interest','attention','notice'], 2, 'pay attention to: chú ý đến.', 'Trong bữa ăn, nên chú ý đến người khác và gắp thức ăn mời họ.'),
+ R('', ['down','up','off','out'], 0, 'put sth down: đặt xuống.', 'Ăn xong, nên đặt đũa xuống bàn ngay ngắn.'),
+ R('', ['rude','polite','fun','respect'], 3, 'show respect for: thể hiện sự tôn trọng.', 'Tuân theo những phong tục này thể hiện sự tôn trọng người khác.'),
+ R('Many teenagers today are addicted {1} their smartphones. They spend hours chatting online instead of meeting friends {2}. Some of them stay {3} late to play games, so they feel tired at school. Experts advise them to cut {4} on screen time and take {5} sports or other hobbies.',
+   ['to','with','on','in'], 0, 'be addicted to: nghiện.', 'Nhiều thanh thiếu niên ngày nay nghiện điện thoại thông minh.'),
+ R('', ['hand-to-hand','face-to-face','back-to-back','day-to-day'], 1, 'face-to-face: trực tiếp.', 'Các em dành hàng giờ nhắn tin thay vì gặp bạn trực tiếp.'),
+ R('', ['on','in','up','off'], 2, 'stay up late: thức khuya.', 'Một số em thức khuya chơi game nên mệt mỏi ở trường.'),
+ R('', ['up','off','out','down'], 3, 'cut down on: cắt giảm.', 'Các chuyên gia khuyên các em giảm thời gian dùng màn hình…'),
+ R('', ['up','on','off','over'], 0, 'take up: bắt đầu (sở thích).', '… và bắt đầu chơi thể thao hoặc theo sở thích khác.')
+])
+]}
+);
+})();

@@ -383,3 +383,270 @@ S(7,[
 ]}
 );
 })();
+
+/* ===== ĐỀ 4 và ĐỀ 5: ưu tiên cụm từ, cụm động từ, cụm giới từ ===== */
+(function(){
+var B = window.DE[0].parts;
+var LEAD = {
+ 2:'Chọn từ / cụm từ đúng để hoàn thành câu (chú ý cụm từ cố định, cụm động từ).',
+ 3:'Chọn từ / cụm từ ĐỒNG NGHĨA hoặc TRÁI NGHĨA (xem yêu cầu đầu câu) với phần gạch chân.',
+ 4:'Gõ nghĩa tiếng Việt của cụm từ tiếng Anh (gõ có dấu hoặc không dấu đều được).',
+ 5:'Viết cụm từ tiếng Anh có nghĩa cho sẵn (chữ cái đầu đã gợi ý trong ô).'
+};
+function S(i, it){
+ if(i === 6) return {tab:'Giới từ', t:'G · Điền giới từ / tiểu từ', k:'tv', lead:'Điền MỘT giới từ hoặc tiểu từ thích hợp vào chỗ trống (in, on, at, for, up, off…).', items:it};
+ var p = B[i]; return {tab:p.tab, t:p.t, k:p.k, say:p.say, lead:LEAD[i] || p.lead, items:it};
+}
+function M(q, o, k, e, v){ return {t:'mcq', q:q, o:o, k:k, e:e, v:v}; }
+function A(o, k, e){ return {t:'mcq', q:'', o:o, k:k, e:e}; }
+function R(pass, o, k, e, v){ var r = M('', o, k, e, v); if(pass) r.pass = pass; return r; }
+function F(q, a, e, v, h){ var r = {t:'fill', q:q, a:a, e:e, v:v}; if(h) r.h = h; return r; }
+function W(q, h, a, e){ return F(q, a, e, undefined, h); }
+function V(w, p, a, e){ return {t:'vi', w:w, p:p, a:a, e:e}; }
+window.DE.push(
+{ // ĐỀ 4
+parts:[
+S(0,[
+ A(['str[ee]t','m[ee]t','tr[ee]','b[ee]r'], 3, 'beer /bɪə/ – "ee" đọc /ɪə/; street, meet, tree – đọc /iː/.'),
+ A(['c[a]ve','l[a]ke','pl[a]ce','s[a]nd'], 3, 'sand /sænd/ – "a" đọc /æ/; cave, lake, place – đọc /eɪ/.'),
+ A(['h[i]ll','r[i]ver','f[i]sh','n[i]ce'], 3, 'nice /naɪs/ – "i" đọc /aɪ/; hill, river, fish – đọc /ɪ/.'),
+ A(['c[o]mpass','m[o]ther','m[o]ney','h[o]t'], 3, 'hot /hɒt/ – "o" đọc /ɒ/; compass, mother, money – đọc /ʌ/.'),
+ A(['visit[ed]','decorat[ed]','wash[ed]','want[ed]'], 2, 'washed /wɒʃt/ – "ed" đọc /t/; visited, decorated, wanted – đọc /ɪd/.'),
+ A(['n[ew]','f[ew]','kn[ew]','s[ew]'], 3, 'sew /səʊ/ – "ew" đọc /əʊ/; new, few, knew – đọc /juː/.'),
+ A(['wat[er]fall','teach[er]','moth[er]','h[er]'], 3, 'her /hɜː/ – "er" đọc /ɜː/; waterfall, teacher, mother – đọc /ə/.'),
+ A(['c[ar]','f[ar]','st[ar]','w[ar]m'], 3, 'warm /wɔːm/ – "ar" đọc /ɔː/; car, far, star – đọc /ɑː/.')
+]),
+S(1,[
+ A(['temple','statue','museum','railway'], 2, 'museum /mjuˈziːəm/ nhấn âm 2; temple, statue, railway nhấn âm 1.'),
+ A(['peaceful','noisy','modern','between'], 3, 'between /bɪˈtwiːn/ nhấn âm 2; peaceful, noisy, modern nhấn âm 1.'),
+ A(['desert','island','forest','behind'], 3, 'behind /bɪˈhaɪnd/ nhấn âm 2; desert, island, forest nhấn âm 1.'),
+ A(['mountain','river','beauty','canoe'], 3, 'canoe /kəˈnuː/ nhấn âm 2; mountain, river, beauty nhấn âm 1.'),
+ A(['backpack','scissors','compass','enjoy'], 3, 'enjoy /ɪnˈdʒɔɪ/ nhấn âm 2; backpack, scissors, compass nhấn âm 1.'),
+ A(['decorate','celebrate','firework','remember'], 3, 'remember /rɪˈmembə/ nhấn âm 2; decorate, celebrate, firework nhấn âm 1.'),
+ A(['relative','family','pagoda','festival'], 2, 'pagoda /pəˈɡəʊdə/ nhấn âm 2; relative, family, festival nhấn âm 1.'),
+ A(['lucky','money','blossom','delicious'], 3, 'delicious /dɪˈlɪʃəs/ nhấn âm 2; lucky, money, blossom nhấn âm 1.')
+]),
+S(2,[
+ M('Go ___ ahead and then turn left at the traffic lights.', ['straight','strong','street','strange'], 0, 'go straight ahead: đi thẳng.', 'Đi thẳng rồi rẽ trái ở đèn giao thông.'),
+ M('The bakery is ___ to the bookshop.', ['between','next','opposite','behind'], 1, 'next to: bên cạnh.', 'Tiệm bánh ở cạnh hiệu sách.'),
+ M('The cinema is ___ the bank and the post office.', ['next','near to','between','opposite to'], 2, 'between A and B: ở giữa A và B.', 'Rạp chiếu phim ở giữa ngân hàng và bưu điện.'),
+ M('Turn ___ at the second corner.', ['straight','ahead','down','right'], 3, 'turn right: rẽ phải.', 'Rẽ phải ở góc phố thứ hai.'),
+ M('My neighbourhood is very quiet ___ peaceful.', ['and','but','or','so'], 0, 'quiet and peaceful: yên tĩnh và thanh bình.', 'Khu phố tôi rất yên tĩnh và thanh bình.'),
+ M('Ha Long Bay is famous ___ its beautiful islands.', ['of','for','with','at'], 1, 'be famous for: nổi tiếng về.', 'Vịnh Hạ Long nổi tiếng với những hòn đảo đẹp.'),
+ M('We went ___ in Da Lat last summer.', ['camp','camps','camping','camped'], 2, 'go camping: đi cắm trại.', 'Hè năm ngoái chúng tôi đi cắm trại ở Đà Lạt.'),
+ M('Don\'t forget to ___ a sleeping bag for the trip.', ['give','buy up','make','bring'], 3, 'bring sth: mang theo.', 'Đừng quên mang túi ngủ cho chuyến đi.'),
+ M('Let\'s ___ a photo of the waterfall.', ['take','make','do','have'], 0, 'take a photo: chụp ảnh.', 'Chụp ảnh thác nước đi.'),
+ M('You must ___ care when you swim in the sea.', ['make','take','do','give'], 1, 'take care: cẩn thận.', 'Bạn phải cẩn thận khi bơi ở biển.'),
+ M('Tourists go ___ around Hoi An Ancient Town.', ['shop','camp','sightseeing','fish'], 2, 'go sightseeing: đi tham quan.', 'Du khách đi tham quan phố cổ Hội An.'),
+ M('Before Tet, we ___ our house.', ['make','wear','break','clean'], 3, 'clean the house: dọn nhà.', 'Trước Tết, chúng tôi dọn nhà.'),
+ M('Children get lucky ___ from their grandparents.', ['money','coin','bank','cash card'], 0, 'lucky money: tiền lì xì.', 'Trẻ em được ông bà lì xì.'),
+ M('On New Year\'s Eve, we watch ___.', ['lucky money','fireworks','peach trees','banh chung'], 1, 'watch fireworks: xem pháo hoa.', 'Đêm Giao thừa, chúng tôi xem pháo hoa.'),
+ M('People ___ their homes with peach blossoms.', ['clean','make','decorate','paint'], 2, 'decorate with: trang trí bằng.', 'Mọi người trang trí nhà bằng hoa đào.'),
+ M('We ___ wish our grandparents a happy new year.', ['shouldn\'t','mustn\'t','can\'t','should'], 3, 'should: nên.', 'Chúng ta nên chúc ông bà năm mới vui vẻ.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) The post office is [near] my house.', ['close to','far from','behind','under'], 0, 'near = close to: gần.', 'Bưu điện gần nhà tôi.'),
+ M('(TRÁI nghĩa) My street is very [noisy] at night.', ['loud','quiet','busy','crowded'], 1, 'noisy (ồn) ≠ quiet (yên tĩnh).', 'Phố tôi rất ồn vào ban đêm.'),
+ M('(ĐỒNG nghĩa) The view from the mountain is [beautiful].', ['ugly','boring','wonderful','dirty'], 2, 'beautiful ≈ wonderful: đẹp tuyệt.', 'Cảnh từ trên núi rất đẹp.'),
+ M('(TRÁI nghĩa) Please [turn left] at the bank.', ['go left','go straight','go back','turn right'], 3, 'turn left (rẽ trái) ≠ turn right (rẽ phải).', 'Hãy rẽ trái ở ngân hàng.'),
+ M('(ĐỒNG nghĩa) We [went sightseeing] in Hue.', ['visited places','went to bed','stayed home','went shopping only'], 0, 'go sightseeing = visit places: đi tham quan.', 'Chúng tôi đi tham quan ở Huế.'),
+ M('(TRÁI nghĩa) The water in the river is very [clean].', ['clear','dirty','fresh','cool'], 1, 'clean (sạch) ≠ dirty (bẩn).', 'Nước sông rất sạch.'),
+ M('(ĐỒNG nghĩa) Families [get together] at Tet.', ['leave','argue','meet','work'], 2, 'get together = meet: sum họp.', 'Các gia đình sum họp dịp Tết.'),
+ M('(TRÁI nghĩa) We should be [polite] to old people.', ['kind','nice','friendly','rude'], 3, 'polite (lễ phép) ≠ rude (thô lỗ).', 'Chúng ta nên lễ phép với người già.')
+]),
+S(4,[
+ V('go straight','v',['đi thẳng'],'go straight (v): đi thẳng.'),
+ V('turn left','v',['rẽ trái','quẹo trái','rẽ bên trái'],'turn left (v): rẽ trái.'),
+ V('next to','prep',['bên cạnh','cạnh','kế bên','sát bên'],'next to: bên cạnh.'),
+ V('opposite','prep',['đối diện','phía đối diện','đối diện với'],'opposite: đối diện.'),
+ V('traffic lights','n',['đèn giao thông','đèn tín hiệu','đèn xanh đèn đỏ'],'traffic lights (n): đèn giao thông.'),
+ V('go camping','v',['đi cắm trại','cắm trại'],'go camping (v): đi cắm trại.'),
+ V('take a photo','v',['chụp ảnh','chụp hình','chụp một bức ảnh'],'take a photo (v): chụp ảnh.'),
+ V('sleeping bag','n',['túi ngủ'],'sleeping bag (n): túi ngủ.'),
+ V('go sightseeing','v',['đi tham quan','tham quan','đi ngắm cảnh','ngắm cảnh'],'go sightseeing (v): đi tham quan.'),
+ V('natural wonder','n',['kỳ quan thiên nhiên','kì quan thiên nhiên','kỳ quan tự nhiên','kì quan tự nhiên'],'natural wonder (n): kỳ quan thiên nhiên.'),
+ V('lucky money','n',['tiền lì xì','lì xì','tiền mừng tuổi','mừng tuổi'],'lucky money (n): tiền lì xì.'),
+ V('peach blossom','n',['hoa đào','cành đào','đào'],'peach blossom (n): hoa đào.'),
+ V('watch fireworks','v',['xem pháo hoa','xem bắn pháo hoa','ngắm pháo hoa'],'watch fireworks (v): xem pháo hoa.'),
+ V('visit relatives','v',['thăm họ hàng','thăm người thân','đi thăm họ hàng','thăm bà con'],'visit relatives (v): thăm họ hàng.'),
+ V('New Year\'s Eve','n',['đêm giao thừa','giao thừa','đêm 30','tất niên'],'New Year\'s Eve (n): đêm Giao thừa.')
+]),
+S(5,[
+ W('rẽ phải (cụm 2 từ) → ___','t…',['turn right'],'turn right: rẽ phải.'),
+ W('ở giữa (giới từ) → ___','b…',['between'],'between: ở giữa.'),
+ W('phía sau (giới từ) → ___','b…',['behind'],'behind: phía sau.'),
+ W('phía trước (cụm 3 từ) → ___','i…',['in front of'],'in front of: phía trước.'),
+ W('khu phố (n) → ___','n…',['neighbourhood','neighborhood'],'neighbourhood: khu phố.'),
+ W('nổi tiếng về (cụm 3 từ, "be…") → ___','b…',['be famous for','be well known for'],'be famous for: nổi tiếng về.'),
+ W('thác nước (n) → ___','w…',['waterfall'],'waterfall: thác nước.'),
+ W('hang động (n) → ___','c…',['cave'],'cave: hang động.'),
+ W('la bàn (n) → ___','c…',['compass'],'compass: la bàn.'),
+ W('kem chống nắng (n) → ___','s…',['sun cream','suncream','sunscreen'],'sun cream: kem chống nắng.'),
+ W('dọn nhà (cụm 3 từ) → ___','c…',['clean the house','clean our house','clean the houses','clean my house'],'clean the house: dọn nhà.'),
+ W('gói bánh chưng (cụm 3 từ) → ___','m…',['make banh chung','make chung cake','make chung cakes'],'make banh chung: gói bánh chưng.'),
+ W('đi chùa (cụm 4 từ) → ___','g…',['go to the pagoda','go to pagoda','go to a pagoda'],'go to the pagoda: đi chùa.'),
+ W('mặc quần áo mới (cụm 3 từ) → ___','w…',['wear new clothes'],'wear new clothes: mặc quần áo mới.'),
+ W('trang trí (v) → ___','d…',['decorate'],'decorate: trang trí.')
+]),
+S(6,[
+ F('The museum is ___ the left.',['on'],'on the left: bên trái.','Bảo tàng ở bên trái.'),
+ F('There is a park ___ front of my school.',['in'],'in front of: phía trước.','Có công viên trước trường tôi.'),
+ F('My house is next ___ the supermarket.',['to'],'next to: bên cạnh.','Nhà tôi cạnh siêu thị.'),
+ F('Turn left ___ the end of the street.',['at'],'at the end of: ở cuối.','Rẽ trái ở cuối phố.'),
+ F('I live ___ Tran Phu Street.',['on','in'],'live on + tên đường.','Tôi sống ở phố Trần Phú.'),
+ F('Ha Long Bay is ___ Quang Ninh Province.',['in'],'in + tỉnh/thành phố.','Vịnh Hạ Long ở tỉnh Quảng Ninh.'),
+ F('We travelled to Sa Pa ___ coach.',['by'],'by + phương tiện.','Chúng tôi đi Sa Pa bằng xe khách.'),
+ F('Phong Nha Cave is famous ___ its beautiful rocks.',['for'],'be famous for: nổi tiếng về.','Động Phong Nha nổi tiếng với đá đẹp.'),
+ F('Don\'t swim ___ the river. It\'s dangerous.',['in'],'swim in the river: bơi ở sông.','Đừng bơi ở sông. Nguy hiểm lắm.'),
+ F('We put up the tent ___ the top of the hill.',['on','at'],'on/at the top of: trên đỉnh.','Chúng tôi dựng lều trên đỉnh đồi.'),
+ F('Tet is ___ late January or early February.',['in'],'in + tháng.','Tết vào cuối tháng Một hoặc đầu tháng Hai.'),
+ F('We visit our grandparents ___ the first day of Tet.',['on'],'on + ngày.','Chúng tôi thăm ông bà ngày mùng Một Tết.'),
+ F('People often go to the pagoda ___ Tet.',['at','during'],'at Tet: vào dịp Tết.','Mọi người thường đi chùa dịp Tết.'),
+ F('Children get lucky money ___ their parents.',['from'],'get sth from sb: nhận từ.','Trẻ em nhận lì xì từ bố mẹ.'),
+ F('We decorate our house ___ flowers.',['with'],'decorate with: trang trí bằng.','Chúng tôi trang trí nhà bằng hoa.')
+]),
+S(7,[
+ R('I live in a small neighbourhood in Ha Noi. It is quiet {1} peaceful. There is a park {2} front of my house. Next {3} the park, there is a big supermarket. To get to my school, you go straight and turn {4} at the traffic lights. My school is {5} the bookshop and the post office.',
+   ['and','but','or','so'], 0, 'quiet and peaceful: yên tĩnh và thanh bình.', 'Tôi sống ở một khu phố nhỏ ở Hà Nội, yên tĩnh và thanh bình.'),
+ R('', ['on','in','at','to'], 1, 'in front of: phía trước.', 'Có công viên trước nhà tôi.'),
+ R('', ['at','on','to','in'], 2, 'next to: bên cạnh.', 'Cạnh công viên là siêu thị lớn.'),
+ R('', ['up','straight','down','left'], 3, 'turn left: rẽ trái.', 'Để đến trường, bạn đi thẳng rồi rẽ trái ở đèn giao thông.'),
+ R('', ['between','next','near to','opposite to'], 0, 'between A and B: ở giữa.', 'Trường tôi ở giữa hiệu sách và bưu điện.'),
+ R('Last summer, my family went {1} in Phong Nha. Phong Nha is famous {2} its beautiful caves. Before the trip, I packed a sleeping {3}, a compass and some sun cream. We took a lot of {4} of the caves and rivers. My father said we must {5} care when we walked in the caves because they were dark.',
+   ['camping','camp','camped','camps'], 0, 'go camping: đi cắm trại.', 'Hè năm ngoái gia đình tôi đi cắm trại ở Phong Nha.'),
+ R('', ['of','for','with','at'], 1, 'be famous for: nổi tiếng về.', 'Phong Nha nổi tiếng với những hang động đẹp.'),
+ R('', ['box','case','bag','room'], 2, 'sleeping bag: túi ngủ.', 'Trước chuyến đi, tôi chuẩn bị túi ngủ, la bàn và kem chống nắng.'),
+ R('', ['picture books','paintings','maps','photos'], 3, 'take photos: chụp ảnh.', 'Chúng tôi chụp nhiều ảnh hang và sông.'),
+ R('', ['take','make','do','give'], 0, 'take care: cẩn thận.', 'Bố nói phải cẩn thận khi đi trong hang vì trời tối.'),
+ R('Tet is the most important holiday in Viet Nam. Before Tet, people {1} their houses and buy peach blossoms. Many families make banh chung together. On New Year\'s {2}, we watch fireworks. On the first day of Tet, children wear new {3} and get lucky {4}. We should not {5} anything at Tet because people think it brings bad luck.',
+   ['clean','break','wear','eat'], 0, 'clean the house: dọn nhà.', 'Tết là ngày lễ quan trọng nhất ở Việt Nam. Trước Tết, mọi người dọn nhà và mua hoa đào.'),
+ R('', ['Day','Eve','Night','Party'], 1, 'New Year\'s Eve: đêm Giao thừa.', 'Nhiều gia đình cùng gói bánh chưng. Đêm Giao thừa, chúng tôi xem pháo hoa.'),
+ R('', ['food','money','clothes','blossoms'], 2, 'wear new clothes: mặc quần áo mới.', 'Mùng Một, trẻ em mặc quần áo mới…'),
+ R('', ['cards','gifts','food','money'], 3, 'lucky money: tiền lì xì.', '… và được lì xì.'),
+ R('', ['break','clean','visit','wish'], 0, 'break things: làm vỡ đồ.', 'Không nên làm vỡ đồ dịp Tết vì người ta cho rằng sẽ gặp xui.')
+])
+]},
+{ // ĐỀ 5
+parts:[
+S(0,[
+ A(['b[a]nk','h[a]t','b[a]g','l[a]ke'], 3, 'lake /leɪk/ – "a" đọc /eɪ/; bank, hat, bag – đọc /æ/.'),
+ A(['h[ou]se','m[ou]ntain','s[ou]th','c[ou]ntry'], 3, 'country /ˈkʌntri/ – "ou" đọc /ʌ/; house, mountain, south – đọc /aʊ/.'),
+ A(['b[ea]ch','s[ea]','t[ea]','gr[ea]t'], 3, 'great /ɡreɪt/ – "ea" đọc /eɪ/; beach, sea, tea – đọc /iː/.'),
+ A(['l[i]brary','r[i]ce','d[i]nner','t[i]me'], 2, 'dinner /ˈdɪnə/ – "i" đọc /ɪ/; library, rice, time – đọc /aɪ/.'),
+ A(['wish[es]','box[es]','hous[es]','lak[es]'], 3, 'lakes /leɪks/ – "es" đọc /s/; wishes, boxes, houses – đọc /ɪz/.'),
+ A(['r[o]ck','st[o]p','h[o]pe','sh[o]p'], 2, 'hope /həʊp/ – "o" đọc /əʊ/; rock, stop, shop – đọc /ɒ/.'),
+ A(['[th]is','[th]at','[th]ink','[th]ere'], 2, 'think /θɪŋk/ – "th" đọc /θ/; this, that, there – đọc /ð/.'),
+ A(['f[oo]d','m[oo]n','g[oo]d','c[oo]l'], 2, 'good /ɡʊd/ – "oo" đọc /ʊ/; food, moon, cool – đọc /uː/.')
+]),
+S(1,[
+ A(['market','pagoda','temple','cinema'], 1, 'pagoda /pəˈɡəʊdə/ nhấn âm 2; market, temple, cinema nhấn âm 1.'),
+ A(['crowded','polluted','exciting','expensive'], 0, 'crowded /ˈkraʊdɪd/ nhấn âm 1; polluted, exciting, expensive nhấn âm 2.'),
+ A(['island','valley','desert','unique'], 3, 'unique /juˈniːk/ nhấn âm 2; island, valley, desert nhấn âm 1.'),
+ A(['travel','visit','explore','follow'], 2, 'explore /ɪkˈsplɔː/ nhấn âm 2; travel, visit, follow nhấn âm 1.'),
+ A(['wonderful','beautiful','amazing','natural'], 2, 'amazing /əˈmeɪzɪŋ/ nhấn âm 2; wonderful, beautiful, natural nhấn âm 1.'),
+ A(['happy','holiday','children','together'], 3, 'together /təˈɡeðə/ nhấn âm 2; happy, holiday, children nhấn âm 1.'),
+ A(['flower','calendar','before','pudding'], 2, 'before /bɪˈfɔː/ nhấn âm 2; flower, calendar, pudding nhấn âm 1.'),
+ A(['present','apricot','wishes','tonight'], 3, 'tonight /təˈnaɪt/ nhấn âm 2; present (n), apricot, wishes nhấn âm 1.')
+]),
+S(2,[
+ M('Excuse me, can you tell me the ___ to the post office?', ['way','road','street','path'], 0, 'tell sb the way to: chỉ đường đến.', 'Xin lỗi, bạn chỉ đường đến bưu điện được không?'),
+ M('The bank is ___ the corner of the street.', ['in','on','at','to'], 1, 'on the corner: ở góc phố.', 'Ngân hàng ở góc phố.'),
+ M('Life in the city is ___ than life in the countryside.', ['noisy','noise','noisier','noisily'], 2, 'So sánh hơn: noisier than.', 'Cuộc sống thành phố ồn ào hơn nông thôn.'),
+ M('There are many shops and restaurants ___ my street.', ['under','into','between','along'], 3, 'along the street: dọc phố.', 'Có nhiều cửa hàng, nhà hàng dọc phố tôi.'),
+ M('Go ___ the bridge and you will see the museum.', ['across','in','up','off'], 0, 'go across: đi qua.', 'Đi qua cầu là bạn thấy bảo tàng.'),
+ M('Mui Ne is famous for its sand ___.', ['cakes','dunes','hills up','castles in'], 1, 'sand dunes: đồi cát.', 'Mũi Né nổi tiếng với đồi cát.'),
+ M('We ___ a boat trip around Ha Long Bay.', ['made','did','took','gave'], 2, 'take a boat trip: đi thuyền tham quan.', 'Chúng tôi đi thuyền quanh vịnh Hạ Long.'),
+ M('You must ___ the rules when you visit a national park.', ['break','forget','change','follow'], 3, 'follow the rules: tuân theo quy định.', 'Bạn phải tuân theo quy định khi đến vườn quốc gia.'),
+ M('We put ___ our tent near the lake.', ['up','on','off','away'], 0, 'put up a tent: dựng lều.', 'Chúng tôi dựng lều gần hồ.'),
+ M('It was hot, so we ___ swimming in the sea.', ['did','went','played','made'], 1, 'go swimming: đi bơi.', 'Trời nóng nên chúng tôi đi bơi ở biển.'),
+ M('On the first day of Tet, we ___ our grandparents a happy new year.', ['say','tell','wish','talk'], 2, 'wish sb sth: chúc ai điều gì.', 'Mùng Một, chúng tôi chúc ông bà năm mới vui vẻ.'),
+ M('My mother goes ___ at the market to buy food for Tet.', ['sightseeing','camping','swimming','shopping'], 3, 'go shopping: đi mua sắm.', 'Mẹ tôi đi chợ mua đồ Tết.'),
+ M('We should ___ new clothes on the first day of Tet.', ['wear','break','eat','play'], 0, 'wear new clothes: mặc quần áo mới.', 'Mùng Một nên mặc quần áo mới.'),
+ M('Many families ___ together to make banh chung.', ['go','get','take','turn'], 1, 'get together: tụ họp.', 'Nhiều gia đình quây quần gói bánh chưng.'),
+ M('People believe the first ___ to their house brings good or bad luck.', ['friend','teacher','visitor','child'], 2, 'the first visitor: người xông đất.', 'Người ta tin người xông đất mang lại may hoặc xui.'),
+ M('At Tet, we often eat ___ cakes and candied fruits.', ['birthday','cup','pan','sticky rice'], 3, 'sticky rice cakes: bánh chưng/bánh tét.', 'Dịp Tết chúng tôi thường ăn bánh chưng và mứt.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) The streets in the city are always [busy].', ['crowded','empty','quiet','clean'], 0, 'busy ≈ crowded: đông đúc.', 'Đường phố trong thành phố luôn đông.'),
+ M('(TRÁI nghĩa) The houses in my neighbourhood are [old].', ['historic','modern','small','big'], 1, 'old (cũ) ≠ modern (hiện đại).', 'Nhà ở khu phố tôi cũ.'),
+ M('(ĐỒNG nghĩa) The supermarket is [across from] the bank.', ['next to','behind','opposite','near'], 2, 'across from = opposite: đối diện.', 'Siêu thị đối diện ngân hàng.'),
+ M('(TRÁI nghĩa) The water in the lake is [warm].', ['hot','sunny','nice','cold'], 3, 'warm (ấm) ≠ cold (lạnh).', 'Nước hồ ấm.'),
+ M('(ĐỒNG nghĩa) Ha Long Bay is a [wonderful] place.', ['amazing','boring','terrible','small'], 0, 'wonderful = amazing: tuyệt vời.', 'Vịnh Hạ Long là nơi tuyệt vời.'),
+ M('(TRÁI nghĩa) Climbing that mountain is [dangerous].', ['risky','safe','difficult','hard'], 1, 'dangerous (nguy hiểm) ≠ safe (an toàn).', 'Leo núi đó nguy hiểm.'),
+ M('(ĐỒNG nghĩa) We [have fun] at Tet.', ['work hard','feel sad','enjoy ourselves','get angry'], 2, 'have fun = enjoy oneself: vui chơi.', 'Chúng tôi vui chơi dịp Tết.'),
+ M('(TRÁI nghĩa) Red is a [lucky] colour in Viet Nam.', ['happy','nice','good','unlucky'], 3, 'lucky (may mắn) ≠ unlucky (xui xẻo).', 'Màu đỏ là màu may mắn ở Việt Nam.')
+]),
+S(4,[
+ V('turn right','v',['rẽ phải','quẹo phải','rẽ bên phải'],'turn right (v): rẽ phải.'),
+ V('between','prep',['ở giữa','giữa'],'between: ở giữa.'),
+ V('in front of','prep',['phía trước','đằng trước','trước','ở phía trước'],'in front of: phía trước.'),
+ V('behind','prep',['phía sau','đằng sau','sau','ở phía sau'],'behind: phía sau.'),
+ V('on the corner','prep',['ở góc phố','ở góc','góc phố','góc đường'],'on the corner: ở góc.'),
+ V('sand dune','n',['đồi cát','cồn cát','đụn cát'],'sand dune (n): đồi cát.'),
+ V('put up a tent','v',['dựng lều','cắm lều','dựng trại'],'put up a tent (v): dựng lều.'),
+ V('boat trip','n',['chuyến đi thuyền','đi thuyền','chuyến du thuyền','du ngoạn bằng thuyền'],'boat trip (n): chuyến đi thuyền.'),
+ V('follow the rules','v',['tuân theo quy định','tuân thủ quy định','làm theo quy định','tuân theo luật','tuân thủ luật','theo quy tắc','tuân theo quy tắc'],'follow the rules (v): tuân theo quy định.'),
+ V('go swimming','v',['đi bơi','bơi'],'go swimming (v): đi bơi.'),
+ V('get together','v',['tụ họp','sum họp','quây quần','gặp gỡ','tụ tập','sum vầy'],'get together (v): tụ họp.'),
+ V('first visitor','n',['người xông đất','người xông nhà','xông đất','vị khách đầu tiên','khách đầu tiên'],'first visitor (n): người xông đất.'),
+ V('make a wish','v',['ước','ước nguyện','cầu nguyện','ước một điều'],'make a wish (v): ước.'),
+ V('go shopping','v',['đi mua sắm','mua sắm','đi chợ'],'go shopping (v): đi mua sắm.'),
+ V('have fun','v',['vui chơi','vui vẻ','chơi vui','vui'],'have fun (v): vui chơi.')
+]),
+S(5,[
+ W('đi thẳng (cụm 2 từ) → ___','g…',['go straight','go straight ahead'],'go straight: đi thẳng.'),
+ W('rẽ trái (cụm 2 từ) → ___','t…',['turn left'],'turn left: rẽ trái.'),
+ W('bên cạnh (cụm 2 từ) → ___','n…',['next to'],'next to: bên cạnh.'),
+ W('đối diện (giới từ) → ___','o…',['opposite'],'opposite: đối diện.'),
+ W('đèn giao thông (cụm 2 từ) → ___','t…',['traffic lights','traffic light'],'traffic lights: đèn giao thông.'),
+ W('đi cắm trại (cụm 2 từ) → ___','g…',['go camping'],'go camping: đi cắm trại.'),
+ W('chụp ảnh (cụm 3 từ) → ___','t…',['take a photo','take photos','take a picture','take pictures'],'take a photo: chụp ảnh.'),
+ W('túi ngủ (cụm 2 từ) → ___','s…',['sleeping bag','sleeping bags'],'sleeping bag: túi ngủ.'),
+ W('đi tham quan (cụm 2 từ) → ___','g…',['go sightseeing'],'go sightseeing: đi tham quan.'),
+ W('kỳ quan thiên nhiên (cụm 2 từ) → ___','n…',['natural wonder','natural wonders'],'natural wonder: kỳ quan thiên nhiên.'),
+ W('tiền lì xì (cụm 2 từ) → ___','l…',['lucky money'],'lucky money: tiền lì xì.'),
+ W('hoa đào (cụm 2 từ) → ___','p…',['peach blossom','peach blossoms','peach flower','peach flowers'],'peach blossom: hoa đào.'),
+ W('xem pháo hoa (cụm 2 từ) → ___','w…',['watch fireworks','watch the fireworks'],'watch fireworks: xem pháo hoa.'),
+ W('thăm họ hàng (cụm 2 từ) → ___','v…',['visit relatives','visit our relatives','visit my relatives'],'visit relatives: thăm họ hàng.'),
+ W('đêm Giao thừa (cụm 3 từ) → ___','N…',['New Year\'s Eve','new year\'s eve','New Year Eve'],'New Year\'s Eve: đêm Giao thừa.')
+]),
+S(6,[
+ F('The bus stop is ___ the corner of the street.',['on','at'],'on/at the corner: ở góc phố.','Trạm xe buýt ở góc phố.'),
+ F('Walk ___ the bridge and turn right.',['across','over'],'walk across: đi qua.','Đi qua cầu rồi rẽ phải.'),
+ F('The temple is ___ the right of the market.',['on','to'],'on the right of: bên phải.','Ngôi chùa ở bên phải chợ.'),
+ F('There are a lot of trees ___ the street.',['along','on','in'],'along the street: dọc phố.','Dọc phố có nhiều cây.'),
+ F('My city is famous ___ its delicious food.',['for'],'be famous for: nổi tiếng về.','Thành phố tôi nổi tiếng với đồ ăn ngon.'),
+ F('Mui Ne is ___ the south of Viet Nam.',['in'],'in the south of: ở phía nam.','Mũi Né ở miền Nam Việt Nam.'),
+ F('We stayed ___ a hotel near the beach.',['at','in'],'stay at/in a hotel.','Chúng tôi ở khách sạn gần biển.'),
+ F('We went to Ha Long Bay ___ July.',['in'],'in + tháng.','Chúng tôi đến vịnh Hạ Long vào tháng Bảy.'),
+ F('You must be careful ___ the big waves.',['of','with'],'be careful of: cẩn thận với.','Phải cẩn thận với sóng lớn.'),
+ F('It\'s fun to sleep ___ a tent.',['in'],'sleep in a tent: ngủ trong lều.','Ngủ trong lều rất vui.'),
+ F('Tet is a time ___ family reunions.',['for'],'a time for: dịp dành cho.','Tết là dịp sum họp gia đình.'),
+ F('We buy flowers ___ the flower market.',['at','in'],'at the market: ở chợ.','Chúng tôi mua hoa ở chợ hoa.'),
+ F('My grandmother cooks a lot of food ___ Tet.',['for'],'cook for Tet: nấu cho dịp Tết.','Bà tôi nấu nhiều món cho Tết.'),
+ F('Children shouldn\'t argue ___ each other at Tet.',['with'],'argue with: cãi nhau với.','Trẻ em không nên cãi nhau dịp Tết.'),
+ F('People get up early ___ the morning of the first day.',['on','in'],'on the morning of + ngày.','Mọi người dậy sớm sáng mùng Một.')
+]),
+S(7,[
+ R('Excuse me. Can you tell me the {1} to the museum? – Sure. Go straight {2} Le Loi Street. Then walk across the bridge and turn right. The museum is {3} the corner, opposite {4} park. It is between a bank {5} a restaurant. You can\'t miss it!',
+   ['way','road','street','path'], 0, 'tell sb the way to: chỉ đường.', 'Xin lỗi, chỉ giúp đường đến bảo tàng được không?'),
+ R('', ['in','along','under','at'], 1, 'go straight along: đi thẳng dọc theo.', 'Được. Đi thẳng dọc phố Lê Lợi, rồi đi qua cầu và rẽ phải.'),
+ R('', ['in','to','on','under'], 2, 'on the corner: ở góc.', 'Bảo tàng ở góc phố…'),
+ R('', ['of','to','with','the'], 3, 'opposite the park: đối diện công viên.', '… đối diện công viên.'),
+ R('', ['and','or','but','so'], 0, 'between A and B: giữa A và B.', 'Nó ở giữa một ngân hàng và một nhà hàng. Không thể nhầm được!'),
+ R('Viet Nam has many natural {1}. Ha Long Bay has thousands of beautiful islands. Visitors can take a boat {2} to see them. In Mui Ne, you can see big sand {3}. Phong Nha is famous for its {4}. When you visit these places, you must follow the {5} and keep them clean.',
+   ['wonders','wonderful','wonder of','wondering'], 0, 'natural wonders: kỳ quan thiên nhiên.', 'Việt Nam có nhiều kỳ quan thiên nhiên. Vịnh Hạ Long có hàng nghìn hòn đảo đẹp.'),
+ R('', ['ride up','trip','tour of','journey to'], 1, 'take a boat trip: đi thuyền tham quan.', 'Du khách có thể đi thuyền ngắm đảo.'),
+ R('', ['cakes','castles','dunes','hills up'], 2, 'sand dunes: đồi cát.', 'Ở Mũi Né có những đồi cát lớn.'),
+ R('', ['beaches of','islands of','deserts','caves'], 3, 'famous for its caves: nổi tiếng với hang động.', 'Phong Nha nổi tiếng với hang động.'),
+ R('', ['rules','roads','rows','rooms'], 0, 'follow the rules: tuân theo quy định.', 'Khi đến đây, phải tuân theo quy định và giữ gìn vệ sinh.'),
+ R('At Tet, my family gets {1} at my grandparents\' house. We clean and decorate the house {2} peach blossoms. On New Year\'s Eve, we watch fireworks and make a {3}. On the first day, I wear new clothes and wish my grandparents a happy new {4}. We should be nice {5} everyone at Tet.',
+   ['up','together','away','off'], 1, 'get together: tụ họp.', 'Dịp Tết, gia đình tôi sum họp ở nhà ông bà.'),
+ R('', ['for','by','with','of'], 2, 'decorate with: trang trí bằng.', 'Chúng tôi dọn dẹp và trang trí nhà bằng hoa đào.'),
+ R('', ['wish','cake','tent','list'], 0, 'make a wish: ước.', 'Đêm Giao thừa, chúng tôi xem pháo hoa và ước.'),
+ R('', ['day','month','time','year'], 3, 'happy new year: năm mới vui vẻ.', 'Mùng Một, tôi mặc quần áo mới và chúc ông bà năm mới vui vẻ.'),
+ R('', ['to','at','with','for'], 0, 'be nice to: tử tế với.', 'Dịp Tết nên tử tế với mọi người.')
+])
+]}
+);
+})();

@@ -384,3 +384,270 @@ S(7,[
 ]}
 );
 })();
+
+/* ===== ĐỀ 4 và ĐỀ 5: ưu tiên cụm từ, cụm động từ, cụm giới từ ===== */
+(function(){
+var B = window.DE[0].parts;
+var LEAD = {
+ 2:'Chọn từ / cụm từ đúng để hoàn thành câu (chú ý cụm từ cố định, cụm động từ).',
+ 3:'Chọn từ / cụm từ ĐỒNG NGHĨA hoặc TRÁI NGHĨA (xem yêu cầu đầu câu) với phần gạch chân.',
+ 4:'Gõ nghĩa tiếng Việt của cụm từ tiếng Anh (gõ có dấu hoặc không dấu đều được).',
+ 5:'Viết cụm từ tiếng Anh có nghĩa cho sẵn (chữ cái đầu đã gợi ý trong ô).'
+};
+function S(i, it){
+ if(i === 6) return {tab:'Giới từ', t:'G · Điền giới từ / tiểu từ', k:'tv', lead:'Điền MỘT giới từ hoặc tiểu từ thích hợp vào chỗ trống (in, on, at, for, up, off…).', items:it};
+ var p = B[i]; return {tab:p.tab, t:p.t, k:p.k, say:p.say, lead:LEAD[i] || p.lead, items:it};
+}
+function M(q, o, k, e, v){ return {t:'mcq', q:q, o:o, k:k, e:e, v:v}; }
+function A(o, k, e){ return {t:'mcq', q:'', o:o, k:k, e:e}; }
+function R(pass, o, k, e, v){ var r = M('', o, k, e, v); if(pass) r.pass = pass; return r; }
+function F(q, a, e, v, h){ var r = {t:'fill', q:q, a:a, e:e, v:v}; if(h) r.h = h; return r; }
+function W(q, h, a, e){ return F(q, a, e, undefined, h); }
+function V(w, p, a, e){ return {t:'vi', w:w, p:p, a:a, e:e}; }
+window.DE.push(
+{ // ĐỀ 4
+parts:[
+S(0,[
+ A(['h[a]t','h[a]bit','f[a]mily','pl[a]ce'], 3, 'place /pleɪs/ – "a" đọc /eɪ/; hat, habit, family – đọc /æ/.'),
+ A(['anc[ie]nt','tr[a]m','h[a]nd','m[a]p'], 0, 'ancient /ˈeɪnʃənt/ – "a" đọc /eɪ/; tram, hand, map – đọc /æ/.'),
+ A(['t[o]mb','m[o]ve','pr[o]ve','h[o]pe'], 3, 'hope /həʊp/ – "o" đọc /əʊ/; tomb, move, prove – đọc /uː/.'),
+ A(['preserv[ed]','respect[ed]','visit[ed]','protect[ed]'], 0, 'preserved /prɪˈzɜːvd/ – "ed" đọc /d/; respected, visited, protected – đọc /ɪd/.'),
+ A(['h[i]story','s[i]te','pr[i]vate','l[i]fe'], 0, 'history /ˈhɪstri/ – "i" đọc /ɪ/; site, private, life – đọc /aɪ/.'),
+ A(['m[i]ss','s[i]t','w[i]n','w[i]ne'], 3, 'wine /waɪn/ – "i" đọc /aɪ/; miss, sit, win – đọc /ɪ/.'),
+ A(['h[a]nd','h[a]ppy','pr[a]ctise','[a]mazing'], 3, 'amazing /əˈmeɪzɪŋ/ – "a" đọc /ə/; hand, happy, practise – đọc /æ/.'),
+ A(['gener[a]tion','n[a]tion','tr[a]ditional','pl[a]ce'], 2, 'traditional /trəˈdɪʃənl/ – "a" đọc /ə/; generation, nation, place – đọc /eɪ/.')
+]),
+S(1,[
+ A(['ancient','heritage','historic','monument'], 2, 'historic /hɪˈstɒrɪk/ nhấn âm 2; ancient, heritage, monument nhấn âm 1.'),
+ A(['preserve','protect','restore','visit'], 3, 'visit /ˈvɪzɪt/ nhấn âm 1; preserve, protect, restore nhấn âm 2.'),
+ A(['experience','embarrassing','memorable','adventure'], 2, 'memorable /ˈmemərəbl/ nhấn âm 1; experience, embarrassing, adventure nhấn âm 2.'),
+ A(['nervous','happy','afraid','angry'], 2, 'afraid /əˈfreɪd/ nhấn âm 2; nervous, happy, angry nhấn âm 1.'),
+ A(['generation','communication','tradition','population'], 2, 'tradition /trəˈdɪʃn/ nhấn âm 2; generation, communication, population nhấn âm 3.'),
+ A(['extended','nuclear','family','vendor'], 0, 'extended /ɪkˈstendɪd/ nhấn âm 2; nuclear, family, vendor nhấn âm 1.'),
+ A(['behave','respect','obey','follow'], 3, 'follow /ˈfɒləʊ/ nhấn âm 1; behave, respect, obey nhấn âm 2.'),
+ A(['photograph','festival','museum','citadel'], 2, 'museum /mjuˈziːəm/ nhấn âm 2; photograph, festival, citadel nhấn âm 1.')
+]),
+S(2,[
+ M('The Hung Kings Temple Festival ___ place every year on the 10th of the third lunar month.', ['takes','makes','does','gives'], 0, 'take place: diễn ra.', 'Lễ hội Đền Hùng diễn ra hằng năm vào ngày mùng 10 tháng 3 âm lịch.'),
+ M('We should do our best to keep our traditions ___.', ['live','alive','living','lively'], 1, 'keep sth alive: giữ gìn, duy trì.', 'Chúng ta nên cố gắng giữ gìn các truyền thống.'),
+ M('Hoi An Ancient Town has been ___ well for hundreds of years.', ['destroyed','damaged','preserved','built'], 2, 'be well preserved: được bảo tồn tốt.', 'Phố cổ Hội An được bảo tồn tốt suốt hàng trăm năm.'),
+ M('My grandfather often looks ___ on his childhood with happiness.', ['up','after','for','back'], 3, 'look back on: nhìn lại, hồi tưởng.', 'Ông tôi thường vui vẻ nhớ lại tuổi thơ.'),
+ M('Young people should ___ an effort to learn about their country\'s history.', ['make','do','take','give'], 0, 'make an effort: nỗ lực.', 'Người trẻ nên nỗ lực tìm hiểu lịch sử đất nước.'),
+ M('The Temple of Literature ___ an important role in Vietnamese education history.', ['makes','plays','does','takes'], 1, 'play a role in: đóng vai trò trong.', 'Văn Miếu đóng vai trò quan trọng trong lịch sử giáo dục Việt Nam.'),
+ M('When she heard the sad news, she burst into ___.', ['laughter','smiles','tears','cries'], 2, 'burst into tears: òa khóc ("sad news").', 'Khi nghe tin buồn, cô ấy òa khóc.'),
+ M('It was my first time travelling alone, so I got ___ in the city.', ['found','missed','away','lost'], 3, 'get lost: bị lạc.', 'Lần đầu đi một mình nên tôi bị lạc trong thành phố.'),
+ M('I decided to have a ___ at making bánh chưng.', ['go','do','play','make'], 0, 'have a go at sth: thử làm gì.', 'Tôi quyết định thử gói bánh chưng.'),
+ M('Travelling abroad helps students ___ their horizons.', ['narrow','broaden','close','shorten'], 1, 'broaden one\'s horizons: mở mang tầm mắt.', 'Đi nước ngoài giúp học sinh mở mang tầm mắt.'),
+ M('I felt ___ when I forgot my lines on stage.', ['embarrassing','embarrass','embarrassed','embarrassment'], 2, 'Cảm xúc của người → tính từ -ed: embarrassed (xấu hổ).', 'Tôi thấy xấu hổ khi quên lời trên sân khấu.'),
+ M('In the past, three generations often lived under one ___.', ['house','home','room','roof'], 3, 'live under one roof: sống chung một mái nhà.', 'Ngày xưa ba thế hệ thường sống chung một mái nhà.'),
+ M('The ___ gap between grandparents and teenagers can cause arguments.', ['generation','age','time','family'], 0, 'generation gap: khoảng cách thế hệ.', 'Khoảng cách thế hệ giữa ông bà và cháu có thể gây tranh cãi.'),
+ M('In the past, children had to ___ their parents without question.', ['refuse','obey','argue','order'], 1, 'obey sb: vâng lời ai.', 'Ngày xưa trẻ em phải vâng lời cha mẹ tuyệt đối.'),
+ M('Many people now take modern conveniences ___ granted.', ['in','with','for','on'], 2, 'take sth for granted: coi là hiển nhiên.', 'Nhiều người giờ coi tiện nghi hiện đại là điều hiển nhiên.'),
+ M('My grandmother used to ___ water from the village well.', ['carrying','carried','carries','carry'], 3, 'used to + V nguyên thể: đã từng.', 'Bà tôi từng gánh nước từ giếng làng.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) The ceremony [took place] in the old citadel.', ['happened','ended','stopped','failed'], 0, 'take place = happen: diễn ra.', 'Buổi lễ diễn ra ở hoàng thành cổ.'),
+ M('(TRÁI nghĩa) We must [preserve] our historical sites.', ['protect','destroy','keep','save'], 1, 'preserve (bảo tồn) ≠ destroy (phá hủy).', 'Chúng ta phải bảo tồn các di tích lịch sử.'),
+ M('(ĐỒNG nghĩa) I [came across] some old photos in my grandfather\'s drawer.', ['threw away','looked for','found by chance','took'], 2, 'come across = find by chance: tình cờ thấy.', 'Tôi tình cờ thấy vài tấm ảnh cũ trong ngăn kéo của ông.'),
+ M('(TRÁI nghĩa) She was [nervous] before her first speech.', ['worried','anxious','scared','calm'], 3, 'nervous (lo lắng) ≠ calm (bình tĩnh).', 'Cô ấy lo lắng trước bài phát biểu đầu tiên.'),
+ M('(ĐỒNG nghĩa) It took me a long time to [get over] my fear of water.', ['overcome','face','increase','feel'], 0, 'get over = overcome: vượt qua.', 'Tôi mất nhiều thời gian để vượt qua nỗi sợ nước.'),
+ M('(TRÁI nghĩa) The trip was a [memorable] experience.', ['special','forgettable','wonderful','unique'], 1, 'memorable (đáng nhớ) ≠ forgettable (dễ quên).', 'Chuyến đi là một trải nghiệm đáng nhớ.'),
+ M('(ĐỒNG nghĩa) Teenagers today [depend on] their phones a lot.', ['forget','hate','rely on','give up'], 2, 'depend on = rely on: phụ thuộc vào.', 'Thanh thiếu niên ngày nay phụ thuộc nhiều vào điện thoại.'),
+ M('(TRÁI nghĩa) In the past, families were often [extended].', ['big','large','crowded','nuclear'], 3, 'extended family (gia đình nhiều thế hệ) ≠ nuclear family (gia đình hạt nhân).', 'Ngày xưa các gia đình thường đông thế hệ.')
+]),
+S(4,[
+ V('take place','v',['diễn ra','xảy ra','được tổ chức'],'take place (v): diễn ra.'),
+ V('historical site','n',['di tích lịch sử','địa điểm lịch sử','khu di tích'],'historical site (n): di tích lịch sử.'),
+ V('ancient town','n',['phố cổ','thị trấn cổ','đô thị cổ','thành phố cổ'],'ancient town (n): phố cổ.'),
+ V('keep alive','v',['giữ gìn','duy trì','lưu giữ','gìn giữ','giữ cho tồn tại'],'keep (sth) alive (v): giữ gìn, duy trì.'),
+ V('look back on','v',['nhìn lại','hồi tưởng','nhớ lại','ôn lại'],'look back on (v): nhìn lại, hồi tưởng.'),
+ V('play a role','v',['đóng vai trò','giữ vai trò'],'play a role (in) (v): đóng vai trò.'),
+ V('burst into tears','v',['òa khóc','bật khóc','khóc òa','oà khóc'],'burst into tears (v): òa khóc.'),
+ V('get lost','v',['bị lạc','lạc đường','lạc'],'get lost (v): bị lạc.'),
+ V('have a go','v',['thử','làm thử','thử làm'],'have a go (at sth) (v): thử làm.'),
+ V('broaden horizons','v',['mở mang tầm mắt','mở rộng tầm nhìn','mở mang hiểu biết','mở rộng hiểu biết','mở rộng tầm mắt'],'broaden one\'s horizons (v): mở mang tầm mắt.'),
+ V('generation gap','n',['khoảng cách thế hệ','khoảng cách giữa các thế hệ'],'generation gap (n): khoảng cách thế hệ.'),
+ V('extended family','n',['gia đình nhiều thế hệ','đại gia đình','gia đình mở rộng','gia đình đa thế hệ'],'extended family (n): gia đình nhiều thế hệ.'),
+ V('nuclear family','n',['gia đình hạt nhân','gia đình nhỏ','gia đình hai thế hệ'],'nuclear family (n): gia đình hạt nhân.'),
+ V('street vendor','n',['người bán hàng rong','bán hàng rong','hàng rong','người bán rong'],'street vendor (n): người bán hàng rong.'),
+ V('take for granted','v',['coi là hiển nhiên','xem là đương nhiên','coi là đương nhiên','xem là hiển nhiên','coi như hiển nhiên','coi nhẹ'],'take sth for granted (v): coi là hiển nhiên.')
+]),
+S(5,[
+ W('di sản văn hóa (cụm 2 từ) → ___','c…',['cultural heritage'],'cultural heritage: di sản văn hóa.'),
+ W('bảo tồn di sản (cụm 2 từ) → ___','p…',['preserve heritage','preserve the heritage','preserve our heritage'],'preserve heritage: bảo tồn di sản.'),
+ W('tòa thành cổ, hoàng thành (n) → ___','c…',['citadel'],'citadel /ˈsɪtədəl/: thành cổ.'),
+ W('chịu trách nhiệm về (cụm 4 từ, có "be") → ___','b…',['be in charge of','be responsible for'],'be in charge of: phụ trách.'),
+ W('nỗ lực (cụm 3 từ) → ___','m…',['make an effort','make efforts'],'make an effort: nỗ lực.'),
+ W('tình cờ thấy/gặp (cụm động từ) → ___','c…',['come across'],'come across: tình cờ thấy.'),
+ W('vượt qua (khó khăn, bệnh) (cụm động từ) → ___','g…',['get over'],'get over: vượt qua.'),
+ W('khởi hành (cụm động từ) → ___','s…',['set off','set out'],'set off: khởi hành.'),
+ W('kết bạn với (cụm 3 từ) → ___','m…',['make friends with'],'make friends with: kết bạn với.'),
+ W('chụp ảnh (cụm 3 từ) → ___','t…',['take a photo','take photos','take a picture','take pictures'],'take a photo: chụp ảnh.'),
+ W('trải nghiệm đáng nhớ (cụm 2 từ) → ___','m…',['memorable experience','memorable experiences'],'memorable experience: trải nghiệm đáng nhớ.'),
+ W('sống chung một mái nhà (cụm 4 từ) → ___','l…',['live under one roof','live under the same roof'],'live under one roof: sống chung một mái nhà.'),
+ W('tàu điện (n) → ___','t…',['tram','trams'],'tram /træm/: tàu điện.'),
+ W('vâng lời (v) → ___','o…',['obey'],'obey /əˈbeɪ/: vâng lời.'),
+ W('quen với (cụm 3 từ, "get…") → ___','g…',['get used to'],'get used to: dần quen với.')
+]),
+S(6,[
+ F('Hoi An was recognised ___ a World Heritage Site in 1999.',['as'],'be recognised as: được công nhận là.','Hội An được công nhận là Di sản Thế giới năm 1999.'),
+ F('This temple was built ___ the 11th century.',['in'],'in + thế kỷ.','Ngôi đền được xây vào thế kỷ 11.'),
+ F('My uncle is ___ charge of the village museum.',['in'],'be in charge of: phụ trách.','Chú tôi phụ trách bảo tàng làng.'),
+ F('The old pagoda is famous ___ its beautiful architecture.',['for'],'be famous for: nổi tiếng về.','Ngôi chùa cổ nổi tiếng với kiến trúc đẹp.'),
+ F('We set ___ for Hue early in the morning.',['off','out'],'set off/out for: khởi hành đến.','Chúng tôi khởi hành đi Huế từ sáng sớm.'),
+ F('I was very proud ___ winning the first prize.',['of'],'be proud of: tự hào về.','Tôi rất tự hào khi đoạt giải nhất.'),
+ F('She was afraid ___ speaking in front of the class.',['of'],'be afraid of: sợ.','Cô ấy sợ nói trước lớp.'),
+ F('I\'m looking forward ___ visiting Ha Long Bay.',['to'],'look forward to + V-ing: mong chờ.','Tôi mong được đến thăm vịnh Hạ Long.'),
+ F('It took him a week to get ___ the flu.',['over'],'get over: khỏi (bệnh), vượt qua.','Anh ấy mất một tuần để khỏi cúm.'),
+ F('This old house belongs ___ my great-grandparents.',['to'],'belong to: thuộc về.','Ngôi nhà cổ này thuộc về cụ tôi.'),
+ F('Children should show respect ___ the elderly.',['for','to'],'respect for sb: sự kính trọng đối với ai.','Trẻ em nên kính trọng người già.'),
+ F('In the past, people travelled ___ foot or by bicycle.',['on'],'on foot: đi bộ.','Ngày xưa người ta đi bộ hoặc đi xe đạp.'),
+ F('Life now is very different ___ life fifty years ago.',['from'],'be different from: khác với.','Cuộc sống bây giờ khác xa năm mươi năm trước.'),
+ F('Many families have to put ___ with noise in the city.',['up'],'put up with: chịu đựng.','Nhiều gia đình phải chịu đựng tiếng ồn ở thành phố.'),
+ F('Teenagers today communicate ___ friends mainly through social media.',['with'],'communicate with: giao tiếp với.','Thanh thiếu niên ngày nay giao tiếp với bạn chủ yếu qua mạng xã hội.')
+]),
+S(7,[
+ R('The Imperial Citadel of Thang Long is an important historical {1} in Ha Noi. It was built {2} the 11th century and was the centre of power for many dynasties. In 2010, it was recognised {3} a World Heritage Site. Today, many students visit it to look {4} on the past and learn about history. We should all make an {5} to protect this heritage.',
+   ['site','sight','side','sign'], 0, 'historical site: di tích lịch sử.', 'Hoàng thành Thăng Long là di tích lịch sử quan trọng ở Hà Nội.'),
+ R('', ['on','in','at','for'], 1, 'in + thế kỷ.', 'Nó được xây vào thế kỷ 11 và là trung tâm quyền lực của nhiều triều đại.'),
+ R('', ['for','by','as','to'], 2, 'be recognised as: được công nhận là.', 'Năm 2010, nơi đây được công nhận là Di sản Thế giới.'),
+ R('', ['for','after','up','back'], 3, 'look back on: nhìn lại.', 'Ngày nay nhiều học sinh đến thăm để nhìn lại quá khứ và học lịch sử.'),
+ R('', ['effort','attempt','work','try'], 0, 'make an effort: nỗ lực.', 'Tất cả chúng ta nên nỗ lực bảo vệ di sản này.'),
+ R('Last summer, I had my first trip abroad. When we arrived in Singapore, I got {1} in a big shopping centre and felt very scared. Luckily, a kind woman helped me find my parents. I also had a {2} at Singapore food and loved it. The trip helped me {3} my horizons, and I made friends {4} some local students. It was the most {5} experience of my life.',
+   ['missed','lost','away','out'], 1, 'get lost: bị lạc.', 'Hè năm ngoái, tôi lần đầu ra nước ngoài. Đến Singapore, tôi bị lạc trong trung tâm thương mại và rất sợ.'),
+ R('', ['do','make','go','play'], 2, 'have a go at: thử.', 'May có một cô tốt bụng giúp tôi tìm bố mẹ. Tôi cũng thử món ăn Singapore và rất thích.'),
+ R('', ['narrow','close','shorten','broaden'], 3, 'broaden one\'s horizons: mở mang tầm mắt.', 'Chuyến đi giúp tôi mở mang tầm mắt…'),
+ R('', ['with','to','for','by'], 0, 'make friends with: kết bạn với.', '… và tôi kết bạn với vài học sinh địa phương.'),
+ R('', ['embarrassed','forgettable','memorable','boring'], 2, 'the most memorable experience: trải nghiệm đáng nhớ nhất.', 'Đó là trải nghiệm đáng nhớ nhất đời tôi.'),
+ R('Fifty years ago, most Vietnamese people lived in {1} families, with grandparents, parents and children under one {2}. Children had to {3} their parents and help with housework. People travelled on foot or by bicycle, and in Ha Noi there were {4}. Today, many young people live in nuclear families. They have more freedom, but there is sometimes a generation {5} between them and their grandparents.',
+   ['extended','nuclear','small','single'], 0, 'extended families: gia đình nhiều thế hệ (có ông bà, cha mẹ, con cái).', 'Năm mươi năm trước, phần lớn người Việt sống trong gia đình nhiều thế hệ…'),
+ R('', ['house','roof','room','home'], 1, 'under one roof: chung một mái nhà.', '… ông bà, cha mẹ và con cái chung một mái nhà.'),
+ R('', ['order','argue','obey','refuse'], 2, 'obey their parents: vâng lời cha mẹ.', 'Con cái phải vâng lời cha mẹ và giúp việc nhà.'),
+ R('', ['cars','planes','metros','trams'], 3, 'trams: tàu điện (Hà Nội xưa).', 'Người ta đi bộ hoặc đi xe đạp, và ở Hà Nội có tàu điện.'),
+ R('', ['gap','space','hole','line'], 0, 'generation gap: khoảng cách thế hệ.', 'Ngày nay nhiều người trẻ sống trong gia đình hạt nhân, tự do hơn nhưng đôi khi có khoảng cách thế hệ với ông bà.')
+])
+]},
+{ // ĐỀ 5
+parts:[
+S(0,[
+ A(['t[e]mple','h[e]ritage','r[e]spect','pr[e]sent'], 2, 'respect /rɪˈspekt/ – "e" đọc /ɪ/; temple, heritage, present (n) – đọc /e/.'),
+ A(['m[ea]t','h[ea]d','br[ea]d','h[ea]vy'], 0, 'meat /miːt/ – "ea" đọc /iː/; head, bread, heavy – đọc /e/.'),
+ A(['wor[sh]ip','[s]ure','[s]ugar','[s]ite'], 3, 'site /saɪt/ – "s" đọc /s/; worship, sure, sugar – đọc /ʃ/.'),
+ A(['th[ough]t','b[ough]t','br[ough]t','th[ough]'], 3, 'though /ðəʊ/ – "ough" đọc /əʊ/; thought, bought, brought – đọc /ɔː/.'),
+ A(['fac[ed]','cri[ed]','tri[ed]','enjoy[ed]'], 0, 'faced /feɪst/ – "ed" đọc /t/; cried, tried, enjoyed – đọc /d/.'),
+ A(['r[oo]f','f[oo]t','g[oo]d','w[oo]d'], 0, 'roof /ruːf/ – "oo" đọc /uː/; foot, good, wood – đọc /ʊ/.'),
+ A(['[h]istory','[h]onest','[h]eritage','[h]ouse'], 1, 'honest /ˈɒnɪst/ – "h" câm; history, heritage, house – đọc /h/.'),
+ A(['st[a]tue','m[a]gic','h[a]bit','f[a]mous'], 3, 'famous /ˈfeɪməs/ – "a" đọc /eɪ/; statue, magic, habit – đọc /æ/.'),
+]),
+S(1,[
+ A(['statue','tower','dynasty','preserve'], 3, 'preserve /prɪˈzɜːv/ nhấn âm 2; statue, tower, dynasty nhấn âm 1.'),
+ A(['architecture','historical','emperor','heritage'], 1, 'historical /hɪˈstɒrɪkl/ nhấn âm 2; architecture, emperor, heritage nhấn âm 1.'),
+ A(['amazing','exciting','frightening','surprising'], 2, 'frightening /ˈfraɪtnɪŋ/ nhấn âm 1; amazing, exciting, surprising nhấn âm 2.'),
+ A(['embarrassed','interested','determined','delighted'], 1, 'interested /ˈɪntrəstɪd/ nhấn âm 1; embarrassed, determined, delighted nhấn âm 2.'),
+ A(['adventure','abroad','journey','event'], 2, 'journey /ˈdʒɜːni/ nhấn âm 1; adventure, abroad, event nhấn âm 2.'),
+ A(['lifestyle','freedom','privacy','convenient'], 3, 'convenient /kənˈviːniənt/ nhấn âm 2; lifestyle, freedom, privacy nhấn âm 1.'),
+ A(['electric','telephone','bicycle','radio'], 0, 'electric /ɪˈlektrɪk/ nhấn âm 2; telephone, bicycle, radio nhấn âm 1.'),
+ A(['explore','engage','discover','visit'], 3, 'visit /ˈvɪzɪt/ nhấn âm 1; explore, engage, discover nhấn âm 2.'),
+]),
+S(2,[
+ M('Many old customs have been ___ down from our ancestors.', ['handed','given','taken','put'], 0, 'hand down: truyền lại.', 'Nhiều phong tục xưa được truyền lại từ tổ tiên.'),
+ M('The museum ___ many objects from the Nguyen Dynasty.', ['includes in','contains','consists','takes'], 1, 'contain: chứa, lưu giữ.', 'Bảo tàng lưu giữ nhiều hiện vật thời Nguyễn.'),
+ M('Our class went on a ___ trip to the Ho Chi Minh Mausoleum.', ['ground','farm','field','land'], 2, 'field trip: chuyến đi thực tế.', 'Lớp tôi đi thực tế tới Lăng Chủ tịch Hồ Chí Minh.'),
+ M('Hue is home ___ many royal tombs.', ['of','for','in','to'], 3, 'be home to: là nơi có.', 'Huế là nơi có nhiều lăng tẩm hoàng gia.'),
+ M('We need to raise people\'s ___ of protecting historical sites.', ['awareness','attention','interest','notice'], 0, 'raise awareness of: nâng cao nhận thức về.', 'Chúng ta cần nâng cao nhận thức của mọi người về bảo vệ di tích.'),
+ M('I will never forget the day I ___ my first speech in English.', ['said','gave','spoke','told'], 1, 'give a speech: phát biểu, thuyết trình.', 'Tôi sẽ không bao giờ quên ngày tôi thuyết trình bằng tiếng Anh lần đầu.'),
+ M('My heart was ___ fast before the exam.', ['knocking','hitting','beating','running'], 2, 'heart beats fast: tim đập nhanh.', 'Tim tôi đập nhanh trước giờ thi.'),
+ M('I was so tired that I fell ___ on the bus.', ['sleep','sleeping','slept','asleep'], 3, 'fall asleep: ngủ thiếp đi.', 'Tôi mệt đến mức ngủ thiếp đi trên xe buýt.'),
+ M('Climbing Fansipan was a once-in-a-___ experience.', ['lifetime','life','living','lifestyle'], 0, 'once-in-a-lifetime: có một không hai.', 'Leo Fansipan là trải nghiệm có một không hai trong đời.'),
+ M('She ___ a mistake but she learnt a lot from it.', ['did','made','had','took'], 1, 'make a mistake: mắc lỗi.', 'Cô ấy mắc lỗi nhưng học được nhiều từ đó.'),
+ M('My grandparents still ___ the old days when they watched black-and-white TV.', ['forget','remind','remember','memorise'], 2, 'remember: nhớ (về quá khứ).', 'Ông bà tôi vẫn nhớ thời xem ti vi đen trắng.'),
+ M('In the past, children played ___ games such as tug of war.', ['traditions','tradition','traditionally','traditional'], 3, 'traditional games: trò chơi dân gian.', 'Ngày xưa trẻ em chơi trò dân gian như kéo co.'),
+ M('These days, more people work from ___.', ['home','office','house','family'], 0, 'work from home: làm việc tại nhà.', 'Ngày nay nhiều người làm việc tại nhà hơn.'),
+ M('Young people have more ___ to make their own decisions.', ['free','freedom','freely','freed'], 1, 'freedom to do sth: sự tự do làm gì.', 'Người trẻ có nhiều tự do tự quyết định hơn.'),
+ M('Street ___ used to sell food along the streets of Ha Noi.', ['makers','venders','vendors','buyers'], 2, 'street vendors: người bán hàng rong.', 'Người bán hàng rong từng bán đồ ăn dọc phố Hà Nội.'),
+ M('We had to ___ turns to watch the only TV in the village.', ['make','give','do','take'], 3, 'take turns: thay phiên nhau.', 'Chúng tôi phải thay phiên nhau xem chiếc ti vi duy nhất trong làng.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) The custom has been [handed down] for centuries.', ['passed down','looked down','turned down','put down'], 0, 'hand down = pass down: truyền lại.', 'Phong tục này được truyền lại qua nhiều thế kỷ.'),
+ M('(TRÁI nghĩa) The pagoda is in [good condition].', ['well preserved','bad shape','old style','safe'], 1, 'in good condition (tình trạng tốt) ≠ in bad shape (tình trạng tồi).', 'Ngôi chùa trong tình trạng tốt.'),
+ M('(ĐỒNG nghĩa) I [tried out] a new dish in Hoi An.', ['cooked','refused','tested','sold'], 2, 'try out = test: thử.', 'Tôi đã thử một món mới ở Hội An.'),
+ M('(TRÁI nghĩa) The trip was [exciting].', ['thrilling','amazing','interesting','boring'], 3, 'exciting (thú vị) ≠ boring (nhàm chán).', 'Chuyến đi rất thú vị.'),
+ M('(ĐỒNG nghĩa) We [set off] at 5 a.m. to watch the sunrise.', ['left','arrived','slept','woke'], 0, 'set off = leave: khởi hành.', 'Chúng tôi khởi hành lúc 5 giờ sáng để ngắm bình minh.'),
+ M('(TRÁI nghĩa) I [felt confident] when I spoke to foreigners.', ['felt happy','felt nervous','felt proud','felt calm'], 1, 'confident (tự tin) ≠ nervous (lo lắng).', 'Tôi thấy tự tin khi nói chuyện với người nước ngoài.'),
+ M('(ĐỒNG nghĩa) Many families now [live separately] from their grandparents.', ['live together','live close','live apart','live with'], 2, 'live separately = live apart: sống riêng.', 'Nhiều gia đình giờ sống riêng với ông bà.'),
+ M('(TRÁI nghĩa) Life in the past was [simple].', ['easy','basic','plain','complicated'], 3, 'simple (đơn giản) ≠ complicated (phức tạp).', 'Cuộc sống ngày xưa đơn giản.')
+]),
+S(4,[
+ V('cultural heritage','n',['di sản văn hóa','di sản văn hoá'],'cultural heritage (n): di sản văn hóa.'),
+ V('hand down','v',['truyền lại','lưu truyền','truyền','để lại'],'hand down (v): truyền lại.'),
+ V('field trip','n',['chuyến đi thực tế','chuyến tham quan','đi thực tế','chuyến dã ngoại','tham quan thực tế','chuyến đi học tập'],'field trip (n): chuyến đi thực tế.'),
+ V('be home to','v',['là nơi có','là quê hương của','là nhà của','là nơi sinh sống'],'be home to: là nơi có.'),
+ V('raise awareness','v',['nâng cao nhận thức','nâng cao ý thức','tăng nhận thức','nâng cao hiểu biết'],'raise awareness (v): nâng cao nhận thức.'),
+ V('come across','v',['tình cờ thấy','tình cờ gặp','bắt gặp','vô tình thấy','tình cờ'],'come across (v): tình cờ thấy/gặp.'),
+ V('give a speech','v',['phát biểu','thuyết trình','đọc diễn văn','diễn thuyết'],'give a speech (v): phát biểu.'),
+ V('make a mistake','v',['mắc lỗi','phạm lỗi','mắc sai lầm','làm sai','sai lầm'],'make a mistake (v): mắc lỗi.'),
+ V('fall asleep','v',['ngủ thiếp đi','ngủ quên','thiếp đi','buồn ngủ','ngủ gật','ngủ'],'fall asleep (v): ngủ thiếp đi.'),
+ V('get over','v',['vượt qua','khỏi','hồi phục','qua khỏi'],'get over (v): vượt qua.'),
+ V('set off','v',['khởi hành','lên đường','xuất phát','bắt đầu đi'],'set off (v): khởi hành.'),
+ V('take turns','v',['thay phiên','thay phiên nhau','lần lượt','luân phiên','thay nhau'],'take turns (v): thay phiên nhau.'),
+ V('work from home','v',['làm việc tại nhà','làm việc ở nhà','làm tại nhà','làm ở nhà'],'work from home (v): làm việc tại nhà.'),
+ V('traditional game','n',['trò chơi dân gian','trò chơi truyền thống','trò dân gian'],'traditional game (n): trò chơi dân gian.'),
+ V('put up with','v',['chịu đựng','chịu','cam chịu','chấp nhận'],'put up with (v): chịu đựng.')
+]),
+S(5,[
+ W('diễn ra (cụm động từ) → ___','t…',['take place'],'take place: diễn ra.'),
+ W('di tích lịch sử (cụm 2 từ) → ___','h…',['historical site','historical sites','historic site','historic sites'],'historical site: di tích lịch sử.'),
+ W('phố cổ (cụm 2 từ) → ___','a…',['ancient town','ancient towns','old town'],'ancient town: phố cổ.'),
+ W('hồi tưởng, nhìn lại (cụm 3 từ) → ___','l…',['look back on'],'look back on: hồi tưởng.'),
+ W('đóng vai trò (cụm 3 từ) → ___','p…',['play a role','play an important role','play a part'],'play a role: đóng vai trò.'),
+ W('òa khóc (cụm 3 từ) → ___','b…',['burst into tears'],'burst into tears: òa khóc.'),
+ W('bị lạc (cụm 2 từ) → ___','g…',['get lost'],'get lost: bị lạc.'),
+ W('mở mang tầm mắt (cụm 3 từ) → ___','b…',['broaden my horizons','broaden your horizons','broaden one\'s horizons','broaden horizons','broaden their horizons','broaden our horizons','broaden his horizons','broaden her horizons'],'broaden one\'s horizons: mở mang tầm mắt.'),
+ W('khoảng cách thế hệ (cụm 2 từ) → ___','g…',['generation gap'],'generation gap: khoảng cách thế hệ.'),
+ W('gia đình nhiều thế hệ (cụm 2 từ) → ___','e…',['extended family','extended families'],'extended family: gia đình nhiều thế hệ.'),
+ W('gia đình hạt nhân (cụm 2 từ) → ___','n…',['nuclear family','nuclear families'],'nuclear family: gia đình hạt nhân.'),
+ W('người bán hàng rong (cụm 2 từ) → ___','s…',['street vendor','street vendors'],'street vendor: người bán hàng rong.'),
+ W('coi là hiển nhiên (cụm 3 từ, "take…") → ___','t…',['take for granted','take it for granted','take sth for granted'],'take for granted: coi là hiển nhiên.'),
+ W('giữ gìn, duy trì (cụm 2 từ, "keep…") → ___','k…',['keep alive','keep it alive','keep them alive'],'keep sth alive: giữ gìn.'),
+ W('thử làm gì (cụm 3 từ, "have…") → ___','h…',['have a go','have a try'],'have a go: thử.')
+]),
+S(6,[
+ F('The citadel was built ___ the order of King Gia Long.',['on','by','under'],'on the order of: theo lệnh của.','Kinh thành được xây theo lệnh vua Gia Long.'),
+ F('Many tourists are attracted ___ the ancient architecture of Hoi An.',['to','by'],'be attracted to/by: bị thu hút bởi.','Nhiều du khách bị thu hút bởi kiến trúc cổ Hội An.'),
+ F('Our school organised a trip ___ Cu Chi Tunnels.',['to'],'a trip to: chuyến đi đến.','Trường tổ chức chuyến đi địa đạo Củ Chi.'),
+ F('The museum is open ___ Tuesday to Sunday.',['from'],'from … to …: từ … đến …','Bảo tàng mở cửa từ thứ Ba đến Chủ nhật.'),
+ F('I came ___ an old letter from my grandfather.',['across'],'come across: tình cờ thấy.','Tôi tình cờ thấy lá thư cũ của ông.'),
+ F('My first day at the new school was full ___ surprises.',['of'],'be full of: đầy.','Ngày đầu ở trường mới đầy bất ngờ.'),
+ F('I was disappointed ___ my exam results.',['with','at','by'],'be disappointed with/at: thất vọng về.','Tôi thất vọng về kết quả thi.'),
+ F('She was excited ___ her first trip by plane.',['about'],'be excited about: háo hức về.','Cô ấy háo hức về chuyến bay đầu tiên.'),
+ F('We stayed ___ a homestay in Sa Pa.',['at','in'],'stay at/in: ở tại.','Chúng tôi ở homestay tại Sa Pa.'),
+ F('I got ___ the bus at the wrong stop.',['off'],'get off: xuống (xe).','Tôi xuống xe buýt sai trạm.'),
+ F('___ the past, people didn\'t have mobile phones.',['in'],'in the past: ngày xưa.','Ngày xưa người ta không có điện thoại di động.'),
+ F('Children used to play ___ the village yard after school.',['in'],'in the yard: ở sân.','Trẻ em từng chơi ở sân làng sau giờ học.'),
+ F('Nowadays, many people rely ___ the Internet for news.',['on','upon'],'rely on: dựa vào.','Ngày nay nhiều người dựa vào Internet để đọc tin tức.'),
+ F('My grandparents grew ___ in a poor village.',['up'],'grow up: lớn lên.','Ông bà tôi lớn lên ở một làng nghèo.'),
+ F('Life has changed a lot ___ the last fifty years.',['in','over','during'],'in/over the last + khoảng thời gian.','Cuộc sống đã thay đổi nhiều trong năm mươi năm qua.')
+]),
+S(7,[
+ R('Hue is home {1} many historical sites, such as the Imperial City and royal tombs. Every year, thousands of tourists come to see the ancient {2}. In 1993, the Complex of Hue Monuments was recognised as a World Heritage Site. Local people have made great {3} to preserve the city. Students from all over Viet Nam come here on field {4} to learn about the Nguyen Dynasty. Hue helps us look back {5} the history of our nation.',
+   ['to','of','for','in'], 0, 'be home to: là nơi có.', 'Huế là nơi có nhiều di tích như Đại Nội và lăng tẩm.'),
+ R('', ['architects','architecture','architectural','architect'], 1, 'ancient architecture: kiến trúc cổ.', 'Mỗi năm hàng nghìn du khách đến ngắm kiến trúc cổ.'),
+ R('', ['works','tries','efforts','ways'], 2, 'make efforts: nỗ lực.', 'Năm 1993, Quần thể di tích Cố đô Huế được công nhận là Di sản Thế giới. Người dân đã rất nỗ lực bảo tồn thành phố.'),
+ R('', ['travels','journeys','tours','trips'], 3, 'field trips: chuyến đi thực tế.', 'Học sinh khắp cả nước đến đây đi thực tế…'),
+ R('', ['on','at','for','after'], 0, 'look back on: nhìn lại.', 'Huế giúp chúng ta nhìn lại lịch sử dân tộc.'),
+ R('Last year, I took part in a speaking contest. Before the contest, I was so nervous that I couldn\'t fall {1} the night before. When I went on stage, my heart was {2} fast. I made a small {3}, but I didn\'t give up. In the end, I won the second prize! My teacher said I should be proud {4} myself. Now when I look back, I think it was a once-in-a-{5} experience.',
+   ['sleeping','asleep','slept','sleep'], 1, 'fall asleep: ngủ.', 'Năm ngoái tôi dự cuộc thi hùng biện. Trước cuộc thi tôi lo đến mức không ngủ được đêm hôm trước.'),
+ R('', ['hitting','running','beating','knocking'], 2, 'heart beating fast: tim đập nhanh.', 'Khi lên sân khấu, tim tôi đập thình thịch.'),
+ R('', ['error','wrong','fault','mistake'], 3, 'make a mistake: mắc lỗi.', 'Tôi mắc một lỗi nhỏ nhưng không bỏ cuộc.'),
+ R('', ['of','with','about','for'], 0, 'be proud of: tự hào về.', 'Cuối cùng tôi đạt giải nhì! Cô giáo nói tôi nên tự hào về bản thân.'),
+ R('', ['lifetime','life','living','lifestyle'], 0, 'once-in-a-lifetime: có một không hai.', 'Giờ nhìn lại, tôi thấy đó là trải nghiệm có một không hai.'),
+ R('My grandmother often tells me about life in the 1970s. In those days, people used to {1} turns to buy food with coupons. Most families didn\'t have a TV, so neighbours got {2} to watch the only TV in the village. Children played {3} games like hide-and-seek. Today, life is much more {4}, but my grandmother says people spend less time talking {5} each other.',
+   ['make','do','take','give'], 2, 'take turns: thay phiên.', 'Bà thường kể về cuộc sống những năm 1970. Hồi ấy người ta xếp hàng lần lượt mua thực phẩm bằng tem phiếu.'),
+ R('', ['together','apart','away','off'], 0, 'get together: tụ tập.', 'Hầu hết gia đình không có ti vi nên hàng xóm tụ tập xem chiếc ti vi duy nhất trong làng.'),
+ R('', ['tradition','traditional','traditions','traditionally'], 1, 'traditional games: trò chơi dân gian.', 'Trẻ em chơi trò dân gian như trốn tìm.'),
+ R('', ['difficult','poor','simple','convenient'], 3, 'more convenient: tiện nghi hơn.', 'Ngày nay cuộc sống tiện nghi hơn nhiều…'),
+ R('', ['to','for','at','on'], 0, 'talk to sb: nói chuyện với ai.', '… nhưng bà nói mọi người ít trò chuyện với nhau hơn.')
+])
+]}
+);
+})();

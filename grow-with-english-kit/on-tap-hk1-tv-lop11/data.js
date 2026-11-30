@@ -384,3 +384,270 @@ S(7,[
 ]}
 );
 })();
+
+/* ===== ĐỀ 4 và ĐỀ 5: ưu tiên cụm từ, cụm động từ, cụm giới từ ===== */
+(function(){
+var B = window.DE[0].parts;
+var LEAD = {
+ 2:'Chọn từ / cụm từ đúng để hoàn thành câu (chú ý cụm từ cố định, cụm động từ).',
+ 3:'Chọn từ / cụm từ ĐỒNG NGHĨA hoặc TRÁI NGHĨA (xem yêu cầu đầu câu) với phần gạch chân.',
+ 4:'Gõ nghĩa tiếng Việt của cụm từ tiếng Anh (gõ có dấu hoặc không dấu đều được).',
+ 5:'Viết cụm từ tiếng Anh có nghĩa cho sẵn (chữ cái đầu đã gợi ý trong ô).'
+};
+function S(i, it){
+ if(i === 6) return {tab:'Giới từ', t:'G · Điền giới từ / tiểu từ', k:'tv', lead:'Điền MỘT giới từ hoặc tiểu từ thích hợp vào chỗ trống (in, on, at, for, up, off…).', items:it};
+ var p = B[i]; return {tab:p.tab, t:p.t, k:p.k, say:p.say, lead:LEAD[i] || p.lead, items:it};
+}
+function M(q, o, k, e, v){ return {t:'mcq', q:q, o:o, k:k, e:e, v:v}; }
+function A(o, k, e){ return {t:'mcq', q:'', o:o, k:k, e:e}; }
+function R(pass, o, k, e, v){ var r = M('', o, k, e, v); if(pass) r.pass = pass; return r; }
+function F(q, a, e, v, h){ var r = {t:'fill', q:q, a:a, e:e, v:v}; if(h) r.h = h; return r; }
+function W(q, h, a, e){ return F(q, a, e, undefined, h); }
+function V(w, p, a, e){ return {t:'vi', w:w, p:p, a:a, e:e}; }
+window.DE.push(
+{ // ĐỀ 4
+parts:[
+S(0,[
+ A(['h[ou]se','cr[ow]ded','t[ow]n','sl[ow]'], 3, 'slow /sləʊ/ – "ow" đọc /əʊ/; house, crowded, town – đọc /aʊ/.'),
+ A(['j[a]m','tr[a]nsport','pl[a]n','r[a]ise'], 3, 'raise /reɪz/ – "a" đọc /eɪ/; jam, transport, plan – đọc /æ/.'),
+ A(['dw[e]ller','g[e]t','r[e]ly','sh[e]lter'], 2, 'rely /rɪˈlaɪ/ – "e" đọc /ɪ/; dweller, get, shelter – đọc /e/.'),
+ A(['sh[a]re','c[a]re','squ[a]re','c[a]r'], 3, 'car /kɑː/ – "a" đọc /ɑː/; share, care, square – đọc /eə/.'),
+ A(['promot[ed]','reduc[ed]','releas[ed]','produc[ed]'], 0, 'promoted /prəˈməʊtɪd/ – "ed" đọc /ɪd/; reduced, released, produced – đọc /t/.'),
+ A(['h[ea]t','gr[ea]t','cl[ea]n','r[ea]son'], 1, 'great /ɡreɪt/ – "ea" đọc /eɪ/; heat, clean, reason – đọc /iː/.'),
+ A(['f[u]el','f[u]ture','c[u]t','h[u]man'], 2, 'cut /kʌt/ – "u" đọc /ʌ/; fuel, future, human – đọc /juː/.'),
+ A(['[g]as','[g]lobal','[g]reen','ener[g]y'], 3, 'energy /ˈenədʒi/ – "g" đọc /dʒ/; gas, global, green – đọc /ɡ/.'),
+]),
+S(1,[
+ A(['transport','traffic','public','reduce'], 3, 'reduce /rɪˈdjuːs/ nhấn âm 2; transport (n), traffic, public nhấn âm 1.'),
+ A(['quality','skyscraper','environment','resident'], 2, 'environment /ɪnˈvaɪrənmənt/ nhấn âm 2; quality, skyscraper, resident nhấn âm 1.'),
+ A(['develop','rely','provide','future'], 3, 'future /ˈfjuːtʃə/ nhấn âm 1; develop, rely, provide nhấn âm 2.'),
+ A(['cultural','member','exchange','nation'], 2, 'exchange /ɪksˈtʃeɪndʒ/ nhấn âm 2; cultural, member, nation nhấn âm 1.'),
+ A(['scholarship','festival','partnership','contribute'], 3, 'contribute /kənˈtrɪbjuːt/ nhấn âm 2; scholarship, festival, partnership nhấn âm 1.'),
+ A(['cooperate','participate','encourage','organise'], 3, 'organise /ˈɔːɡənaɪz/ nhấn âm 1; cooperate, participate, encourage nhấn âm 2.'),
+ A(['global','warming','carbon','protect'], 3, 'protect /prəˈtekt/ nhấn âm 2; global, warming, carbon nhấn âm 1.'),
+ A(['emission','pollution','dioxide','atmosphere'], 3, 'atmosphere /ˈætməsfɪə/ nhấn âm 1; emission, pollution, dioxide nhấn âm 2.')
+]),
+S(2,[
+ M('Traffic ___ are common in big cities during rush hour.', ['jams','laws','tickets','rules'], 0, 'traffic jam: tắc đường.', 'Tắc đường thường xảy ra ở thành phố lớn vào giờ cao điểm.'),
+ M('Green spaces help to improve the ___ of life in cities.', ['amount','quality','level','size'], 1, 'quality of life: chất lượng cuộc sống.', 'Không gian xanh giúp nâng cao chất lượng sống ở đô thị.'),
+ M('City dwellers ___ on public transport to get to work.', ['rely','trust','believe','base'], 0, 'rely on: dựa vào.', 'Cư dân thành phố dựa vào giao thông công cộng để đi làm.'),
+ M('Old houses were pulled down to make ___ for a new park.', ['road','place','space','way'], 3, 'make way for: nhường chỗ cho.', 'Nhà cũ bị dỡ để nhường chỗ cho công viên mới.'),
+ M('If we don\'t save water, we will run ___ of clean water.', ['out','off','away','down'], 0, 'run out of: cạn kiệt.', 'Nếu không tiết kiệm, chúng ta sẽ cạn nước sạch.'),
+ M('The city has to ___ with the problem of overpopulation.', ['make','deal','do','take'], 1, 'deal with: giải quyết.', 'Thành phố phải giải quyết vấn đề quá tải dân số.'),
+ M('ASEAN was set ___ in 1967 in Bangkok.', ['on','off','up','in'], 2, 'set up: thành lập.', 'ASEAN được thành lập năm 1967 tại Bangkok.'),
+ M('Viet Nam plays an active ___ in ASEAN.', ['part','member','job','role'], 3, 'play a role in: đóng vai trò trong.', 'Việt Nam đóng vai trò tích cực trong ASEAN.'),
+ M('Students can apply ___ ASEAN scholarships to study abroad.', ['for','to','with','on'], 0, 'apply for a scholarship: xin học bổng.', 'Học sinh có thể xin học bổng ASEAN để du học.'),
+ M('The programme is aimed ___ young people in the region.', ['for','at','to','on'], 1, 'be aimed at: nhắm đến.', 'Chương trình hướng đến thanh niên trong khu vực.'),
+ M('ASEAN countries work together to ___ peace in the region.', ['make up','give up','promote','turn up'], 2, 'promote peace: thúc đẩy hòa bình.', 'Các nước ASEAN cùng nhau thúc đẩy hòa bình trong khu vực.'),
+ M('Factories give ___ a lot of smoke and harmful gases.', ['up','in','away','off'], 3, 'give off: thải ra.', 'Nhà máy thải ra nhiều khói và khí độc.'),
+ M('Global warming may ___ to more floods and droughts.', ['lead','cause','result','bring'], 0, 'lead to: dẫn đến.', 'Sự nóng lên toàn cầu có thể dẫn đến thêm lũ lụt và hạn hán.'),
+ M('Humans are responsible ___ climate change.', ['of','for','to','with'], 1, 'be responsible for: chịu trách nhiệm về.', 'Con người phải chịu trách nhiệm về biến đổi khí hậu.'),
+ M('We must ___ action now to protect the planet.', ['do','make','take','give'], 2, 'take action: hành động.', 'Chúng ta phải hành động ngay để bảo vệ hành tinh.'),
+ M('Many species may die ___ if temperatures keep rising.', ['away','off','down','out'], 3, 'die out: tuyệt chủng.', 'Nhiều loài có thể tuyệt chủng nếu nhiệt độ tiếp tục tăng.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) People in big cities [rely on] motorbikes.', ['depend on','give up','look for','turn down'], 0, 'rely on = depend on: dựa vào.', 'Người ở thành phố lớn phụ thuộc vào xe máy.'),
+ M('(TRÁI nghĩa) The streets are [packed with] people at weekends.', ['full of','empty of','crowded with','busy with'], 1, 'packed with (chật kín) ≠ empty of (vắng).', 'Đường phố chật kín người vào cuối tuần.'),
+ M('(ĐỒNG nghĩa) The government must [deal with] traffic problems.', ['cause','ignore','handle','create'], 2, 'deal with = handle: giải quyết.', 'Chính phủ phải giải quyết vấn đề giao thông.'),
+ M('(TRÁI nghĩa) ASEAN countries [work together] in many fields.', ['cooperate','join hands','unite','work separately'], 3, 'work together (hợp tác) ≠ work separately (làm riêng lẻ).', 'Các nước ASEAN hợp tác trong nhiều lĩnh vực.'),
+ M('(ĐỒNG nghĩa) Viet Nam [took part in] the ASEAN Games.', ['participated in','looked after','gave up','put off'], 0, 'take part in = participate in: tham gia.', 'Việt Nam tham dự đại hội thể thao ASEAN.'),
+ M('(TRÁI nghĩa) Burning fossil fuels [increases] carbon emissions.', ['raises','reduces','adds','grows'], 1, 'increase (tăng) ≠ reduce (giảm).', 'Đốt nhiên liệu hóa thạch làm tăng khí thải các-bon.'),
+ M('(ĐỒNG nghĩa) Some animals are [at risk of] extinction.', ['safe from','free from','in danger of','far from'], 2, 'at risk of = in danger of: có nguy cơ.', 'Một số loài có nguy cơ tuyệt chủng.'),
+ M('(TRÁI nghĩa) Many people [switched to] renewable energy.', ['changed to','turned to','moved to','gave up'], 3, 'switch to (chuyển sang dùng) ≠ give up (từ bỏ).', 'Nhiều người chuyển sang dùng năng lượng tái tạo.')
+]),
+S(4,[
+ V('traffic jam','n',['tắc đường','kẹt xe','ùn tắc giao thông','tắc nghẽn giao thông','ách tắc giao thông','ùn tắc','kẹt đường'],'traffic jam (n): tắc đường.'),
+ V('quality of life','n',['chất lượng cuộc sống','chất lượng sống'],'quality of life (n): chất lượng cuộc sống.'),
+ V('high-rise building','n',['tòa nhà cao tầng','nhà cao tầng','cao ốc','tòa cao tầng'],'high-rise building (n): tòa nhà cao tầng.'),
+ V('make way for','v',['nhường chỗ cho','nhường đường cho','dọn chỗ cho','nhường chỗ'],'make way for (v): nhường chỗ cho.'),
+ V('run out of','v',['cạn kiệt','hết','cạn','dùng hết'],'run out of (v): hết, cạn kiệt.'),
+ V('deal with','v',['giải quyết','xử lý','đối phó','đương đầu'],'deal with (v): giải quyết.'),
+ V('member state','n',['quốc gia thành viên','nước thành viên','thành viên'],'member state (n): quốc gia thành viên.'),
+ V('apply for','v',['nộp đơn','xin','đăng ký','ứng tuyển','nộp đơn xin'],'apply for (v): nộp đơn xin.'),
+ V('be aimed at','v',['nhắm đến','hướng đến','nhằm vào','hướng tới','dành cho','nhắm vào'],'be aimed at: nhắm đến.'),
+ V('promote peace','v',['thúc đẩy hòa bình','thúc đẩy hoà bình','tăng cường hòa bình','đẩy mạnh hòa bình'],'promote peace (v): thúc đẩy hòa bình.'),
+ V('give off','v',['thải ra','tỏa ra','phát ra','toả ra','xả ra'],'give off (v): thải ra.'),
+ V('lead to','v',['dẫn đến','dẫn tới','gây ra'],'lead to (v): dẫn đến.'),
+ V('take action','v',['hành động','có hành động','thực hiện hành động'],'take action (v): hành động.'),
+ V('die out','v',['tuyệt chủng','chết dần','biến mất','mất dần','tàn lụi'],'die out (v): tuyệt chủng.'),
+ V('fossil fuel','n',['nhiên liệu hóa thạch','nhiên liệu hoá thạch'],'fossil fuel (n): nhiên liệu hóa thạch.')
+]),
+S(5,[
+ W('cư dân thành phố (cụm 2 từ) → ___','c…',['city dweller','city dwellers','city resident','city residents'],'city dweller: cư dân thành phố.'),
+ W('giao thông công cộng (cụm 2 từ) → ___','p…',['public transport','public transportation'],'public transport: giao thông công cộng.'),
+ W('phát triển bền vững (cụm 2 từ) → ___','s…',['sustainable development'],'sustainable development: phát triển bền vững.'),
+ W('giờ cao điểm (cụm 2 từ) → ___','r…',['rush hour','rush hours'],'rush hour: giờ cao điểm.'),
+ W('dựa vào (cụm động từ) → ___','r…',['rely on','rely upon'],'rely on: dựa vào.'),
+ W('giao lưu văn hóa (cụm 2 từ) → ___','c…',['cultural exchange','cultural exchanges'],'cultural exchange: giao lưu văn hóa.'),
+ W('thành lập (cụm động từ) → ___','s…',['set up'],'set up: thành lập.'),
+ W('đóng góp cho (cụm 2 từ) → ___','c…',['contribute to'],'contribute to: đóng góp cho.'),
+ W('xây dựng tình bạn (cụm 2 từ) → ___','b…',['build friendship','build friendships'],'build friendship: xây dựng tình bạn.'),
+ W('đóng vai trò quan trọng (cụm 4 từ) → ___','p…',['play an important role','play a key role','play a vital role'],'play an important role: đóng vai trò quan trọng.'),
+ W('hiệu ứng nhà kính (cụm 2 từ) → ___','g…',['greenhouse effect'],'greenhouse effect: hiệu ứng nhà kính.'),
+ W('chặt cây (cụm 3 từ) → ___','c…',['cut down trees','cut trees down'],'cut down trees: chặt cây.'),
+ W('giảm khí thải (cụm 2 từ) → ___','r…',['reduce emissions','reduce emission','reduce carbon emissions'],'reduce emissions: giảm khí thải.'),
+ W('chuyển sang (dùng) (cụm động từ) → ___','s…',['switch to'],'switch to: chuyển sang.'),
+ W('có nguy cơ (cụm 3 từ, "at…") → ___','a…',['at risk of','at risk'],'at risk of: có nguy cơ.')
+]),
+S(6,[
+ F('Many people move ___ the countryside to big cities.',['from'],'move from … to …: chuyển từ … đến …','Nhiều người chuyển từ nông thôn lên thành phố.'),
+ F('In the future, people will travel ___ skytrain.',['by'],'by + phương tiện.','Trong tương lai, người ta sẽ đi bằng tàu trên cao.'),
+ F('The city is famous ___ its green parks.',['for'],'be famous for: nổi tiếng về.','Thành phố nổi tiếng với các công viên xanh.'),
+ F('Smart cities depend ___ technology.',['on','upon'],'depend on: phụ thuộc vào.','Thành phố thông minh phụ thuộc vào công nghệ.'),
+ F('We should cut down ___ the use of private cars.',['on'],'cut down on: cắt giảm.','Chúng ta nên giảm sử dụng xe cá nhân.'),
+ F('Viet Nam became a member ___ ASEAN in 1995.',['of'],'a member of: thành viên của.','Việt Nam trở thành thành viên ASEAN năm 1995.'),
+ F('ASEAN countries are different ___ terms of culture and religion.',['in'],'in terms of: về mặt.','Các nước ASEAN khác nhau về văn hóa và tôn giáo.'),
+ F('Young people can contribute ___ the development of the region.',['to'],'contribute to: đóng góp cho.','Người trẻ có thể đóng góp cho sự phát triển khu vực.'),
+ F('The conference was attended ___ delegates from ten countries.',['by'],'Bị động: by + người thực hiện.','Hội nghị có đại biểu mười nước tham dự.'),
+ F('Viet Nam is located ___ Southeast Asia.',['in'],'be located in: nằm ở.','Việt Nam nằm ở Đông Nam Á.'),
+ F('Carbon dioxide is released ___ the atmosphere when we burn coal.',['into'],'release into: thải vào.','CO2 bị thải vào khí quyển khi đốt than.'),
+ F('Deforestation results ___ the loss of animal habitats.',['in'],'result in: gây ra.','Phá rừng làm mất môi trường sống của động vật.'),
+ F('Trees protect the soil ___ erosion.',['from','against'],'protect sth from: bảo vệ khỏi.','Cây bảo vệ đất khỏi xói mòn.'),
+ F('Many coastal areas are ___ danger of flooding.',['in'],'in danger of: có nguy cơ.','Nhiều vùng ven biển có nguy cơ ngập lụt.'),
+ F('We should switch ___ electric vehicles.',['to'],'switch to: chuyển sang.','Chúng ta nên chuyển sang xe điện.')
+]),
+S(7,[
+ R('In the future, more and more people will live in cities. To improve the quality {1} life, cities will need more green spaces. Many people will rely {2} public transport such as skytrains and electric buses, so there will be fewer traffic {3}. Old buildings may be pulled down to make {4} for parks. However, cities will also have to deal {5} problems such as overpopulation and pollution.',
+   ['of','for','in','on'], 0, 'quality of life: chất lượng cuộc sống.', 'Trong tương lai, ngày càng nhiều người sống ở đô thị. Để nâng cao chất lượng sống, thành phố cần thêm không gian xanh.'),
+ R('', ['in','on','at','to'], 1, 'rely on: dựa vào.', 'Nhiều người sẽ dựa vào giao thông công cộng như tàu trên cao và xe buýt điện…'),
+ R('', ['lights','rules','jams','signs'], 2, 'traffic jams: tắc đường.', '… nên sẽ ít tắc đường hơn.'),
+ R('', ['road','space','place','way'], 3, 'make way for: nhường chỗ cho.', 'Nhà cũ có thể bị dỡ để nhường chỗ cho công viên.'),
+ R('', ['with','to','for','by'], 0, 'deal with: giải quyết.', 'Tuy nhiên, thành phố cũng phải giải quyết các vấn đề như quá tải dân số và ô nhiễm.'),
+ R('ASEAN was set {1} in 1967 by five countries. Today, it has ten member {2}. ASEAN aims to promote peace and help its members develop {3} terms of economy and culture. Viet Nam has played an important {4} in ASEAN since it joined in 1995. Every year, many Vietnamese students apply {5} ASEAN scholarships to study in other member countries.',
+   ['in','up','on','off'], 1, 'set up: thành lập.', 'ASEAN được năm nước thành lập năm 1967.'),
+ R('', ['states','people','groups','teams'], 0, 'member states: quốc gia thành viên.', 'Ngày nay ASEAN có mười quốc gia thành viên.'),
+ R('', ['on','at','in','for'], 2, 'in terms of: về mặt.', 'ASEAN thúc đẩy hòa bình và giúp các nước phát triển về kinh tế, văn hóa.'),
+ R('', ['part','job','work','role'], 3, 'play an important role: đóng vai trò quan trọng.', 'Việt Nam đóng vai trò quan trọng trong ASEAN từ khi gia nhập năm 1995.'),
+ R('', ['for','to','with','at'], 0, 'apply for: xin (học bổng).', 'Mỗi năm nhiều học sinh Việt Nam xin học bổng ASEAN để học ở các nước thành viên.'),
+ R('Global warming is one of the biggest problems in the world. When we burn fossil fuels, factories and cars give {1} carbon dioxide. This gas traps heat and leads {2} rising temperatures. As a result, many species are at {3} of dying out. Humans are responsible {4} this problem, so we must take {5} now, for example by planting trees and using renewable energy.',
+   ['off','up','in','away'], 0, 'give off: thải ra.', 'Sự nóng lên toàn cầu là một trong những vấn đề lớn nhất thế giới. Khi đốt nhiên liệu hóa thạch, nhà máy và xe cộ thải ra CO2.'),
+ R('', ['in','to','on','for'], 1, 'lead to: dẫn đến.', 'Khí này giữ nhiệt và làm nhiệt độ tăng.'),
+ R('', ['danger','threat','risk','chance'], 2, 'at risk of: có nguy cơ.', 'Hậu quả là nhiều loài có nguy cơ tuyệt chủng.'),
+ R('', ['of','with','to','for'], 3, 'be responsible for: chịu trách nhiệm về.', 'Con người chịu trách nhiệm về vấn đề này…'),
+ R('', ['action','act','active','actively'], 0, 'take action: hành động.', '… nên chúng ta phải hành động ngay, như trồng cây và dùng năng lượng tái tạo.')
+])
+]},
+{ // ĐỀ 5
+parts:[
+S(0,[
+ A(['dr[o]ne','h[o]me','l[o]cal','p[o]lluted'], 3, 'polluted /pəˈluːtɪd/ – "o" đọc /ə/; drone, home, local – đọc /əʊ/.'),
+ A(['c[i]tizen','s[i]gnal','l[i]ving','pr[i]vate'], 3, 'private /ˈpraɪvət/ – "i" đọc /aɪ/; citizen, signal, living – đọc /ɪ/.'),
+ A(['b[u]s','p[u]blic','r[u]sh','c[u]be'], 3, 'cube /kjuːb/ – "u" đọc /juː/; bus, public, rush – đọc /ʌ/.'),
+ A(['n[a]tion','tr[a]de','st[a]te','f[a]mily'], 3, 'family /ˈfæməli/ – "a" đọc /æ/; nation, trade, state – đọc /eɪ/.'),
+ A(['join[ed]','sign[ed]','help[ed]','agre[ed]'], 2, 'helped /helpt/ – "ed" đọc /t/; joined, signed, agreed – đọc /d/.'),
+ A(['m[e]lt','t[e]mperature','l[e]vel','m[e]tre'], 3, 'metre /ˈmiːtə/ – "e" đọc /iː/; melt, temperature, level – đọc /e/.'),
+ A(['c[oa]l','b[oa]t','r[oa]d','br[oa]d'], 3, 'broad /brɔːd/ – "oa" đọc /ɔː/; coal, boat, road – đọc /əʊ/.'),
+ A(['[th]reat','ear[th]','heal[th]','[th]erefore'], 3, 'therefore /ˈðeəfɔː/ – "th" đọc /ð/; threat, earth, health – đọc /θ/.')
+]),
+S(1,[
+ A(['citizen','resident','modern','pollute'], 3, 'pollute /pəˈluːt/ nhấn âm 2; citizen, resident, modern nhấn âm 1.'),
+ A(['sustainable','convenient','efficient','liveable'], 3, 'liveable /ˈlɪvəbl/ nhấn âm 1; sustainable, convenient, efficient nhấn âm 2.'),
+ A(['density','urban','crowded','commute'], 3, 'commute /kəˈmjuːt/ nhấn âm 2; density, urban, crowded nhấn âm 1.'),
+ A(['region','member','unite','motto'], 2, 'unite /juˈnaɪt/ nhấn âm 2; region, member, motto nhấn âm 1.'),
+ A(['identity','community','solidarity','economy'], 2, 'solidarity /ˌsɒlɪˈdærəti/ nhấn âm 3; identity, community, economy nhấn âm 2.'),
+ A(['conference','delegate','culture','achieve'], 3, 'achieve /əˈtʃiːv/ nhấn âm 2; conference, delegate, culture nhấn âm 1.'),
+ A(['absorb','release','threaten','increase'], 2, 'threaten /ˈθretn/ nhấn âm 1; absorb, release, increase (v) nhấn âm 2.'),
+ A(['disaster','extinction','agriculture','renewable'], 2, 'agriculture /ˈæɡrɪkʌltʃə/ nhấn âm 1; disaster, extinction, renewable nhấn âm 2.')
+]),
+S(2,[
+ M('Many young people go to big cities ___ search of jobs.', ['in','on','at','for'], 0, 'in search of: để tìm kiếm.', 'Nhiều người trẻ lên thành phố tìm việc.'),
+ M('High-rise buildings ___ up a lot of space in the city centre.', ['give','take','make','put'], 1, 'take up space: chiếm chỗ.', 'Nhà cao tầng chiếm nhiều diện tích ở trung tâm.'),
+ M('The government plans to ___ the city\'s infrastructure.', ['pull down','give off','upgrade','turn up'], 2, 'upgrade: nâng cấp.', 'Chính phủ dự định nâng cấp cơ sở hạ tầng thành phố.'),
+ M('Smart traffic lights can help ___ traffic congestion.', ['add','raise','grow','ease'], 3, 'ease congestion: giảm ùn tắc.', 'Đèn giao thông thông minh giúp giảm ùn tắc.'),
+ M('People in the future may work ___ home most of the time.', ['from','to','in','by'], 0, 'work from home: làm việc tại nhà.', 'Người tương lai có thể chủ yếu làm việc tại nhà.'),
+ M('The air in this city is ___ by vehicles and factories.', ['cleaned','polluted','protected','saved'], 1, 'be polluted by: bị ô nhiễm bởi.', 'Không khí thành phố bị ô nhiễm bởi xe cộ và nhà máy.'),
+ M('ASEAN countries ___ hands to fight against poverty.', ['give','take','join','shake'], 2, 'join hands: chung tay.', 'Các nước ASEAN chung tay chống đói nghèo.'),
+ M('Viet Nam has ___ many achievements since joining ASEAN.', ['done','taken','given','made'], 3, 'make achievements: đạt thành tựu.', 'Việt Nam đạt nhiều thành tựu từ khi gia nhập ASEAN.'),
+ M('Students from ASEAN countries ___ part in the cultural exchange programme.', ['took','made','did','had'], 0, 'take part in: tham gia.', 'Học sinh các nước ASEAN tham gia chương trình giao lưu văn hóa.'),
+ M('The ASEAN Games are held ___ two years.', ['each','every','all','both'], 1, 'every two years: hai năm một lần.', 'Đại hội thể thao ASEAN tổ chức hai năm một lần.'),
+ M('ASEAN aims to build a strong sense of ___ among its members.', ['individual','separation','community','competition'], 2, 'a sense of community: tinh thần cộng đồng.', 'ASEAN hướng tới xây dựng tinh thần cộng đồng giữa các thành viên.'),
+ M('We should turn ___ electrical devices when not using them.', ['on','up','in','off'], 3, 'turn off: tắt.', 'Nên tắt thiết bị điện khi không dùng.'),
+ M('Climate change has a great ___ on agriculture.', ['impact','effort','attention','interest'], 0, 'have an impact on: ảnh hưởng đến.', 'Biến đổi khí hậu ảnh hưởng lớn đến nông nghiệp.'),
+ M('Rising sea levels ___ a threat to coastal cities.', ['take','pose','make','do'], 1, 'pose a threat to: gây mối đe dọa.', 'Nước biển dâng đe dọa các thành phố ven biển.'),
+ M('We can reduce our carbon ___ by cycling.', ['print','step','footprint','track'], 2, 'carbon footprint: dấu chân các-bon.', 'Ta có thể giảm dấu chân các-bon bằng cách đi xe đạp.'),
+ M('Plants ___ in carbon dioxide and give out oxygen.', ['put','bring','give','take'], 3, 'take in: hấp thụ.', 'Cây hấp thụ CO2 và nhả oxy.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) Factories [give off] a lot of smoke.', ['release','absorb','reduce','stop'], 0, 'give off = release: thải ra.', 'Nhà máy thải nhiều khói.'),
+ M('(TRÁI nghĩa) Fossil fuels will [run out] one day.', ['be used up','last forever','disappear','end'], 1, 'run out (cạn kiệt) ≠ last forever (tồn tại mãi).', 'Một ngày nào đó nhiên liệu hóa thạch sẽ cạn kiệt.'),
+ M('(ĐỒNG nghĩa) Deforestation [results in] floods and landslides.', ['comes from','prevents','causes','stops'], 2, 'result in = cause: gây ra.', 'Phá rừng gây lũ lụt và sạt lở.'),
+ M('(TRÁI nghĩa) Many species are [dying out].', ['disappearing','becoming extinct','decreasing','increasing in number'], 3, 'die out (tuyệt chủng) ≠ increase in number (tăng số lượng).', 'Nhiều loài đang tuyệt chủng.'),
+ M('(ĐỒNG nghĩa) ASEAN was [founded] in 1967.', ['set up','closed down','given up','broken up'], 0, 'found = set up: thành lập.', 'ASEAN được thành lập năm 1967.'),
+ M('(TRÁI nghĩa) ASEAN members [are united].', ['stand together','are divided','agree','cooperate'], 1, 'united (đoàn kết) ≠ divided (chia rẽ).', 'Các thành viên ASEAN đoàn kết.'),
+ M('(ĐỒNG nghĩa) The city has [plenty of] green spaces.', ['few','little','a lot of','no'], 2, 'plenty of = a lot of: nhiều.', 'Thành phố có nhiều không gian xanh.'),
+ M('(TRÁI nghĩa) The city is becoming [overcrowded].', ['packed','busy','crowded','empty'], 3, 'overcrowded (quá đông) ≠ empty (vắng).', 'Thành phố ngày càng quá đông.')
+]),
+S(4,[
+ V('city dweller','n',['cư dân thành phố','người thành phố','dân thành phố','cư dân đô thị','người sống ở thành phố','dân thành thị'],'city dweller (n): cư dân thành phố.'),
+ V('public transport','n',['giao thông công cộng','phương tiện công cộng','phương tiện giao thông công cộng','vận tải công cộng'],'public transport (n): giao thông công cộng.'),
+ V('sustainable development','n',['phát triển bền vững','sự phát triển bền vững'],'sustainable development (n): phát triển bền vững.'),
+ V('rush hour','n',['giờ cao điểm'],'rush hour (n): giờ cao điểm.'),
+ V('in search of','prep',['để tìm kiếm','tìm kiếm','đi tìm','tìm'],'in search of: để tìm kiếm.'),
+ V('cultural exchange','n',['giao lưu văn hóa','trao đổi văn hóa','giao lưu văn hoá'],'cultural exchange (n): giao lưu văn hóa.'),
+ V('join hands','v',['chung tay','bắt tay','hợp sức','chung sức','cùng nhau','nắm tay'],'join hands (v): chung tay.'),
+ V('in terms of','prep',['về mặt','xét về','về','theo phương diện'],'in terms of: về mặt.'),
+ V('a sense of community','n',['tinh thần cộng đồng','ý thức cộng đồng','cảm giác cộng đồng'],'a sense of community (n): tinh thần cộng đồng.'),
+ V('contribute to','v',['đóng góp cho','góp phần','đóng góp','góp phần vào','góp phần cho'],'contribute to (v): đóng góp cho.'),
+ V('greenhouse effect','n',['hiệu ứng nhà kính'],'greenhouse effect (n): hiệu ứng nhà kính.'),
+ V('carbon footprint','n',['dấu chân các-bon','dấu chân carbon','dấu chân cacbon','lượng khí thải carbon','lượng khí thải các-bon','lượng phát thải các-bon'],'carbon footprint (n): dấu chân các-bon.'),
+ V('pose a threat','v',['gây mối đe dọa','đe dọa','gây đe dọa','là mối đe dọa','gây nguy hiểm','đe doạ'],'pose a threat (to) (v): gây mối đe dọa.'),
+ V('take in','v',['hấp thụ','hít vào','thu nhận','tiếp nhận','nạp vào'],'take in (v): hấp thụ.'),
+ V('result in','v',['dẫn đến','gây ra','dẫn tới','đưa đến'],'result in (v): dẫn đến.')
+]),
+S(5,[
+ W('tắc đường (cụm 2 từ) → ___','t…',['traffic jam','traffic jams','traffic congestion'],'traffic jam: tắc đường.'),
+ W('chất lượng cuộc sống (cụm 3 từ) → ___','q…',['quality of life'],'quality of life: chất lượng cuộc sống.'),
+ W('tòa nhà cao tầng (cụm 2 từ) → ___','h…',['high-rise building','high-rise buildings','high rise building','high rise buildings'],'high-rise building: nhà cao tầng.'),
+ W('nhường chỗ cho (cụm 3 từ) → ___','m…',['make way for','make room for'],'make way for: nhường chỗ cho.'),
+ W('cạn kiệt, hết (cụm 3 từ) → ___','r…',['run out of'],'run out of: cạn kiệt.'),
+ W('giải quyết (cụm động từ) → ___','d…',['deal with'],'deal with: giải quyết.'),
+ W('quốc gia thành viên (cụm 2 từ) → ___','m…',['member state','member states','member country','member countries'],'member state: quốc gia thành viên.'),
+ W('xin học bổng (cụm 4 từ) → ___','a…',['apply for a scholarship','apply for scholarships','apply for scholarship'],'apply for a scholarship: xin học bổng.'),
+ W('thúc đẩy hòa bình (cụm 2 từ) → ___','p…',['promote peace'],'promote peace: thúc đẩy hòa bình.'),
+ W('thải ra (cụm động từ) → ___','g…',['give off','give out'],'give off: thải ra.'),
+ W('dẫn đến (cụm động từ) → ___','l…',['lead to'],'lead to: dẫn đến.'),
+ W('hành động (cụm 2 từ, "take…") → ___','t…',['take action'],'take action: hành động.'),
+ W('tuyệt chủng (cụm động từ) → ___','d…',['die out'],'die out: tuyệt chủng.'),
+ W('nhiên liệu hóa thạch (cụm 2 từ) → ___','f…',['fossil fuel','fossil fuels'],'fossil fuel: nhiên liệu hóa thạch.'),
+ W('chịu trách nhiệm về (cụm 3 từ, "be…") → ___','b…',['be responsible for'],'be responsible for: chịu trách nhiệm về.')
+]),
+S(6,[
+ F('Most people in this city go to work ___ bus.',['by'],'by bus: bằng xe buýt.','Phần lớn người dân đi làm bằng xe buýt.'),
+ F('The city is crowded ___ tourists in summer.',['with'],'be crowded with: đông đúc (ai).','Thành phố đông du khách vào mùa hè.'),
+ F('Smart homes are equipped ___ sensors.',['with'],'be equipped with: được trang bị.','Nhà thông minh được trang bị cảm biến.'),
+ F('Air pollution is harmful ___ our health.',['to'],'be harmful to: có hại cho.','Ô nhiễm không khí có hại cho sức khỏe.'),
+ F('Many old buildings were pulled ___ last year.',['down'],'pull down: phá dỡ.','Nhiều tòa nhà cũ bị phá dỡ năm ngoái.'),
+ F('ASEAN countries cooperate ___ each other in trade.',['with'],'cooperate with: hợp tác với.','Các nước ASEAN hợp tác thương mại với nhau.'),
+ F('The conference focused ___ education and culture.',['on'],'focus on: tập trung vào.','Hội nghị tập trung vào giáo dục và văn hóa.'),
+ F('Viet Nam joined ASEAN ___ 28th July 1995.',['on'],'on + ngày tháng.','Việt Nam gia nhập ASEAN ngày 28/7/1995.'),
+ F('ASEAN is made ___ of ten member states.',['up'],'be made up of: gồm có.','ASEAN gồm mười quốc gia thành viên.'),
+ F('Young people should learn more ___ other ASEAN cultures.',['about'],'learn about: tìm hiểu về.','Người trẻ nên tìm hiểu thêm về văn hóa các nước ASEAN.'),
+ F('Rising temperatures have a bad effect ___ crops.',['on'],'have an effect on: ảnh hưởng đến.','Nhiệt độ tăng ảnh hưởng xấu đến mùa màng.'),
+ F('We must take action ___ climate change.',['against','on'],'take action against/on: hành động chống lại.','Chúng ta phải hành động chống biến đổi khí hậu.'),
+ F('Polar bears are ___ risk because the ice is melting.',['at'],'at risk: gặp nguy.','Gấu Bắc Cực gặp nguy vì băng tan.'),
+ F('Many people are not aware ___ the effects of global warming.',['of'],'be aware of: nhận thức về.','Nhiều người chưa nhận thức được tác động của sự nóng lên toàn cầu.'),
+ F('Plants take ___ carbon dioxide from the air.',['in'],'take in: hấp thụ.','Cây hấp thụ CO2 từ không khí.')
+]),
+S(7,[
+ R('Many young people move to big cities in {1} of better jobs. As a result, cities are becoming overcrowded. High-rise buildings take {2} more and more space, and the air is polluted {3} vehicles. To solve these problems, many cities are investing in public transport to {4} traffic congestion. Some people now prefer to work {5} home, so they don\'t have to travel during rush hour.',
+   ['search','look','find','seek'], 0, 'in search of: để tìm kiếm.', 'Nhiều người trẻ lên thành phố tìm việc tốt hơn. Hậu quả là thành phố quá đông.'),
+ R('', ['in','up','off','on'], 1, 'take up space: chiếm chỗ.', 'Nhà cao tầng chiếm ngày càng nhiều diện tích…'),
+ R('', ['with','for','by','of'], 2, 'be polluted by: bị ô nhiễm bởi.', '… và không khí bị ô nhiễm do xe cộ.'),
+ R('', ['add','raise','grow','ease'], 3, 'ease congestion: giảm ùn tắc.', 'Để giải quyết, nhiều thành phố đầu tư vào giao thông công cộng để giảm ùn tắc.'),
+ R('', ['from','in','by','for'], 0, 'work from home: làm việc tại nhà.', 'Một số người thích làm việc tại nhà để không phải đi lại giờ cao điểm.'),
+ R('ASEAN is made {1} of ten countries in Southeast Asia. The member states cooperate {2} each other in many fields, such as trade, education and tourism. They join {3} to fight poverty and protect the environment. The ASEAN Games are held every two years to build friendship. These activities help create a strong sense of {4} and contribute {5} peace in the region.',
+   ['in','up','on','off'], 1, 'be made up of: gồm có.', 'ASEAN gồm mười nước Đông Nam Á.'),
+ R('', ['with','to','at','for'], 0, 'cooperate with: hợp tác với.', 'Các nước hợp tác với nhau trong thương mại, giáo dục, du lịch.'),
+ R('', ['arms','feet','hands','heads'], 2, 'join hands: chung tay.', 'Họ chung tay chống đói nghèo và bảo vệ môi trường.'),
+ R('', ['individual','competition','separation','community'], 3, 'a sense of community: tinh thần cộng đồng.', 'Đại hội thể thao ASEAN tổ chức hai năm một lần để gắn kết tình bạn. Các hoạt động giúp tạo tinh thần cộng đồng…'),
+ R('', ['to','for','with','at'], 0, 'contribute to: góp phần vào.', '… và góp phần vào hòa bình khu vực.'),
+ R('Climate change has a huge {1} on our planet. Rising sea levels pose a {2} to coastal cities, and extreme weather is becoming more common. We all need to reduce our carbon {3}. For example, we can turn {4} lights when we leave a room and use public transport. We should also plant more trees because they take {5} carbon dioxide.',
+   ['impact','effort','attention','interest'], 0, 'have an impact on: tác động đến.', 'Biến đổi khí hậu tác động rất lớn đến hành tinh.'),
+ R('', ['danger','threat','risk','fear'], 1, 'pose a threat to: đe dọa.', 'Nước biển dâng đe dọa thành phố ven biển, thời tiết cực đoan ngày càng phổ biến.'),
+ R('', ['print','step','footprint','track'], 2, 'carbon footprint: dấu chân các-bon.', 'Ai cũng cần giảm dấu chân các-bon.'),
+ R('', ['on','up','in','off'], 3, 'turn off: tắt.', 'Chẳng hạn, tắt đèn khi rời phòng và đi phương tiện công cộng.'),
+ R('', ['in','off','out','up'], 0, 'take in: hấp thụ.', 'Nên trồng thêm cây vì cây hấp thụ CO2.')
+])
+]}
+);
+})();

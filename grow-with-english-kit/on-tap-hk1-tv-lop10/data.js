@@ -384,3 +384,270 @@ S(7,[
 ]}
 );
 })();
+
+/* ===== ĐỀ 4 và ĐỀ 5: ưu tiên cụm từ, cụm động từ, cụm giới từ ===== */
+(function(){
+var B = window.DE[0].parts;
+var LEAD = {
+ 2:'Chọn từ / cụm từ đúng để hoàn thành câu (chú ý cụm từ cố định, cụm động từ).',
+ 3:'Chọn từ / cụm từ ĐỒNG NGHĨA hoặc TRÁI NGHĨA (xem yêu cầu đầu câu) với phần gạch chân.',
+ 4:'Gõ nghĩa tiếng Việt của cụm từ tiếng Anh (gõ có dấu hoặc không dấu đều được).',
+ 5:'Viết cụm từ tiếng Anh có nghĩa cho sẵn (chữ cái đầu đã gợi ý trong ô).'
+};
+function S(i, it){
+ if(i === 6) return {tab:'Giới từ', t:'G · Điền giới từ / tiểu từ', k:'tv', lead:'Điền MỘT giới từ hoặc tiểu từ thích hợp vào chỗ trống (in, on, at, for, up, off…).', items:it};
+ var p = B[i]; return {tab:p.tab, t:p.t, k:p.k, say:p.say, lead:LEAD[i] || p.lead, items:it};
+}
+function M(q, o, k, e, v){ return {t:'mcq', q:q, o:o, k:k, e:e, v:v}; }
+function A(o, k, e){ return {t:'mcq', q:'', o:o, k:k, e:e}; }
+function R(pass, o, k, e, v){ var r = M('', o, k, e, v); if(pass) r.pass = pass; return r; }
+function F(q, a, e, v, h){ var r = {t:'fill', q:q, a:a, e:e, v:v}; if(h) r.h = h; return r; }
+function W(q, h, a, e){ return F(q, a, e, undefined, h); }
+function V(w, p, a, e){ return {t:'vi', w:w, p:p, a:a, e:e}; }
+window.DE.push(
+{ // ĐỀ 4
+parts:[
+S(0,[
+ A(['m[u]sic','m[u]seum','h[u]man','dr[u]m'], 3, 'drum /drʌm/ – "u" đọc /ʌ/; music, museum, human – đọc /juː/.'),
+ A(['s[o]ng','r[o]ck','p[o]p','s[o]lo'], 3, 'solo /ˈsəʊləʊ/ – "o" đọc /əʊ/; song, rock, pop – đọc /ɒ/.'),
+ A(['perform[ed]','releas[ed]','play[ed]','sign[ed]'], 1, 'released /rɪˈliːst/ – "ed" đọc /t/; performed, played, signed – đọc /d/.'),
+ A(['[ch]arity','[ch]ange','[ch]ild','[ch]orus'], 3, 'chorus /ˈkɔːrəs/ – "ch" đọc /k/; charity, change, child – đọc /tʃ/.'),
+ A(['d[o]nate','h[o]me','kn[o]w','m[o]ney'], 3, 'money /ˈmʌni/ – "o" đọc /ʌ/; donate, home, know – đọc /əʊ/.'),
+ A(['inv[e]nt','h[e]lp','n[e]ed','s[e]nd'], 2, 'need /niːd/ – "ee" đọc /iː/; invent, help, send – "e" đọc /e/.'),
+ A(['dev[i]ce','pr[i]ce','l[i]ght','f[i]x'], 3, 'fix /fɪks/ – "i" đọc /ɪ/; device, price, light – đọc /aɪ/.'),
+ A(['laptop[s]','robot[s]','book[s]','phone[s]'], 3, 'phones /fəʊnz/ – "s" đọc /z/; laptops, robots, books – đọc /s/.'),
+]),
+S(1,[
+ A(['music','talent','concert','perform'], 3, 'perform /pəˈfɔːm/ nhấn âm 2; music, talent, concert nhấn âm 1.'),
+ A(['musician','guitar','composer','audience'], 3, 'audience /ˈɔːdiəns/ nhấn âm 1; musician, guitar, composer nhấn âm 2.'),
+ A(['charity','benefit','donate','orphan'], 2, 'donate /dəʊˈneɪt/ nhấn âm 2; charity, benefit, orphan nhấn âm 1.'),
+ A(['community','disabled','donation','orphanage'], 3, 'orphanage /ˈɔːfənɪdʒ/ nhấn âm 1; community, disabled, donation nhấn âm 2.'),
+ A(['invent','device','robot','machine'], 2, 'robot /ˈrəʊbɒt/ nhấn âm 1; invent, device, machine nhấn âm 2.'),
+ A(['computer','invention','technology','laptop'], 3, 'laptop /ˈlæptɒp/ nhấn âm 1; computer, invention, technology nhấn âm 2.'),
+ A(['useful','modern','connect','problem'], 2, 'connect /kəˈnekt/ nhấn âm 2; useful, modern, problem nhấn âm 1.'),
+ A(['difference','dedicate','interest','encourage'], 3, 'encourage /ɪnˈkʌrɪdʒ/ nhấn âm 2; difference, dedicate, interest nhấn âm 1.')
+]),
+S(2,[
+ M('My sister is really ___ K-pop; she listens to it every day.', ['into','on','at','with'], 0, 'be into sth: rất thích.', 'Chị tôi rất mê K-pop; ngày nào cũng nghe.'),
+ M('He has a ___ for music; he can play five instruments.', ['ability','talent','power','hobby'], 1, 'have a talent for: có năng khiếu về.', 'Anh ấy có năng khiếu âm nhạc; chơi được năm nhạc cụ.'),
+ M('The band will ___ a new album next month.', ['relax','reply','release','remove'], 2, 'release an album: phát hành album.', 'Ban nhạc sẽ phát hành album mới vào tháng tới.'),
+ M('She was nervous when she ___ on stage for the first time.', ['acted out','played up','took off','performed'], 3, 'perform on stage: biểu diễn trên sân khấu.', 'Cô ấy hồi hộp khi lần đầu biểu diễn trên sân khấu.'),
+ M('The singer is going ___ tour around Asia this summer.', ['on','in','at','for'], 0, 'go on tour: đi lưu diễn.', 'Ca sĩ sẽ đi lưu diễn châu Á hè này.'),
+ M('Many young people want to ___ part in TV music shows.', ['make','take','do','get'], 1, 'take part in: tham gia.', 'Nhiều bạn trẻ muốn tham gia các chương trình âm nhạc trên ti vi.'),
+ M('Volunteering helps you ___ a difference in people\'s lives.', ['do','take','make','give'], 2, 'make a difference: tạo nên sự khác biệt.', 'Tình nguyện giúp bạn tạo ra thay đổi trong cuộc sống của người khác.'),
+ M('Our class organised a fair to ___ money for poor children.', ['rise','grow','earn up','raise'], 3, 'raise money for: quyên góp tiền cho.', 'Lớp tôi tổ chức hội chợ để gây quỹ cho trẻ em nghèo.'),
+ M('I signed ___ for the clean-up campaign at the beach.', ['up','in','on','off'], 0, 'sign up for: đăng ký tham gia.', 'Tôi đã đăng ký tham gia chiến dịch dọn bãi biển.'),
+ M('We collected old clothes to give them ___ to homeless people.', ['up','away','off','in'], 1, 'give away: cho, tặng.', 'Chúng tôi gom quần áo cũ để tặng người vô gia cư.'),
+ M('Volunteers help people ___ need.', ['on','at','in','for'], 2, 'people in need: người gặp khó khăn.', 'Tình nguyện viên giúp đỡ những người khó khăn.'),
+ M('Young people can ___ from doing community service by learning new skills.', ['help','donate','give','benefit'], 3, 'benefit from: được lợi từ.', 'Người trẻ được lợi khi làm công tác cộng đồng nhờ học được kỹ năng mới.'),
+ M('Scientists are trying to come ___ with new ways to save energy.', ['up','out','in','down'], 0, 'come up with: nghĩ ra.', 'Các nhà khoa học đang cố nghĩ ra cách mới để tiết kiệm năng lượng.'),
+ M('A smartphone is ___ for many things, such as taking photos and paying bills.', ['use','useful','using','usefully'], 1, 'be useful for: hữu ích cho.', 'Điện thoại thông minh hữu ích cho nhiều việc như chụp ảnh, trả hóa đơn.'),
+ M('Don\'t forget to ___ your phone before the trip.', ['load','fill','charge','plug'], 2, 'charge a phone: sạc điện thoại.', 'Đừng quên sạc điện thoại trước chuyến đi.'),
+ M('This app helps you keep ___ of how much water you drink.', ['touch','time','eye','track'], 3, 'keep track of: theo dõi.', 'Ứng dụng này giúp bạn theo dõi lượng nước uống.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) My brother is [crazy about] rock music.', ['very keen on','tired of','afraid of','bored with'], 0, 'be crazy about = be very keen on: mê.', 'Anh tôi mê nhạc rock.'),
+ M('(TRÁI nghĩa) The concert was [a big hit].', ['a great success','a failure','popular','famous'], 1, 'a big hit (thành công lớn) ≠ a failure (thất bại).', 'Buổi hòa nhạc rất thành công.'),
+ M('(ĐỒNG nghĩa) Many people [donate] money to the charity.', ['borrow','lend','give','spend'], 2, 'donate = give: quyên góp.', 'Nhiều người quyên góp tiền cho tổ chức từ thiện.'),
+ M('(TRÁI nghĩa) Many students are [willing] to help others.', ['ready','happy','eager','unwilling'], 3, 'willing (sẵn lòng) ≠ unwilling (không sẵn lòng).', 'Nhiều học sinh sẵn lòng giúp người khác.'),
+ M('(ĐỒNG nghĩa) We [look after] old people at the nursing home.', ['take care of','look for','look into','look up'], 0, 'look after = take care of: chăm sóc.', 'Chúng tôi chăm sóc các cụ ở viện dưỡng lão.'),
+ M('(TRÁI nghĩa) Please [turn off] the computer after use.', ['switch off','turn on','close','stop'], 1, 'turn off (tắt) ≠ turn on (bật).', 'Hãy tắt máy tính sau khi dùng.'),
+ M('(ĐỒNG nghĩa) Who [came up with] the idea of the light bulb?', ['forgot','refused','thought of','gave up'], 2, 'come up with = think of: nghĩ ra.', 'Ai đã nghĩ ra ý tưởng bóng đèn?'),
+ M('(TRÁI nghĩa) This machine is [out of date].', ['old','useless','broken','up to date'], 3, 'out of date (lỗi thời) ≠ up to date (hiện đại).', 'Chiếc máy này đã lỗi thời.')
+]),
+S(4,[
+ V('be into','v',['thích','mê','yêu thích','say mê','đam mê'],'be into sth: rất thích.'),
+ V('play an instrument','v',['chơi nhạc cụ','chơi một nhạc cụ','chơi đàn'],'play an instrument (v): chơi nhạc cụ.'),
+ V('release an album','v',['phát hành album','ra album','tung album','ra mắt album'],'release an album (v): phát hành album.'),
+ V('talent show','n',['chương trình tài năng','cuộc thi tài năng','cuộc thi năng khiếu','chương trình tìm kiếm tài năng','show tài năng'],'talent show (n): cuộc thi tài năng.'),
+ V('go on tour','v',['đi lưu diễn','lưu diễn','đi tour'],'go on tour (v): đi lưu diễn.'),
+ V('fan club','n',['câu lạc bộ người hâm mộ','hội người hâm mộ','câu lạc bộ fan','fan club','hội fan','nhóm người hâm mộ'],'fan club (n): câu lạc bộ người hâm mộ.'),
+ V('make a difference','v',['tạo sự khác biệt','tạo nên sự khác biệt','tạo ra sự khác biệt','tạo thay đổi','tạo ra thay đổi','thay đổi','làm nên khác biệt','tạo khác biệt'],'make a difference (v): tạo nên sự khác biệt.'),
+ V('raise money','v',['quyên góp tiền','gây quỹ','quyên tiền','huy động tiền','quyên góp','gom tiền'],'raise money (v): gây quỹ.'),
+ V('sign up for','v',['đăng ký','đăng kí','ghi danh'],'sign up for (v): đăng ký.'),
+ V('people in need','n',['người gặp khó khăn','người khó khăn','người cần giúp đỡ','người nghèo','người có hoàn cảnh khó khăn','người túng thiếu','người thiếu thốn'],'people in need (n): người gặp khó khăn.'),
+ V('community service','n',['công tác cộng đồng','phục vụ cộng đồng','hoạt động cộng đồng','dịch vụ cộng đồng','hoạt động công ích','công ích'],'community service (n): công tác cộng đồng.'),
+ V('come up with','v',['nghĩ ra','đưa ra','nảy ra','tìm ra'],'come up with (v): nghĩ ra.'),
+ V('keep track of','v',['theo dõi','nắm bắt','ghi lại','kiểm soát'],'keep track of (v): theo dõi.'),
+ V('charge a phone','v',['sạc điện thoại','sạc pin điện thoại','sạc máy','sạc pin','sạc'],'charge a phone (v): sạc điện thoại.'),
+ V('save time','v',['tiết kiệm thời gian','đỡ mất thời gian'],'save time (v): tiết kiệm thời gian.')
+]),
+S(5,[
+ W('lễ hội âm nhạc (cụm 2 từ) → ___','m…',['music festival','music festivals'],'music festival: lễ hội âm nhạc.'),
+ W('sáng tác một bài hát (cụm 3 từ) → ___','c…',['compose a song','compose songs','compose a piece of music','compose music'],'compose a song: sáng tác bài hát.'),
+ W('biểu diễn trên sân khấu (cụm 3 từ) → ___','p…',['perform on stage','perform on the stage'],'perform on stage: biểu diễn trên sân khấu.'),
+ W('có năng khiếu về (cụm 4 từ) → ___','h…',['have a talent for','have a gift for'],'have a talent for: có năng khiếu về.'),
+ W('trở nên nổi tiếng (cụm 2 từ) → ___','b…',['become famous','become popular'],'become famous: trở nên nổi tiếng.'),
+ W('tình nguyện làm (cụm 2 từ, "volunteer…") → ___','v…',['volunteer for','volunteer to'],'volunteer for/to: tình nguyện.'),
+ W('quyên góp cho (cụm 2 từ) → ___','d…',['donate to'],'donate to: quyên góp cho.'),
+ W('cho đi, tặng (cụm động từ) → ___','g…',['give away'],'give away: cho đi.'),
+ W('giúp một tay (cụm động từ) → ___','h…',['help out'],'help out: giúp một tay.'),
+ W('người thiệt thòi (cụm 2 từ, "the…") → ___','t…',['the disadvantaged','the poor','the needy'],'the disadvantaged: người thiệt thòi.'),
+ W('trí tuệ nhân tạo (cụm 2 từ) → ___','a…',['artificial intelligence'],'artificial intelligence: trí tuệ nhân tạo.'),
+ W('tận dụng (cụm 3 từ, "make…") → ___','m…',['make use of','make good use of'],'make use of: tận dụng.'),
+ W('kết nối với (cụm 2 từ) → ___','c…',['connect to','connect with'],'connect to: kết nối với.'),
+ W('chạy bằng (năng lượng gì) (cụm 2 từ) → ___','r…',['run on'],'run on: chạy bằng.'),
+ W('cấp bằng sáng chế (n) → ___','p…',['patent'],'patent /ˈpætnt/: bằng sáng chế.')
+]),
+S(6,[
+ F('My sister is very good ___ playing the piano.',['at'],'be good at: giỏi về.','Chị tôi chơi piano rất giỏi.'),
+ F('Many teenagers are crazy ___ this boy band.',['about'],'be crazy about: mê.','Nhiều thiếu niên mê nhóm nhạc nam này.'),
+ F('The song was written ___ a famous composer.',['by'],'Bị động: by + tác nhân.','Bài hát được viết bởi một nhạc sĩ nổi tiếng.'),
+ F('Van Cao is famous ___ the national anthem.',['for'],'be famous for: nổi tiếng về.','Văn Cao nổi tiếng với bài Quốc ca.'),
+ F('The festival is held ___ the open air.',['in'],'in the open air: ngoài trời.','Lễ hội được tổ chức ngoài trời.'),
+ F('We volunteer ___ an orphanage every weekend.',['at','in'],'volunteer at: tình nguyện tại.','Chúng tôi tình nguyện ở trại trẻ mồ côi mỗi cuối tuần.'),
+ F('Students donated books ___ children in remote areas.',['to'],'donate sth to sb: quyên góp cho.','Học sinh quyên góp sách cho trẻ em vùng sâu vùng xa.'),
+ F('Our club raises money ___ disabled people.',['for'],'raise money for: gây quỹ cho.','Câu lạc bộ gây quỹ cho người khuyết tật.'),
+ F('Everyone can help ___ in the community.',['out'],'help out: giúp một tay.','Ai cũng có thể giúp đỡ cộng đồng.'),
+ F('Young people should care ___ the elderly in their neighbourhood.',['for','about'],'care for/about: quan tâm, chăm sóc.','Người trẻ nên quan tâm đến người già trong khu phố.'),
+ F('Alexander Graham Bell is known ___ the inventor of the telephone.',['as'],'be known as: được biết đến là.','Alexander Graham Bell được biết đến là người phát minh ra điện thoại.'),
+ F('This car runs ___ electricity.',['on'],'run on: chạy bằng.','Xe này chạy bằng điện.'),
+ F('Connect your laptop ___ the Wi-Fi.',['to'],'connect to: kết nối với.','Kết nối máy tính với Wi-Fi.'),
+ F('Many people are addicted ___ their smartphones.',['to'],'be addicted to: nghiện.','Nhiều người nghiện điện thoại.'),
+ F('The robot is capable ___ cleaning the house by itself.',['of'],'be capable of: có khả năng.','Rô-bốt có thể tự dọn nhà.')
+]),
+S(7,[
+ R('Son Tung M-TP is one of the most popular singers in Viet Nam. He showed his talent {1} music when he was very young. He started to {2} songs at the age of 13. Since then, he has {3} many hit songs and music videos. He has a big fan {4} with millions of members. Every time he performs {5} stage, the audience sings along with him.',
+   ['for','at','in','on'], 0, 'talent for: năng khiếu về.', 'Sơn Tùng M-TP là một trong những ca sĩ nổi tiếng nhất Việt Nam. Anh bộc lộ năng khiếu âm nhạc từ nhỏ.'),
+ R('', ['perform','compose','listen','dance'], 1, 'compose songs: sáng tác bài hát.', 'Anh bắt đầu sáng tác ở tuổi 13.'),
+ R('', ['relaxed','replied','released','removed'], 2, 'release songs: phát hành bài hát.', 'Từ đó anh đã phát hành nhiều bài hát và MV ăn khách.'),
+ R('', ['group','team','party','club'], 3, 'fan club: câu lạc bộ người hâm mộ.', 'Anh có câu lạc bộ người hâm mộ lớn với hàng triệu thành viên.'),
+ R('', ['on','in','at','to'], 0, 'perform on stage: biểu diễn trên sân khấu.', 'Mỗi lần anh biểu diễn, khán giả hát theo.'),
+ R('Last month, our class signed {1} for a volunteer project in a remote village. We collected books and clothes to give {2} to the children there. We also organised a charity concert to {3} money for a new library. The villagers were very thankful. The project helped us understand that we can all make a {4} if we care {5} people in need.',
+   ['in','up','on','off'], 1, 'sign up for: đăng ký.', 'Tháng trước lớp tôi đăng ký dự án tình nguyện ở một bản xa.'),
+ R('', ['away','up','off','in'], 0, 'give away: tặng.', 'Chúng tôi gom sách và quần áo tặng trẻ em ở đó.'),
+ R('', ['rise','raise','earn','gain'], 1, 'raise money: gây quỹ.', 'Chúng tôi cũng tổ chức hòa nhạc từ thiện để gây quỹ xây thư viện.'),
+ R('', ['change','different','differ','difference'], 3, 'make a difference: tạo sự khác biệt.', 'Dân làng rất biết ơn. Dự án giúp chúng tôi hiểu ai cũng có thể tạo nên khác biệt…'),
+ R('', ['about','with','at','of'], 0, 'care about: quan tâm đến.', '… nếu quan tâm đến những người khó khăn.'),
+ R('Many inventions have changed our lives. For example, the smartphone is useful {1} many things: we can call, take photos and even pay bills. Robots help people {2} time by doing housework. Electric cars run {3} electricity, so they are better for the environment. Scientists keep coming {4} with new ideas. Artificial {5} is now used in schools, hospitals and offices.',
+   ['for','with','at','on'], 0, 'be useful for: hữu ích cho.', 'Nhiều phát minh đã thay đổi cuộc sống. Ví dụ, điện thoại thông minh hữu ích cho nhiều việc…'),
+ R('', ['spend','waste','save','take'], 2, 'save time: tiết kiệm thời gian.', 'Rô-bốt giúp tiết kiệm thời gian nhờ làm việc nhà.'),
+ R('', ['in','at','by','on'], 3, 'run on: chạy bằng.', 'Xe điện chạy bằng điện nên tốt hơn cho môi trường.'),
+ R('', ['up','down','off','in'], 0, 'come up with: nghĩ ra.', 'Các nhà khoa học liên tục nghĩ ra ý tưởng mới.'),
+ R('', ['intelligent','intelligence','intelligently','intellect'], 1, 'artificial intelligence: trí tuệ nhân tạo.', 'Trí tuệ nhân tạo hiện được dùng ở trường học, bệnh viện và văn phòng.')
+])
+]},
+{ // ĐỀ 5
+parts:[
+S(0,[
+ A(['b[a]nd','f[a]n','t[a]lent','st[a]ge'], 3, 'stage /steɪdʒ/ – "a" đọc /eɪ/; band, fan, talent – đọc /æ/.'),
+ A(['c[o]ncert','r[o]ck','s[o]ng','c[o]mpose'], 3, 'compose /kəmˈpəʊz/ – "o" đọc /ə/; concert, rock, song – đọc /ɒ/.'),
+ A(['h[ea]r','f[ea]r','n[ea]r','w[ea]r'], 3, 'wear /weə/ – "ea" đọc /eə/; hear, fear, near – đọc /ɪə/.'),
+ A(['donat[ed]','help[ed]','collect[ed]','visit[ed]'], 1, 'helped /helpt/ – "ed" đọc /t/; donated, collected, visited – đọc /ɪd/.'),
+ A(['[c]ommunity','[ch]arity','[c]are','[c]lean'], 1, 'charity /ˈtʃærəti/ – "ch" đọc /tʃ/; community, care, clean – "c" đọc /k/.'),
+ A(['r[o]bot','ph[o]ne','m[o]bile','l[o]ck'], 3, 'lock /lɒk/ – "o" đọc /ɒ/; robot, phone, mobile – đọc /əʊ/.'),
+ A(['scr[ee]n','m[ee]t','n[ee]d','b[ee]r'], 3, 'beer /bɪə/ – "ee" đọc /ɪə/; screen, meet, need – đọc /iː/.'),
+ A(['[th]ink','[th]ree','ear[th]','wi[th]out'], 3, 'without /wɪˈðaʊt/ – "th" đọc /ð/; think, three, earth – đọc /θ/.')
+]),
+S(1,[
+ A(['concert','talent','perform','album'], 2, 'perform /pəˈfɔːm/ nhấn âm 2; concert, talent, album nhấn âm 1.'),
+ A(['audience','musical','festival','composer'], 3, 'composer /kəmˈpəʊzə/ nhấn âm 2; audience, musical, festival nhấn âm 1.'),
+ A(['donate','support','provide','purpose'], 3, 'purpose /ˈpɜːpəs/ nhấn âm 1; donate, support, provide nhấn âm 2.'),
+ A(['volunteer','disadvantaged','understand','remote'], 3, 'remote /rɪˈməʊt/ nhấn âm 2; volunteer, understand nhấn âm 3; disadvantaged /ˌdɪsədˈvɑːntɪdʒd/ nhấn âm 3 → remote khác.'),
+ A(['invention','important','expensive','popular'], 3, 'popular /ˈpɒpjələ/ nhấn âm 1; invention, important, expensive nhấn âm 2.'),
+ A(['device','discover','design','button'], 3, 'button /ˈbʌtn/ nhấn âm 1; device, discover, design nhấn âm 2.'),
+ A(['scientist','engineer','camera','telephone'], 1, 'engineer /ˌendʒɪˈnɪə/ nhấn âm 3; scientist, camera, telephone nhấn âm 1.'),
+ A(['electric','convenient','computer','helpful'], 3, 'helpful /ˈhelpfl/ nhấn âm 1; electric, convenient, computer nhấn âm 2.')
+]),
+S(2,[
+ M('Can you ___ a musical instrument?', ['play','make','do','sing'], 0, 'play an instrument: chơi nhạc cụ.', 'Bạn có chơi được nhạc cụ nào không?'),
+ M('The audience ___ loudly at the end of the concert.', ['laughed at','clapped','sang off','shouted down'], 1, 'clap: vỗ tay.', 'Khán giả vỗ tay vang dội cuối buổi hòa nhạc.'),
+ M('He won first ___ in the national talent show.', ['class','price','prize','grade'], 2, 'win first prize: đoạt giải nhất.', 'Anh ấy đoạt giải nhất cuộc thi tài năng toàn quốc.'),
+ M('The song became a big ___ all over the world.', ['star','top','shot','hit'], 3, 'a big hit: bài hát ăn khách.', 'Bài hát trở thành hit trên toàn thế giới.'),
+ M('Many teenagers ___ along to their favourite songs.', ['sing','talk','say','speak'], 0, 'sing along: hát theo.', 'Nhiều thiếu niên hát theo bài hát yêu thích.'),
+ M('Music can ___ people feel relaxed.', ['let','make','get','allow'], 1, 'make sb + V: khiến ai làm gì.', 'Âm nhạc có thể khiến người ta thư giãn.'),
+ M('We ___ care of homeless animals at the animal shelter.', ['give','make','take','have'], 2, 'take care of: chăm sóc.', 'Chúng tôi chăm sóc động vật vô gia cư ở trạm cứu hộ.'),
+ M('The charity provides food and ___ for poor families.', ['shield','shell','shelf','shelter'], 3, 'food and shelter: thức ăn và chỗ ở.', 'Tổ chức từ thiện cung cấp thức ăn và chỗ ở cho gia đình nghèo.'),
+ M('Volunteers ___ trees to make the school greener.', ['planted','grew up','put on','set off'], 0, 'plant trees: trồng cây.', 'Tình nguyện viên trồng cây cho trường thêm xanh.'),
+ M('She ___ her free time to teaching poor children.', ['spends','devotes','takes','costs'], 1, 'devote time to + V-ing: dành (hết) thời gian cho.', 'Cô ấy dành thời gian rảnh dạy trẻ em nghèo.'),
+ M('Our school held a ___ sale to support flood victims.', ['charities','charitable','charity','charitably'], 2, 'charity sale: hội chợ từ thiện.', 'Trường tổ chức hội chợ từ thiện ủng hộ nạn nhân lũ lụt.'),
+ M('Thanks to the Internet, we can ___ in touch with friends around the world.', ['take','get','make','keep'], 3, 'keep in touch: giữ liên lạc.', 'Nhờ Internet, ta giữ liên lạc với bạn bè khắp thế giới.'),
+ M('Please ___ the laptop into the socket.', ['plug','put','push','press'], 0, 'plug sth into: cắm vào.', 'Hãy cắm máy tính vào ổ điện.'),
+ M('The new washing machine is very easy to ___.', ['useful','use','user','usage'], 1, 'easy to use: dễ sử dụng.', 'Máy giặt mới rất dễ dùng.'),
+ M('Thomas Edison is famous for ___ the light bulb.', ['discovering','finding','inventing','exploring'], 2, 'invent: phát minh (tạo ra cái mới).', 'Thomas Edison nổi tiếng vì phát minh bóng đèn.'),
+ M('Smartphones have made a great ___ to modern life.', ['contributing','contribute','contributor','contribution'], 3, 'make a contribution to: đóng góp cho.', 'Điện thoại thông minh đã đóng góp lớn cho cuộc sống hiện đại.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) The singer [became famous] after the TV show.', ['became well known','became poor','became tired','became bored'], 0, 'become famous = become well known: nổi tiếng.', 'Ca sĩ nổi tiếng sau chương trình truyền hình.'),
+ M('(TRÁI nghĩa) The music was so [loud] that I covered my ears.', ['noisy','quiet','strong','high'], 1, 'loud (to) ≠ quiet (nhỏ, êm).', 'Nhạc to đến mức tôi phải bịt tai.'),
+ M('(ĐỒNG nghĩa) We [help out] at the local hospital every Sunday.', ['stop working','go away','give a hand','take off'], 2, 'help out = give a hand: giúp một tay.', 'Chúng tôi giúp đỡ ở bệnh viện địa phương mỗi Chủ nhật.'),
+ M('(TRÁI nghĩa) Many people in the village are [poor].', ['needy','homeless','disadvantaged','wealthy'], 3, 'poor (nghèo) ≠ wealthy (giàu có).', 'Nhiều người trong làng nghèo.'),
+ M('(ĐỒNG nghĩa) We should [make use of] our free time.', ['take advantage of','waste','lose','forget'], 0, 'make use of = take advantage of: tận dụng.', 'Chúng ta nên tận dụng thời gian rảnh.'),
+ M('(TRÁI nghĩa) This invention [saves] a lot of time.', ['keeps','wastes','gives','protects'], 1, 'save time (tiết kiệm) ≠ waste time (lãng phí).', 'Phát minh này tiết kiệm nhiều thời gian.'),
+ M('(ĐỒNG nghĩa) He [set up] a company that makes robots.', ['closed','sold','founded','left'], 2, 'set up = found: thành lập.', 'Anh ấy lập công ty sản xuất rô-bốt.'),
+ M('(TRÁI nghĩa) The new phone is very [expensive].', ['costly','dear','pricey','cheap'], 3, 'expensive (đắt) ≠ cheap (rẻ).', 'Chiếc điện thoại mới rất đắt.')
+]),
+S(4,[
+ V('music festival','n',['lễ hội âm nhạc','liên hoan âm nhạc','festival âm nhạc'],'music festival (n): lễ hội âm nhạc.'),
+ V('compose a song','v',['sáng tác bài hát','sáng tác một bài hát','viết bài hát','sáng tác nhạc','sáng tác'],'compose a song (v): sáng tác bài hát.'),
+ V('perform on stage','v',['biểu diễn trên sân khấu','trình diễn trên sân khấu','biểu diễn'],'perform on stage (v): biểu diễn trên sân khấu.'),
+ V('a big hit','n',['bài hát ăn khách','thành công lớn','hit lớn','ăn khách','bản hit'],'a big hit (n): thành công lớn, bài ăn khách.'),
+ V('sing along','v',['hát theo','hát cùng'],'sing along (v): hát theo.'),
+ V('have a talent for','v',['có năng khiếu','có tài','có khiếu','có năng khiếu về','có tài năng về'],'have a talent for: có năng khiếu về.'),
+ V('donate to','v',['quyên góp cho','ủng hộ cho','quyên góp','ủng hộ','tặng cho','hiến tặng'],'donate to (v): quyên góp cho.'),
+ V('give away','v',['cho đi','tặng','biếu','phát','cho không','tặng không','cho'],'give away (v): cho, tặng.'),
+ V('help out','v',['giúp một tay','giúp đỡ','giúp','phụ giúp'],'help out (v): giúp một tay.'),
+ V('the disadvantaged','n',['người thiệt thòi','những người thiệt thòi','người có hoàn cảnh khó khăn','người khó khăn','người yếu thế'],'the disadvantaged (n): người thiệt thòi.'),
+ V('artificial intelligence','n',['trí tuệ nhân tạo','trí thông minh nhân tạo','AI'],'artificial intelligence (n): trí tuệ nhân tạo.'),
+ V('make use of','v',['tận dụng','sử dụng','tận dụng tốt'],'make use of (v): tận dụng.'),
+ V('run on','v',['chạy bằng','hoạt động bằng','vận hành bằng'],'run on (v): chạy bằng.'),
+ V('plug in','v',['cắm điện','cắm vào','cắm phích','cắm'],'plug in (v): cắm điện.'),
+ V('set up','v',['thành lập','lập','thiết lập','dựng','lắp đặt','cài đặt','sắp đặt'],'set up (v): thành lập, lắp đặt.')
+]),
+S(5,[
+ W('rất thích, mê (cụm 2 từ, "be…") → ___','b…',['be into','be crazy about','be keen on','be fond of'],'be into: rất thích.'),
+ W('chơi nhạc cụ (cụm 3 từ) → ___','p…',['play an instrument','play a musical instrument','play instruments','play musical instruments'],'play an instrument: chơi nhạc cụ.'),
+ W('phát hành album (cụm 3 từ) → ___','r…',['release an album','release a new album','release albums'],'release an album: phát hành album.'),
+ W('cuộc thi tài năng (cụm 2 từ) → ___','t…',['talent show','talent shows','talent contest'],'talent show: cuộc thi tài năng.'),
+ W('đi lưu diễn (cụm 3 từ) → ___','g…',['go on tour'],'go on tour: đi lưu diễn.'),
+ W('câu lạc bộ người hâm mộ (cụm 2 từ) → ___','f…',['fan club','fan clubs'],'fan club: câu lạc bộ người hâm mộ.'),
+ W('tạo sự khác biệt (cụm 3 từ) → ___','m…',['make a difference'],'make a difference: tạo sự khác biệt.'),
+ W('gây quỹ (cụm 2 từ) → ___','r…',['raise money','raise funds'],'raise money: gây quỹ.'),
+ W('đăng ký tham gia (cụm 3 từ) → ___','s…',['sign up for'],'sign up for: đăng ký.'),
+ W('người gặp khó khăn (cụm 3 từ) → ___','p…',['people in need'],'people in need: người khó khăn.'),
+ W('công tác cộng đồng (cụm 2 từ) → ___','c…',['community service','community work'],'community service: công tác cộng đồng.'),
+ W('nghĩ ra (cụm 3 từ) → ___','c…',['come up with'],'come up with: nghĩ ra.'),
+ W('theo dõi (cụm 3 từ, "keep…") → ___','k…',['keep track of'],'keep track of: theo dõi.'),
+ W('sạc điện thoại (cụm 3 từ) → ___','c…',['charge a phone','charge the phone','charge my phone','charge your phone','charge phones'],'charge a phone: sạc điện thoại.'),
+ W('tiết kiệm thời gian (cụm 2 từ) → ___','s…',['save time'],'save time: tiết kiệm thời gian.')
+]),
+S(6,[
+ F('The concert was cancelled because ___ the heavy rain.',['of'],'because of + danh từ: vì.','Buổi hòa nhạc bị hủy vì mưa lớn.'),
+ F('She plays the guitar ___ a rock band.',['in'],'play in a band: chơi trong ban nhạc.','Cô ấy chơi guitar trong một ban nhạc rock.'),
+ F('I often listen ___ music while doing homework.',['to'],'listen to: nghe.','Tôi thường nghe nhạc khi làm bài.'),
+ F('This song is very popular ___ teenagers.',['with','among'],'be popular with/among: được ưa chuộng bởi.','Bài hát này rất được thiếu niên yêu thích.'),
+ F('We bought tickets ___ the concert online.',['for'],'tickets for: vé cho (sự kiện).','Chúng tôi mua vé hòa nhạc trên mạng.'),
+ F('He is interested ___ becoming a musician.',['in'],'be interested in + V-ing.','Anh ấy muốn trở thành nhạc sĩ.'),
+ F('The charity takes care ___ orphans.',['of'],'take care of: chăm sóc.','Tổ chức từ thiện chăm sóc trẻ mồ côi.'),
+ F('Volunteers handed ___ food to flood victims.',['out'],'hand out: phát.','Tình nguyện viên phát thức ăn cho nạn nhân lũ lụt.'),
+ F('Our club is looking ___ new members.',['for'],'look for: tìm kiếm.','Câu lạc bộ đang tìm thành viên mới.'),
+ F('We should be kind ___ people in need.',['to'],'be kind to: tử tế với.','Chúng ta nên tử tế với người khó khăn.'),
+ F('The phonograph was invented ___ Thomas Edison.',['by'],'Bị động: by + người thực hiện.','Máy hát được Thomas Edison phát minh.'),
+ F('This app is very useful ___ students.',['for'],'be useful for: hữu ích cho.','Ứng dụng này rất hữu ích cho học sinh.'),
+ F('You can pay ___ credit card or by phone.',['by','with'],'pay by credit card: trả bằng thẻ.','Bạn có thể trả bằng thẻ tín dụng hoặc điện thoại.'),
+ F('Don\'t forget to turn ___ the lights when you leave.',['off','out'],'turn off: tắt.','Nhớ tắt đèn khi ra ngoài.'),
+ F('In the future, robots may do many jobs ___ humans.',['for'],'do sth for sb: làm gì giúp ai.','Trong tương lai, rô-bốt có thể làm nhiều việc thay con người.')
+]),
+S(7,[
+ R('The Hue Festival is one of the biggest art festivals in Viet Nam. It takes {1} every two years. Artists from many countries come to perform {2} stage. Visitors can listen {3} traditional music such as nhã nhạc, which was recognised by UNESCO. Many young people also take part {4} the festival as volunteers. The festival is a great chance to {5} Vietnamese culture to the world.',
+   ['place','part','care','turn'], 0, 'take place: diễn ra.', 'Festival Huế là một trong những lễ hội nghệ thuật lớn nhất Việt Nam, diễn ra hai năm một lần.'),
+ R('', ['in','on','at','to'], 1, 'perform on stage: biểu diễn trên sân khấu.', 'Nghệ sĩ nhiều nước đến biểu diễn.'),
+ R('', ['at','for','to','with'], 2, 'listen to: nghe.', 'Du khách được nghe nhạc truyền thống như nhã nhạc, được UNESCO công nhận.'),
+ R('', ['on','at','of','in'], 3, 'take part in: tham gia.', 'Nhiều bạn trẻ tham gia lễ hội với vai trò tình nguyện viên.'),
+ R('', ['introduce','invent','invite','involve'], 0, 'introduce sth to sb: giới thiệu.', 'Lễ hội là cơ hội tuyệt vời để giới thiệu văn hóa Việt Nam ra thế giới.'),
+ R('Green Summer is a volunteer programme for students. Every summer, thousands of students sign {1} to work in remote areas. They help {2} by building roads, teaching children and cleaning villages. Some students also {3} money to buy books for poor pupils. Through these activities, they learn to care {4} others, and they feel that they can make a {5}.',
+   ['in','on','up','off'], 2, 'sign up: đăng ký.', 'Mùa hè xanh là chương trình tình nguyện cho sinh viên. Mỗi hè hàng nghìn bạn đăng ký đến vùng sâu vùng xa.'),
+ R('', ['out','up','off','on'], 0, 'help out: giúp một tay.', 'Họ giúp làm đường, dạy trẻ và dọn dẹp làng.'),
+ R('', ['rise','raise','arise','grow'], 1, 'raise money: gây quỹ.', 'Một số bạn còn gây quỹ mua sách cho học sinh nghèo.'),
+ R('', ['with','at','in','for'], 3, 'care for others: quan tâm người khác.', 'Qua đó, các bạn học cách quan tâm người khác…'),
+ R('', ['difference','different','differ','differently'], 0, 'make a difference: tạo sự khác biệt.', '… và thấy mình có thể tạo nên khác biệt.'),
+ R('Robots are becoming more and more popular. Some robots can clean the floor, so people can {1} time for other activities. Others work in factories {2} of humans. A robot vacuum cleaner runs {3} batteries, and you can turn it {4} with your smartphone. In the future, robots with artificial {5} may do even more jobs for us.',
+   ['save','spend','waste','take'], 0, 'save time: tiết kiệm thời gian.', 'Rô-bốt ngày càng phổ biến. Một số rô-bốt lau nhà giúp người ta tiết kiệm thời gian.'),
+ R('', ['because','instead','out','ahead'], 1, 'instead of: thay cho.', 'Số khác làm việc trong nhà máy thay con người.'),
+ R('', ['in','at','on','by'], 2, 'run on batteries: chạy bằng pin.', 'Máy hút bụi rô-bốt chạy bằng pin…'),
+ R('', ['on','in','at','up'], 0, 'turn on: bật.', '… và bạn có thể bật nó bằng điện thoại.'),
+ R('', ['intelligent','intelligence','intelligently','intellect'], 1, 'artificial intelligence: trí tuệ nhân tạo.', 'Tương lai, rô-bốt có trí tuệ nhân tạo có thể làm nhiều việc hơn nữa.')
+])
+]}
+);
+})();

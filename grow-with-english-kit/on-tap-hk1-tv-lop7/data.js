@@ -390,3 +390,270 @@ S(7,[
 ]}
 );
 })();
+
+/* ===== ĐỀ 4 và ĐỀ 5: ưu tiên cụm từ, cụm động từ, cụm giới từ ===== */
+(function(){
+var B = window.DE[0].parts;
+var LEAD = {
+ 2:'Chọn từ / cụm từ đúng để hoàn thành câu (chú ý cụm từ cố định, cụm động từ).',
+ 3:'Chọn từ / cụm từ ĐỒNG NGHĨA hoặc TRÁI NGHĨA (xem yêu cầu đầu câu) với phần gạch chân.',
+ 4:'Gõ nghĩa tiếng Việt của cụm từ tiếng Anh (gõ có dấu hoặc không dấu đều được).',
+ 5:'Viết cụm từ tiếng Anh có nghĩa cho sẵn (chữ cái đầu đã gợi ý trong ô).'
+};
+function S(i, it){
+ if(i === 6) return {tab:'Giới từ', t:'G · Điền giới từ / tiểu từ', k:'tv', lead:'Điền MỘT giới từ hoặc tiểu từ thích hợp vào chỗ trống (in, on, at, for, up, off…).', items:it};
+ var p = B[i]; return {tab:p.tab, t:p.t, k:p.k, say:p.say, lead:LEAD[i] || p.lead, items:it};
+}
+function M(q, o, k, e, v){ return {t:'mcq', q:q, o:o, k:k, e:e, v:v}; }
+function A(o, k, e){ return {t:'mcq', q:'', o:o, k:k, e:e}; }
+function R(pass, o, k, e, v){ var r = M('', o, k, e, v); if(pass) r.pass = pass; return r; }
+function F(q, a, e, v, h){ var r = {t:'fill', q:q, a:a, e:e, v:v}; if(h) r.h = h; return r; }
+function W(q, h, a, e){ return F(q, a, e, undefined, h); }
+function V(w, p, a, e){ return {t:'vi', w:w, p:p, a:a, e:e}; }
+window.DE.push(
+{ // ĐỀ 4
+parts:[
+S(0,[
+ A(['m[u]sic','p[u]ppet','dr[u]m','f[u]n'], 0, 'music /ˈmjuːzɪk/ – "u" đọc /juː/; puppet, drum, fun – đọc /ʌ/.'),
+ A(['p[ai]nt','g[a]llery','pl[a]y','g[a]me'], 1, 'gallery /ˈɡæləri/ – "a" đọc /æ/; paint, play, game – đọc /eɪ/.'),
+ A(['c[o]ncert','h[o]t','p[o]p','c[o]mpose'], 3, 'compose /kəmˈpəʊz/ – "o" đọc /ə/; concert, hot, pop – đọc /ɒ/.'),
+ A(['b[ow]l','gr[ow]','kn[ow]','n[ow]'], 3, 'now /naʊ/ – "ow" đọc /aʊ/; bowl, grow, know – đọc /əʊ/.'),
+ A(['b[ea]n','m[ea]t','br[ea]d','t[ea]'], 2, 'bread /bred/ – "ea" đọc /e/; bean, meat, tea – đọc /iː/.'),
+ A(['mix[ed]','cook[ed]','add[ed]','wash[ed]'], 2, 'added /ˈædɪd/ – "ed" đọc /ɪd/; mixed, cooked, washed – đọc /t/.'),
+ A(['s[ch]ool','[ch]emistry','[ch]aracter','[ch]air'], 3, 'chair /tʃeə/ – "ch" đọc /tʃ/; school, chemistry, character – đọc /k/.'),
+ A(['l[i]brary','l[i]ke','f[i]ne','g[i]fted'], 3, 'gifted /ˈɡɪftɪd/ – "i" đọc /ɪ/; library, like, fine – đọc /aɪ/.')
+]),
+S(1,[
+ A(['music','concert','gallery','guitar'], 3, 'guitar /ɡɪˈtɑː/ nhấn âm 2; music, concert, gallery nhấn âm 1.'),
+ A(['painting','puppet','musician','artist'], 2, 'musician /mjuˈzɪʃn/ nhấn âm 2; painting, puppet, artist nhấn âm 1.'),
+ A(['perform','instrument','classical','country'], 0, 'perform /pəˈfɔːm/ nhấn âm 2; instrument, classical, country nhấn âm 1.'),
+ A(['butter','pancake','omelette','delicious'], 3, 'delicious /dɪˈlɪʃəs/ nhấn âm 2; butter, pancake, omelette nhấn âm 1.'),
+ A(['sandwich','yoghurt','dessert','pepper'], 2, 'dessert /dɪˈzɜːt/ nhấn âm 2; sandwich, yoghurt, pepper nhấn âm 1.'),
+ A(['ingredient','tomato','banana','vegetable'], 3, 'vegetable /ˈvedʒtəbl/ nhấn âm 1; ingredient, tomato, banana nhấn âm 2.'),
+ A(['library','facility','computer','excursion'], 0, 'library /ˈlaɪbrəri/ nhấn âm 1; facility, computer, excursion nhấn âm 2.'),
+ A(['outdoor','gifted','entrance','attend'], 3, 'attend /əˈtend/ nhấn âm 2; outdoor, gifted, entrance nhấn âm 1.')
+]),
+S(2,[
+ M('My sister is very good ___ playing the violin.', ['at','in','on','for'], 0, 'be good at: giỏi về.', 'Chị tôi chơi vi-ô-lông rất giỏi.'),
+ M('I\'m interested ___ painting pictures of animals.', ['on','in','at','with'], 1, 'be interested in: thích.', 'Tôi thích vẽ tranh động vật.'),
+ M('We went to a ___ show at the Thang Long Theatre.', ['pupil','puppy','puppet','paper'], 2, 'water puppet show: múa rối nước.', 'Chúng tôi xem múa rối ở Nhà hát Thăng Long.'),
+ M('Can you ___ the piano?', ['make','do','sing','play'], 3, 'play the piano: chơi piano.', 'Bạn chơi piano được không?'),
+ M('Let\'s go ___ the art gallery this weekend.', ['to','at','in','on'], 0, 'go to + nơi chốn.', 'Cuối tuần này đi phòng trưng bày tranh nhé.'),
+ M('The concert was so ___ that everyone clapped for a long time.', ['bored','amazing','boring','tired'], 1, 'amazing: tuyệt vời → mọi người vỗ tay lâu.', 'Buổi hòa nhạc tuyệt đến mức mọi người vỗ tay rất lâu.'),
+ M('Trinh Cong Son ___ many beautiful songs.', ['painted','drew','composed','acted'], 2, 'compose songs: sáng tác bài hát.', 'Trịnh Công Sơn sáng tác nhiều bài hát hay.'),
+ M('I\'d like a ___ of milk, please.', ['loaf','slice','bowl of rice','carton'], 3, 'a carton of milk: một hộp sữa.', 'Cho tôi một hộp sữa.'),
+ M('How ___ rice do we need?', ['much','many','often','long'], 0, 'how much + danh từ không đếm được.', 'Chúng ta cần bao nhiêu gạo?'),
+ M('Can you buy a ___ of bread for breakfast?', ['bar','loaf','glass','bottle'], 1, 'a loaf of bread: một ổ bánh mì.', 'Bạn mua giúp một ổ bánh mì cho bữa sáng nhé?'),
+ M('First, ___ the eggs and the flour together.', ['cut','slice','mix','pour off'], 2, 'mix together: trộn đều.', 'Đầu tiên, trộn trứng với bột.'),
+ M('My family often ___ out on Sundays.', ['cooks','drinks','makes','eats'], 3, 'eat out: ăn ở ngoài.', 'Gia đình tôi thường ăn ngoài vào Chủ nhật.'),
+ M('Our school was ___ in 1995.', ['founded','found','finding','find'], 0, 'be founded in: được thành lập năm.', 'Trường tôi được thành lập năm 1995.'),
+ M('The visitors ___ a tour around the school.', ['made','took','did','went'], 1, 'take a tour: đi tham quan.', 'Đoàn khách đi tham quan quanh trường.'),
+ M('Students have to ___ an entrance exam to study at this school.', ['make','do up','take','give'], 2, 'take an exam: dự thi.', 'Học sinh phải thi đầu vào để học trường này.'),
+ M('Our school has modern ___ such as a library and a swimming pool.', ['subjects','lessons','teachers','facilities'], 3, 'school facilities: cơ sở vật chất.', 'Trường có cơ sở vật chất hiện đại như thư viện và bể bơi.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) My brother [is fond of] rock music.', ['likes','hates','forgets','avoids'], 0, 'be fond of = like: thích.', 'Anh tôi thích nhạc rock.'),
+ M('(TRÁI nghĩa) The film was [boring].', ['dull','exciting','long','sad'], 1, 'boring (chán) ≠ exciting (hấp dẫn).', 'Bộ phim chán.'),
+ M('(ĐỒNG nghĩa) She is a [talented] singer.', ['lazy','normal','gifted','poor'], 2, 'talented = gifted: tài năng.', 'Cô ấy là ca sĩ tài năng.'),
+ M('(TRÁI nghĩa) This soup is very [hot].', ['warm','spicy','boiling','cold'], 3, 'hot (nóng) ≠ cold (lạnh).', 'Món súp này rất nóng.'),
+ M('(ĐỒNG nghĩa) The pho here is really [delicious].', ['tasty','bad','salty','cheap'], 0, 'delicious = tasty: ngon.', 'Phở ở đây rất ngon.'),
+ M('(TRÁI nghĩa) Please [add] some salt to the soup.', ['put','remove','pour','mix'], 1, 'add (thêm) ≠ remove (bỏ ra).', 'Hãy thêm chút muối vào súp.'),
+ M('(ĐỒNG nghĩa) Our class [took part in] a school trip.', ['missed','left','joined','planned'], 2, 'take part in = join: tham gia.', 'Lớp tôi tham gia chuyến đi của trường.'),
+ M('(TRÁI nghĩa) The school library is [modern].', ['new','big','nice','old-fashioned'], 3, 'modern (hiện đại) ≠ old-fashioned (lỗi thời).', 'Thư viện trường hiện đại.')
+]),
+S(4,[
+ V('be good at','v',['giỏi về','giỏi','tài giỏi'],'be good at: giỏi về.'),
+ V('be interested in','v',['thích','quan tâm đến','quan tâm','hứng thú với','yêu thích'],'be interested in: thích.'),
+ V('play the piano','v',['chơi đàn piano','chơi piano','đánh đàn piano','chơi dương cầm','đánh piano'],'play the piano (v): chơi piano.'),
+ V('water puppet show','n',['múa rối nước','buổi múa rối nước','chương trình múa rối nước'],'water puppet show (n): múa rối nước.'),
+ V('art gallery','n',['phòng trưng bày tranh','phòng tranh','phòng trưng bày nghệ thuật','triển lãm nghệ thuật','bảo tàng nghệ thuật'],'art gallery (n): phòng trưng bày tranh.'),
+ V('compose a song','v',['sáng tác bài hát','sáng tác một bài hát','viết bài hát','sáng tác'],'compose a song (v): sáng tác bài hát.'),
+ V('a carton of milk','n',['một hộp sữa','hộp sữa','một hộp sữa giấy'],'a carton of milk: một hộp sữa.'),
+ V('a loaf of bread','n',['một ổ bánh mì','ổ bánh mì','một chiếc bánh mì','một cái bánh mì'],'a loaf of bread: một ổ bánh mì.'),
+ V('eat out','v',['ăn ngoài','ăn ở ngoài','ăn tiệm','ăn nhà hàng','đi ăn ngoài'],'eat out (v): ăn ở ngoài.'),
+ V('spring roll','n',['nem rán','chả giò','nem','nem cuốn','gỏi cuốn'],'spring roll (n): nem rán.'),
+ V('be founded','v',['được thành lập','thành lập'],'be founded (in) (v): được thành lập.'),
+ V('take a tour','v',['đi tham quan','tham quan','đi một vòng'],'take a tour (v): đi tham quan.'),
+ V('entrance exam','n',['kỳ thi đầu vào','thi đầu vào','kỳ thi tuyển sinh','kì thi đầu vào','kỳ thi vào trường','thi tuyển sinh'],'entrance exam (n): kỳ thi đầu vào.'),
+ V('school facilities','n',['cơ sở vật chất','cơ sở vật chất của trường','trang thiết bị trường học','thiết bị trường học'],'school facilities (n): cơ sở vật chất.'),
+ V('gifted student','n',['học sinh năng khiếu','học sinh giỏi','học sinh tài năng','học sinh có năng khiếu'],'gifted student (n): học sinh năng khiếu.')
+]),
+S(5,[
+ W('đi xem hòa nhạc (cụm 4 từ) → ___','g…',['go to a concert','go to concerts','go to the concert'],'go to a concert: đi xem hòa nhạc.'),
+ W('vẽ tranh (cụm 2 từ) → ___','d…',['draw pictures','draw a picture','paint pictures','paint a picture'],'draw pictures: vẽ tranh.'),
+ W('nhạc cụ (cụm 2 từ) → ___','m…',['musical instrument','musical instruments'],'musical instrument: nhạc cụ.'),
+ W('nhạc cổ điển (cụm 2 từ) → ___','c…',['classical music'],'classical music: nhạc cổ điển.'),
+ W('vỗ tay (v) → ___','c…',['clap'],'clap: vỗ tay.'),
+ W('một bát phở (cụm 4 từ) → ___','a…',['a bowl of pho'],'a bowl of pho: một bát phở.'),
+ W('một cốc nước (cụm 4 từ) → ___','a…',['a glass of water','a cup of water'],'a glass of water: một cốc nước.'),
+ W('cơm rang (cụm 2 từ) → ___','f…',['fried rice'],'fried rice: cơm rang.'),
+ W('nguyên liệu (n) → ___','i…',['ingredient','ingredients'],'ingredient: nguyên liệu.'),
+ W('đun sôi (v) → ___','b…',['boil'],'boil: đun sôi.'),
+ W('sân trường (cụm 2 từ) → ___','s…',['school yard','schoolyard','school playground'],'school yard: sân trường.'),
+ W('hoạt động ngoài trời (cụm 2 từ) → ___','o…',['outdoor activities','outdoor activity'],'outdoor activities: hoạt động ngoài trời.'),
+ W('đi một chuyến dã ngoại (cụm 4 từ) → ___','g…',['go on a trip','go on a field trip','go on an excursion'],'go on a trip: đi dã ngoại.'),
+ W('học chăm chỉ (cụm 2 từ) → ___','s…',['study hard'],'study hard: học chăm chỉ.'),
+ W('tự hào về (cụm 3 từ, "be…") → ___','b…',['be proud of'],'be proud of: tự hào về.')
+]),
+S(6,[
+ F('She is keen ___ classical music.',['on'],'be keen on: thích.','Cô ấy thích nhạc cổ điển.'),
+ F('I usually listen ___ music before bed.',['to'],'listen to: nghe.','Tôi thường nghe nhạc trước khi ngủ.'),
+ F('The painting was drawn ___ a famous artist.',['by'],'Bị động: by + người.','Bức tranh được một họa sĩ nổi tiếng vẽ.'),
+ F('Water puppetry is a traditional art form ___ Viet Nam.',['in','of'],'art form in Viet Nam.','Múa rối nước là loại hình nghệ thuật truyền thống ở Việt Nam.'),
+ F('We are going to the concert ___ Saturday evening.',['on'],'on + thứ + buổi.','Chúng tôi sẽ đi hòa nhạc tối thứ Bảy.'),
+ F('Pho is made ___ rice noodles and beef.',['with','from','of'],'be made with: làm với.','Phở làm từ bánh phở và thịt bò.'),
+ F('Put the noodles ___ a big bowl.',['in','into'],'put sth in/into: cho vào.','Cho bánh phở vào bát to.'),
+ F('Pour some water ___ the pan.',['into','in'],'pour into: đổ vào.','Đổ ít nước vào chảo.'),
+ F('I usually have bread and milk ___ breakfast.',['for'],'have sth for breakfast.','Tôi thường ăn bánh mì và uống sữa vào bữa sáng.'),
+ F('Too much sugar is bad ___ your health.',['for'],'be bad for: có hại cho.','Quá nhiều đường có hại cho sức khỏe.'),
+ F('Our school is famous ___ its good teachers.',['for'],'be famous for: nổi tiếng về.','Trường nổi tiếng với giáo viên giỏi.'),
+ F('The students showed the visitors ___ the school.',['around','round'],'show sb around: dẫn ai đi xem.','Học sinh dẫn khách đi xem quanh trường.'),
+ F('We have lunch ___ the school canteen.',['in','at'],'in the canteen: ở căng tin.','Chúng tôi ăn trưa ở căng tin trường.'),
+ F('Many students take part ___ outdoor activities.',['in'],'take part in: tham gia.','Nhiều học sinh tham gia hoạt động ngoài trời.'),
+ F('I\'m proud ___ my school.',['of'],'be proud of: tự hào về.','Tôi tự hào về trường mình.')
+]),
+S(7,[
+ R('Last weekend, my class went {1} a water puppet show. It is a traditional art {2} of Viet Nam. The puppets danced on the water, and the musicians {3} traditional instruments. I am interested {4} arts, so I enjoyed it very much. At the end of the show, everyone {5} loudly.',
+   ['to','at','in','on'], 0, 'go to + nơi/sự kiện.', 'Cuối tuần trước, lớp tôi đi xem múa rối nước.'),
+ R('', ['type of','form','kind of','style of'], 1, 'art form: loại hình nghệ thuật.', 'Đó là loại hình nghệ thuật truyền thống của Việt Nam.'),
+ R('', ['sang','listened','played','made'], 2, 'play instruments: chơi nhạc cụ.', 'Con rối nhảy múa trên nước, nhạc công chơi nhạc cụ dân tộc.'),
+ R('', ['on','at','with','in'], 3, 'be interested in: thích.', 'Tôi thích nghệ thuật nên rất thích buổi diễn.'),
+ R('', ['clapped','cried','slept','shouted at'], 0, 'clap: vỗ tay.', 'Cuối buổi, mọi người vỗ tay vang dội.'),
+ R('Here is how to make an omelette. First, break two eggs {1} a bowl. Then add a little salt and pepper and {2} them together. Next, heat some oil in a frying pan. Pour the eggs {3} the pan and cook for two minutes. Finally, put the omelette on a plate and eat it with a {4} of bread. It is quick and {5}!',
+   ['into','onto','off','from'], 0, 'break eggs into a bowl: đập trứng vào bát.', 'Cách làm trứng tráng: đầu tiên, đập hai quả trứng vào bát.'),
+ R('', ['cut','mix','boil','slice'], 1, 'mix together: trộn đều.', 'Thêm ít muối, tiêu rồi trộn đều.'),
+ R('', ['out of','off','into','from'], 2, 'pour into: đổ vào.', 'Đun nóng dầu trong chảo. Đổ trứng vào chảo, chiên hai phút.'),
+ R('', ['carton','bottle','glass','slice'], 3, 'a slice of bread: một lát bánh mì.', 'Cuối cùng, cho trứng ra đĩa, ăn với một lát bánh mì.'),
+ R('', ['delicious','terrible','boring','tired'], 0, 'quick and delicious: nhanh và ngon.', 'Nhanh và ngon!'),
+ R('My school was founded {1} 1990. It has many modern {2}, such as a big library, a computer room and a swimming pool. Every year, students go {3} field trips to museums and farms. Last month, some visitors from Singapore took a {4} around our school. They said our school was beautiful. I am very proud {5} my school.',
+   ['on','in','at','by'], 1, 'in + năm.', 'Trường tôi được thành lập năm 1990.'),
+ R('', ['lessons','subjects','facilities','students'], 2, 'facilities: cơ sở vật chất.', 'Trường có nhiều cơ sở vật chất hiện đại như thư viện, phòng máy, bể bơi.'),
+ R('', ['in','at','to','on'], 3, 'go on a field trip: đi thực tế.', 'Hằng năm học sinh đi thực tế ở bảo tàng và trang trại.'),
+ R('', ['tour','travel','journey','visit to'], 0, 'take a tour: đi tham quan.', 'Tháng trước, đoàn khách Singapore tham quan trường tôi.'),
+ R('', ['with','of','for','about'], 1, 'be proud of: tự hào về.', 'Họ khen trường đẹp. Tôi rất tự hào về trường mình.')
+])
+]},
+{ // ĐỀ 5
+parts:[
+S(0,[
+ A(['s[i]ng','s[i]nger','v[i]olin','f[i]lm'], 2, 'violin /ˌvaɪəˈlɪn/ – "i" đầu đọc /aɪ/; sing, singer, film – đọc /ɪ/.'),
+ A(['[ar]t','c[ar]toon','g[ar]den','w[ar]m'], 3, 'warm /wɔːm/ – "ar" đọc /ɔː/; art, cartoon, garden – đọc /ɑː/.'),
+ A(['danc[ed]','work[ed]','watch[ed]','play[ed]'], 3, 'played /pleɪd/ – "ed" đọc /d/; danced, worked, watched – đọc /t/.'),
+ A(['s[ou]p','gr[ou]p','y[ou]','s[ou]r'], 3, 'sour /ˈsaʊə/ – "ou" đọc /aʊə/; soup, group, you – đọc /uː/.'),
+ A(['b[u]tter','c[u]p','s[u]gar','m[u]shroom'], 2, 'sugar /ˈʃʊɡə/ – "u" đọc /ʊ/; butter, cup, mushroom – đọc /ʌ/.'),
+ A(['b[ee]f','ch[ee]se','b[ee]r','tr[ee]'], 2, 'beer /bɪə/ – "ee" đọc /ɪə/; beef, cheese, tree – đọc /iː/.'),
+ A(['c[a]r','h[a]ppy','l[a]b','c[a]nteen'], 0, 'car /kɑː/ – "a" đọc /ɑː/; happy, lab, canteen – đọc /æ/.'),
+ A(['st[u]dent','m[u]sic','p[u]pil','b[u]s'], 3, 'bus /bʌs/ – "u" đọc /ʌ/; student, music, pupil – đọc /juː/.'),
+]),
+S(1,[
+ A(['painter','artist','actor','perform'], 3, 'perform /pəˈfɔːm/ nhấn âm 2; painter, artist, actor nhấn âm 1.'),
+ A(['photograph','performance','festival','instrument'], 1, 'performance /pəˈfɔːməns/ nhấn âm 2; photograph, festival, instrument nhấn âm 1.'),
+ A(['exhibition','admiration','competition','composer'], 3, 'composer /kəmˈpəʊzə/ nhấn âm 2; exhibition, admiration, competition nhấn âm 3.'),
+ A(['noodle','sausage','turmeric','prepare'], 3, 'prepare /prɪˈpeə/ nhấn âm 2; noodle, sausage, turmeric nhấn âm 1.'),
+ A(['potato','tomato','banana','onion'], 3, 'onion /ˈʌnjən/ nhấn âm 1; potato, tomato, banana nhấn âm 2.'),
+ A(['canteen','enjoy','repeat','lemon'], 3, 'lemon /ˈlemən/ nhấn âm 1; canteen, enjoy, repeat nhấn âm 2.'),
+ A(['classroom','playground','subject','event'], 3, 'event /ɪˈvent/ nhấn âm 2; classroom, playground, subject nhấn âm 1.'),
+ A(['history','biology','geography','photography'], 0, 'history /ˈhɪstri/ nhấn âm 1; biology, geography, photography nhấn âm 2.')
+]),
+S(2,[
+ M('My father likes ___ music, especially songs by Mozart.', ['classical','class','classic','classy'], 0, 'classical music: nhạc cổ điển.', 'Bố tôi thích nhạc cổ điển, nhất là nhạc Mozart.'),
+ M('She ___ part in the school singing contest.', ['made','took','did','had'], 1, 'take part in: tham gia.', 'Cô ấy tham gia cuộc thi hát của trường.'),
+ M('I want to ___ a photo of this beautiful painting.', ['make','do','take','draw'], 2, 'take a photo: chụp ảnh.', 'Tôi muốn chụp ảnh bức tranh đẹp này.'),
+ M('The singer gave a great ___ last night.', ['performer','perform','performed','performance'], 3, 'give a performance: biểu diễn.', 'Ca sĩ có màn trình diễn tuyệt vời tối qua.'),
+ M('My brother is crazy ___ K-pop.', ['about','of','at','in'], 0, 'be crazy about: mê.', 'Anh tôi mê K-pop.'),
+ M('Picasso is a famous ___.', ['painting','painter','paint','painted'], 1, 'painter: họa sĩ.', 'Picasso là một họa sĩ nổi tiếng.'),
+ M('How ___ eggs do we need for the cake?', ['much','long','many','often'], 2, 'how many + danh từ đếm được số nhiều.', 'Làm bánh cần bao nhiêu quả trứng?'),
+ M('Would you like a ___ of orange juice?', ['loaf','slice','bowl','glass'], 3, 'a glass of juice: một cốc nước cam.', 'Bạn có muốn một cốc nước cam không?'),
+ M('I\'d like a ___ of rice and some fish.', ['bowl','loaf','bar','carton'], 0, 'a bowl of rice: một bát cơm.', 'Cho tôi một bát cơm và ít cá.'),
+ M('Don\'t ___ too much sugar in your tea.', ['give','put','take','make'], 1, 'put sugar in: cho đường vào.', 'Đừng cho quá nhiều đường vào trà.'),
+ M('___ the water before you put in the noodles.', ['Mix','Slice','Boil','Fry'], 2, 'boil water: đun sôi nước.', 'Đun sôi nước trước khi cho mì vào.'),
+ M('Eating too much fast food is not good ___ you.', ['to','with','at','for'], 3, 'be good for: tốt cho.', 'Ăn quá nhiều đồ ăn nhanh không tốt cho bạn.'),
+ M('Our school library has a ___ collection of books.', ['large','tall','high','wide'], 0, 'a large collection: bộ sưu tập lớn.', 'Thư viện trường có rất nhiều sách.'),
+ M('Students can ___ books from the library for two weeks.', ['lend','borrow','buy','sell'], 1, 'borrow from: mượn từ.', 'Học sinh có thể mượn sách thư viện trong hai tuần.'),
+ M('We had a great time when we went ___ a field trip to the zoo.', ['in','at','on','for'], 2, 'go on a field trip: đi thực tế.', 'Chúng tôi rất vui khi đi thực tế ở sở thú.'),
+ M('This school is for ___ students who are good at maths.', ['lazy','gift','gifts','gifted'], 3, 'gifted students: học sinh năng khiếu.', 'Trường dành cho học sinh năng khiếu toán.')
+]),
+S(3,[
+ M('(ĐỒNG nghĩa) The music show was [fantastic].', ['wonderful','awful','boring','short'], 0, 'fantastic = wonderful: tuyệt vời.', 'Buổi biểu diễn âm nhạc tuyệt vời.'),
+ M('(TRÁI nghĩa) Classical music is [popular] with old people.', ['famous','unpopular','well known','loved'], 1, 'popular (phổ biến) ≠ unpopular (không phổ biến).', 'Nhạc cổ điển được người lớn tuổi ưa chuộng.'),
+ M('(ĐỒNG nghĩa) I [enjoy] drawing in my free time.', ['hate','stop','like','avoid'], 2, 'enjoy ≈ like: thích.', 'Tôi thích vẽ lúc rảnh.'),
+ M('(TRÁI nghĩa) This dish is very [salty].', ['sweet','sour','spicy','tasteless'], 3, 'salty (mặn) ≠ tasteless (nhạt).', 'Món này rất mặn.'),
+ M('(ĐỒNG nghĩa) [Cut] the carrots into small pieces.', ['Slice','Boil','Mix','Pour'], 0, 'cut ≈ slice: cắt, thái.', 'Thái cà rốt thành miếng nhỏ.'),
+ M('(TRÁI nghĩa) This restaurant is very [cheap].', ['low-cost','expensive','good','nice'], 1, 'cheap (rẻ) ≠ expensive (đắt).', 'Nhà hàng này rất rẻ.'),
+ M('(ĐỒNG nghĩa) The students [showed] the guests [around] the school.', ['closed','left','guided','cleaned'], 2, 'show sb around ≈ guide: dẫn đi xem.', 'Học sinh dẫn khách đi xem trường.'),
+ M('(TRÁI nghĩa) The classrooms are [large] and bright.', ['big','wide','spacious','small'], 3, 'large (rộng) ≠ small (nhỏ).', 'Phòng học rộng và sáng.')
+]),
+S(4,[
+ V('classical music','n',['nhạc cổ điển'],'classical music (n): nhạc cổ điển.'),
+ V('musical instrument','n',['nhạc cụ'],'musical instrument (n): nhạc cụ.'),
+ V('go to a concert','v',['đi xem hòa nhạc','đi nghe hòa nhạc','xem hòa nhạc','đi xem ca nhạc','đi nghe nhạc'],'go to a concert (v): đi xem hòa nhạc.'),
+ V('draw pictures','v',['vẽ tranh','vẽ'],'draw pictures (v): vẽ tranh.'),
+ V('give a performance','v',['biểu diễn','trình diễn','có màn trình diễn'],'give a performance (v): biểu diễn.'),
+ V('be crazy about','v',['mê','rất thích','phát cuồng','cuồng','say mê'],'be crazy about: mê.'),
+ V('a bowl of rice','n',['một bát cơm','bát cơm','một chén cơm','chén cơm'],'a bowl of rice: một bát cơm.'),
+ V('a glass of juice','n',['một cốc nước ép','một ly nước ép','cốc nước ép','ly nước ép','một cốc nước hoa quả','một ly nước trái cây','một cốc nước trái cây'],'a glass of juice: một cốc nước ép.'),
+ V('fried rice','n',['cơm rang','cơm chiên'],'fried rice (n): cơm rang.'),
+ V('fast food','n',['đồ ăn nhanh','thức ăn nhanh'],'fast food (n): đồ ăn nhanh.'),
+ V('school yard','n',['sân trường'],'school yard (n): sân trường.'),
+ V('field trip','n',['chuyến đi thực tế','chuyến tham quan','chuyến dã ngoại','đi thực tế','tham quan thực tế'],'field trip (n): chuyến đi thực tế.'),
+ V('borrow books','v',['mượn sách'],'borrow books (v): mượn sách.'),
+ V('show around','v',['dẫn đi xem','dẫn đi tham quan','dẫn đi một vòng','dẫn tham quan','giới thiệu'],'show sb around (v): dẫn ai đi xem.'),
+ V('outdoor activities','n',['hoạt động ngoài trời','các hoạt động ngoài trời'],'outdoor activities (n): hoạt động ngoài trời.')
+]),
+S(5,[
+ W('giỏi về (cụm 3 từ, "be…") → ___','b…',['be good at'],'be good at: giỏi về.'),
+ W('chơi đàn piano (cụm 3 từ) → ___','p…',['play the piano'],'play the piano: chơi piano.'),
+ W('múa rối nước (cụm 3 từ) → ___','w…',['water puppet show','water puppetry','water puppet shows'],'water puppet show: múa rối nước.'),
+ W('phòng trưng bày tranh (cụm 2 từ) → ___','a…',['art gallery','art galleries'],'art gallery: phòng tranh.'),
+ W('sáng tác bài hát (cụm 3 từ) → ___','c…',['compose a song','compose songs','compose music'],'compose a song: sáng tác bài hát.'),
+ W('một hộp sữa (cụm 4 từ) → ___','a…',['a carton of milk','a box of milk'],'a carton of milk: một hộp sữa.'),
+ W('một ổ bánh mì (cụm 4 từ) → ___','a…',['a loaf of bread'],'a loaf of bread: một ổ bánh mì.'),
+ W('ăn ở ngoài (cụm 2 từ) → ___','e…',['eat out'],'eat out: ăn ở ngoài.'),
+ W('nem rán (cụm 2 từ) → ___','s…',['spring roll','spring rolls'],'spring roll: nem rán.'),
+ W('trộn đều (cụm 2 từ) → ___','m…',['mix together','mix them together','mix well'],'mix together: trộn đều.'),
+ W('được thành lập (cụm 2 từ, "be…") → ___','b…',['be founded','be established','be set up'],'be founded: được thành lập.'),
+ W('đi tham quan (cụm 3 từ, "take…") → ___','t…',['take a tour'],'take a tour: đi tham quan.'),
+ W('kỳ thi đầu vào (cụm 2 từ) → ___','e…',['entrance exam','entrance exams','entrance examination'],'entrance exam: kỳ thi đầu vào.'),
+ W('cơ sở vật chất (n, số nhiều) → ___','f…',['facilities'],'facilities: cơ sở vật chất.'),
+ W('học sinh năng khiếu (cụm 2 từ) → ___','g…',['gifted student','gifted students'],'gifted student: học sinh năng khiếu.')
+]),
+S(6,[
+ F('My sister is fond ___ drawing.',['of'],'be fond of: thích.','Chị tôi thích vẽ.'),
+ F('He played the guitar ___ the school concert.',['at','in'],'at the concert: tại buổi hòa nhạc.','Anh ấy chơi guitar tại buổi hòa nhạc của trường.'),
+ F('This song is very popular ___ teenagers.',['with','among'],'be popular with: được ưa chuộng.','Bài hát rất được thiếu niên yêu thích.'),
+ F('We went to the theatre ___ bus.',['by'],'by bus: bằng xe buýt.','Chúng tôi đi nhà hát bằng xe buýt.'),
+ F('There is an art exhibition ___ the museum this week.',['at','in'],'at the museum: ở bảo tàng.','Tuần này có triển lãm ở bảo tàng.'),
+ F('I\'d like some bread ___ butter, please.',['with','and'],'bread with butter: bánh mì phết bơ.','Cho tôi bánh mì với bơ.'),
+ F('Cut the beef ___ thin slices.',['into'],'cut into: cắt thành.','Thái thịt bò thành lát mỏng.'),
+ F('Fry the onions ___ two minutes.',['for'],'for + khoảng thời gian.','Phi hành trong hai phút.'),
+ F('My mum is ___ the kitchen cooking dinner.',['in'],'in the kitchen: trong bếp.','Mẹ tôi đang nấu tối trong bếp.'),
+ F('Pho is famous all ___ the world.',['over'],'all over the world: khắp thế giới.','Phở nổi tiếng khắp thế giới.'),
+ F('Our school was built ___ 2005.',['in'],'in + năm.','Trường tôi được xây năm 2005.'),
+ F('Students wear uniforms ___ Mondays.',['on'],'on + thứ.','Học sinh mặc đồng phục vào thứ Hai.'),
+ F('We are going ___ a field trip next week.',['on'],'go on a trip: đi chuyến đi.','Tuần tới chúng tôi đi thực tế.'),
+ F('Students can borrow books ___ the library.',['from'],'borrow from: mượn từ.','Học sinh có thể mượn sách từ thư viện.'),
+ F('My school is different ___ yours.',['from'],'be different from: khác với.','Trường tôi khác trường bạn.')
+]),
+S(7,[
+ R('Music and art are an important part of our lives. My best friend, Mai, is crazy {1} music. She can play the piano and the guitar very well. Last month, she took part {2} a talent show and gave a wonderful {3}. I am not good {4} music, but I like drawing. I often go to the art {5} to see beautiful paintings.',
+   ['about','of','on','at'], 0, 'be crazy about: mê.', 'Âm nhạc và nghệ thuật là phần quan trọng trong đời sống. Bạn thân tôi, Mai, mê âm nhạc.'),
+ R('', ['on','in','at','to'], 1, 'take part in: tham gia.', 'Bạn ấy chơi piano và guitar rất giỏi. Tháng trước bạn tham gia cuộc thi tài năng…'),
+ R('', ['performer','perform','performance','performed'], 2, 'give a performance: biểu diễn.', '… và có màn trình diễn tuyệt vời.'),
+ R('', ['in','on','with','at'], 3, 'be good at: giỏi về.', 'Tôi không giỏi âm nhạc nhưng thích vẽ.'),
+ R('', ['gallery','library','canteen','stadium'], 0, 'art gallery: phòng tranh.', 'Tôi thường đến phòng tranh xem tranh đẹp.'),
+ R('Spring rolls are a popular dish in Viet Nam. To make them, you need some minced pork, carrots, mushrooms and rice paper. First, cut the carrots {1} small pieces. Then {2} them with the pork and mushrooms. Next, put a {3} of the mixture on rice paper and roll it up. Finally, fry the rolls {4} about ten minutes. Spring rolls are {5} with fish sauce.',
+   ['into','onto','off','out'], 0, 'cut into: cắt thành.', 'Nem rán là món phổ biến ở Việt Nam. Cần thịt băm, cà rốt, nấm và bánh đa nem. Đầu tiên, thái cà rốt nhỏ.'),
+ R('', ['boil','mix','pour','drink'], 1, 'mix with: trộn với.', 'Sau đó trộn với thịt và nấm.'),
+ R('', ['carton','bottle','spoonful','loaf'], 2, 'a spoonful of: một thìa.', 'Tiếp theo, cho một thìa nhân lên bánh đa nem rồi cuộn lại.'),
+ R('', ['at','in','on','for'], 3, 'for + khoảng thời gian.', 'Cuối cùng, rán nem khoảng mười phút.'),
+ R('', ['served','made','grown','sold out'], 0, 'be served with: ăn kèm với.', 'Nem rán ăn kèm nước mắm.'),
+ R('Last Friday, a group of students from Australia paid a visit {1} our school. Our class monitor showed them {2} the school. They visited our library, computer room and school {3}. They were surprised that we have so many outdoor {4}. Before they left, they took a lot of {5} with us.',
+   ['to','at','for','with'], 0, 'pay a visit to: đến thăm.', 'Thứ Sáu tuần trước, một nhóm học sinh Úc đến thăm trường tôi.'),
+ R('', ['around','up','off','out'], 0, 'show sb around: dẫn đi xem.', 'Lớp trưởng dẫn các bạn đi xem trường.'),
+ R('', ['subject','yard','lesson','uniform'], 1, 'school yard: sân trường.', 'Các bạn thăm thư viện, phòng máy và sân trường.'),
+ R('', ['lessons','subjects','teachers','activities'], 3, 'outdoor activities: hoạt động ngoài trời.', 'Các bạn ngạc nhiên vì trường có nhiều hoạt động ngoài trời.'),
+ R('', ['photos','paintings','drawings','posters'], 0, 'take photos: chụp ảnh.', 'Trước khi về, các bạn chụp nhiều ảnh với chúng tôi.')
+])
+]}
+);
+})();
