@@ -127,7 +127,7 @@ h3:first-child{margin-top:0}
   <a class="back" href="../#ielts" data-gv hidden>← Kho bài tập · IELTS</a>
 <script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
   <h1>Kiểm tra IELTS Writing Task 1</h1>
-  <p>Line graph · Bar chart · Table · Pie chart · Khung bài, từ chỉ xu hướng, giới từ, phần trăm, thì, viết lại câu, mở bài và Overview.</p>
+  <p>Line graph · Bar chart · Table · Pie chart · Viết lại câu, nối câu, đọc số liệu viết câu, mở bài và Overview.</p>
 </header>
 
 
@@ -143,14 +143,14 @@ h3:first-child{margin-top:0}
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js?v=3"></script>
-<script src="cham.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="cham.js?v=4"></script>
 <script>
 /* Chia 9 phần thành 9 tab: mỗi lần chỉ hiện 1 phần, nộp riêng từng phần (lần nộp đầu của mỗi phần gửi cô). */
 var SHEET_URL = window.GWE_SHEET_URL || '';
 var UNIT = 'IELTS - Kiem tra Writing Task 1';
-var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCDEFGHIJK', KEY = 'gwe-kt-writing-task1';
-var TAB = ['Mô tả biểu đồ','Dịch Việt → Anh','Từ xu hướng','Giới từ','Phần trăm','Thì & lỗi sai','Viết lại câu','Nối câu','Bảng số liệu','Mở bài & Overview','Sửa câu sai'];
+var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCD', KEY = 'gwe-kt-writing-task1-v2';
+var TAB = ['Viết lại câu','Nối câu','Bảng số liệu','Mở bài & Overview'];
 var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
 var START = [], c0 = 0; P.forEach(function(p){ START.push(c0); c0 += p.items.length; });
 var TOTAL = c0;
@@ -247,6 +247,7 @@ function render(){
   if(p.tbl) h += '<div class="tw"><table class="tb">' + p.tbl.map(function(r, ri){ return '<tr>' + r.map(function(c){ return ri ? '<td>' + esc(c) + '</td>' : '<th>' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
   if(p.pass) h += '<div class="pass">' + p.pass.split('\n\n').map(function(t){ return '<p>' + esc(t).replace(/\((\d+)\) ___/g, '<span class="gap">($1) ______</span>') + '</p>'; }).join('') + '</div>';
   p.items.forEach(function(it, i){
+    if(it.tbl) h += tblHtml(it.tbl);
     var x = X(pi, i), id = x.id, ok = done ? isRight(x) : null, a = S.a[id], n = START[pi] + i + 1;
     h += '<div class="q">';
     if(it.t === 'fill'){
@@ -281,6 +282,7 @@ function render(){
   var smm = summary(); $('pdfInfo').textContent = smm.cnt ? 'Đã nộp ' + smm.cnt + '/' + P.length + ' phần. File PDF ghi điểm, bài làm lần đầu của em, lỗi sai và cách sửa (gửi cô hoặc phụ huynh).' : 'Nộp xong các phần rồi bấm nút này để tải file PDF bài làm (có điểm, lỗi sai và cách sửa).';
   [].forEach.call(document.querySelectorAll('textarea[data-id]'), grow);
 }
+function tblHtml(t){ return '<div class="tw"><table class="tb">' + t.map(function(r, ri){ return '<tr>' + r.map(function(c){ return ri ? '<td>' + esc(c) + '</td>' : '<th>' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
 function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
 function send(pi){
@@ -312,7 +314,7 @@ function submit(){
   if(firstTime) send(pi);
 }
 /* ---------- PDF bài làm ---------- */
-var ON = ['Phần 3, 4, 7 (mô tả biểu đồ)','Phần 9 (dịch Việt → Anh)','Phần 2.1, 2.2','Phần 2.3, 2.4','Phần 5.1, 4.2','Phần 6','Phần 4.1, 10B','Phần 4.2, 4.3','Phần 4','Phần 3','Phần 6, 10'];
+var ON = ['Phần 4.1, 10B (V ↔ N)','Phần 4.2, 4.3 (công thức câu)','Phần 4, 5.1 (mô tả số liệu)','Phần 3 (mở bài, Overview)'];
 function plain(s){ return String(s).replace(/[\[\]]/g, ''); }
 function ansText(it, a){
   if(a === undefined || a === null || a === '') return '(bỏ trống)';

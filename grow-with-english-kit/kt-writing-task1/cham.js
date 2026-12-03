@@ -118,7 +118,7 @@ function rules(t, raw){
   while((m = re.exec(t))){ if(m[2] === 'by' && /^(19|20)\d\d$/.test(m[3])) continue; add(m[0], 'from ' + m[1] + ' to ' + m[3], 'Cặp giới từ cố định: from … to … (không trộn với ' + m[2] + ').'); }
   re = /\bbetween ([\d.$%]+) (to|at) ([\d.$%]+)/g;
   while((m = re.exec(t))){ add(m[0], 'between ' + m[1] + ' and ' + m[3], 'Cặp giới từ cố định: between … and ….'); }
-  re = /\bin ((?:19|20)\d\d) (to|and) ((?:19|20)\d\d)\b/g;
+  re = /\bin ((?:19|20)\d\d) (to) ((?:19|20)\d\d)\b/g;
   while((m = re.exec(t))){ add(m[0], 'from ' + m[1] + ' to ' + m[3] + ' / between ' + m[1] + ' and ' + m[3], 'Khoảng thời gian: from … to … hoặc between … and … (không dùng in … to …).'); }
   // 9. more/less than khi so sánh số liệu
   re = /\b(is|are|was|were) (more|less) than (?!\$?\d)/g;
