@@ -101,6 +101,24 @@ h3:first-child{margin-top:0}
 .tab b{color:var(--orange)} .tab span{margin-left:auto;flex:0 0 auto;font-weight:500;font-size:12px;color:var(--mute);background:var(--chip);border-radius:999px;padding:0 7px}
 .tab.full span{background:var(--ok-bg);color:var(--ok)}
 .tab.on{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)} .tab.on b{color:var(--brand-ink)} .tab.on span{background:rgba(255,255,255,.25);color:var(--brand-ink)}
+.fb{margin:3px 0;font-size:14px}.fb.err{color:var(--bad);font-weight:600}.fb.miss{color:var(--ink)}.fb.spell{color:var(--mute)}
+.pdfcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pdfcard h3{margin:0;width:100%}
+#pdfBox{position:fixed;left:-10000px;top:0}
+.rp{width:740px;background:#fff;color:#1c2617;font:13px/1.5 "Be Vietnam Pro",Arial,sans-serif;padding:24px 30px}
+.rp .hd{display:flex;align-items:center;gap:10px;border-bottom:3px solid #e8742f;padding-bottom:8px;margin-bottom:10px;font:italic 700 15px "Times New Roman",serif}
+.rp .hd img{width:42px;height:42px}.rp .hd .g{color:#5a923f}.rp .hd .m{color:#e8742f;margin-left:auto;text-align:right}
+.rp h1{font:700 20px "Baloo 2",Arial,sans-serif;color:#3f6e2a;text-align:center;margin:6px 0 2px}
+.rp .sub{text-align:center;color:#5d6957;margin:0 0 10px}
+.rp table{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.rp th,.rp td{border:1px solid #c9cdbd;padding:4px 6px;text-align:left;vertical-align:top}
+.rp th{background:#fde5d3}
+.rp .big{font:700 22px "Baloo 2",Arial,sans-serif;color:#3f6e2a}
+.rp h2{font:700 15px "Baloo 2",Arial,sans-serif;color:#e8742f;margin:14px 0 4px;border-bottom:1px solid #e2e4d8}
+.rp .pq{border-bottom:1px dashed #e2e4d8;padding:5px 0;page-break-inside:avoid;break-inside:avoid}
+.rp .pq p{margin:1px 0}.rp .ok{color:#17703f}.rp .no{color:#b0391a}.rp .er{color:#b0391a;font-size:12px}.rp .mu{color:#5d6957;font-size:12px}
+.rp .gvnx{border:1.5px solid #e8742f;border-radius:8px;padding:8px 12px;margin-top:12px;min-height:90px}
+@media print{body>*{display:none!important}#pdfBox{display:block!important;position:static}}
 </style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
 </head>
 <body><div class="wrap">
@@ -120,10 +138,13 @@ h3:first-child{margin-top:0}
 </section>
 
 <section class="card" id="main"></section>
+<section class="card pdfcard"><h3>📄 Xuất PDF bài làm</h3><p class="lead" id="pdfInfo" style="margin:0;flex:1 1 300px"></p><button class="btn" data-act="pdf">Tải PDF bài làm</button><span class="msg" id="pdfMsg"></span></section>
+<div id="pdfBox"></div>
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
+<script src="cham.js?v=2"></script>
 <script>
 /* Chia 9 phần thành 9 tab: mỗi lần chỉ hiện 1 phần, nộp riêng từng phần (lần nộp đầu của mỗi phần gửi cô). */
 var SHEET_URL = window.GWE_SHEET_URL || '';
@@ -169,12 +190,27 @@ function full(it, typed){
 function X(pi, i){ return {p:pi, i:i, it:P[pi].items[i], id:pi + '-' + i}; }
 function isRight(x){
   var it = x.it, a = S.a[x.id];
+  return rightAns(it, a);
+}
+function rightAns(it, a){
   if(it.t === 'mcq') return Array.isArray(it.k) ? it.k.indexOf(a) >= 0 : a === it.k;
   if(it.t !== 'write'){ var v0 = norm(a); return it.a.some(function(r){ return norm(r) === v0; }); }
-  var v = syn(full(it, a));
-  if(it.no && new RegExp(it.no).test(v)) return false;
-  if(it.kw) return it.kw.every(function(k){ return new RegExp('(^| )(?:' + k + ')(?= |$)').test(v); });
-  return it.a.some(function(r){ return syn(r) === v; });
+  return CHAM.judge(it, full(it, a)).ok;
+}
+/* nhận xét chi tiết câu viết: lỗi ngữ pháp, ý còn thiếu, lỗi gõ */
+function fbText(it, a){
+  var j = CHAM.judge(it, full(it, a)), L2 = [];
+  j.errs.forEach(function(e){ L2.push({c:'err', t:'Sai: “' + e.bad + '” → Sửa: “' + e.fix + '”. ' + e.why}); });
+  if(j.noHit) L2.push({c:'err', t:it.nm || 'Câu có phần không được phép.'});
+  j.miss.forEach(function(m){ L2.push({c:'miss', t:'Còn thiếu / chưa đúng ý: ' + m}); });
+  if(j.diff){
+    if(j.diff.thieu.length) L2.push({c:'miss', t:'So với câu mẫu còn thiếu: “' + j.diff.thieu.join(' ') + '”'});
+    if(j.diff.thua.length) L2.push({c:'miss', t:'Từ thừa hoặc viết khác câu mẫu: “' + j.diff.thua.join(' ') + '”'});
+  }
+  j.spell.forEach(function(s){ L2.push({c:'spell', t:'Chú ý chính tả: “' + s.bad + '” → “' + s.fix + '”' + (j.ok ? ' (vẫn tính đúng).' : '.')}); });
+  return {j:j, lines:L2};
+}
+function fbHtml(it, a){ return fbText(it, a).lines.map(function(l){ return '<p class="fb ' + l.c + '">' + (l.c === 'err' ? '❌ ' : l.c === 'spell' ? '✏️ ' : '➖ ') + esc(l.t) + '</p>'; }).join('');
 }
 function answered(x){ var a = S.a[x.id]; return x.it.t === 'mcq' ? a !== undefined : !!norm(a); }
 function partScore(pi){ var n = 0; P[pi].items.forEach(function(it, i){ if(isRight(X(pi, i))) n++; }); return n; }
@@ -229,8 +265,9 @@ function render(){
     }
     if(done){
       var ans = it.t === 'mcq' ? [].concat(it.k).map(function(k){ return L[k] + '. ' + it.o[k].replace(/[\[\]]/g, ''); }).join(' / ') : it.a[0];
-      h += '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (ok ? '✓ Đúng' + (it.kw ? ' · Câu mẫu: ' : ': ') : (it.kw ? '✗ Câu mẫu: ' : '✗ Đáp án: ')) + esc(ans) + '</p>'
-        + (it.t !== 'mcq' && !it.kw && it.a.length > 1 ? '<p class="msg">Cũng đúng: ' + it.a.slice(1).map(esc).join(' · ') + '</p>' : '')
+      h += '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (ok ? '✓ Đúng' + (it.t === 'write' ? ' · Câu mẫu: ' : ': ') : (it.t === 'write' ? '✗ Câu mẫu: ' : '✗ Đáp án: ')) + esc(ans) + '</p>'
+        + (it.t === 'write' ? fbHtml(it, a) : '')
+        + (it.t !== 'mcq' && it.a.length > 1 ? '<p class="msg">Câu mẫu khác: ' + it.a.slice(1).map(esc).join(' · ') + '</p>' : '')
         + '<p>' + esc(it.e) + '</p>' + (it.v ? '<p class="vi">Dịch: ' + esc(it.v) + '</p>' : '') + '</div>';
     }
     h += '</div>';
@@ -241,6 +278,7 @@ function render(){
   if(pi < P.length - 1) h += '<button class="btn' + (done ? '' : ' ghost') + '" data-tab="' + (pi + 1) + '">Phần tiếp: ' + esc(TAB[pi + 1]) + ' →</button>';
   h += '</div>';
   $('main').innerHTML = h;
+  var smm = summary(); $('pdfInfo').textContent = smm.cnt ? 'Đã nộp ' + smm.cnt + '/' + P.length + ' phần. File PDF ghi điểm, bài làm lần đầu của em, lỗi sai và cách sửa (gửi cô hoặc phụ huynh).' : 'Nộp xong các phần rồi bấm nút này để tải file PDF bài làm (có điểm, lỗi sai và cách sửa).';
   [].forEach.call(document.querySelectorAll('textarea[data-id]'), grow);
 }
 function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
@@ -269,9 +307,74 @@ function submit(){
   if(miss.length){ msg.className = 'msg warn'; msg.textContent = 'Còn ' + miss.length + ' câu chưa làm: ' + miss.join(', '); return; }
   S.dn[pi] = true;
   var firstTime = S.first[pi] === undefined;
-  if(firstTime) S.first[pi] = partScore(pi);
+  if(firstTime){ S.first[pi] = partScore(pi); S.fa = S.fa || {}; P[pi].items.forEach(function(it, i){ S.fa[pi + '-' + i] = S.a[pi + '-' + i]; }); }
   save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'});
   if(firstTime) send(pi);
+}
+/* ---------- PDF bài làm ---------- */
+var ON = ['Phần 1, 3, 11 (khung bài)','Phần 8 (cụm từ)','Phần 2.1, 2.2','Phần 2.3, 2.4','Phần 5.1, 4.2','Phần 6','Phần 4.1, 10B','Phần 4.2, 4.3','Phần 4','Phần 3','Phần 6, 10'];
+function plain(s){ return String(s).replace(/[\[\]]/g, ''); }
+function ansText(it, a){
+  if(a === undefined || a === null || a === '') return '(bỏ trống)';
+  if(it.t === 'mcq') return L[a] + '. ' + plain(it.o[a]);
+  return it.t === 'write' ? full(it, a) : a;
+}
+function rightText(it){ return it.t === 'mcq' ? [].concat(it.k).map(function(k){ return L[k] + '. ' + plain(it.o[k]); }).join(' / ') : it.a[0]; }
+function reportHtml(){
+  var name = $('sName').value.trim(), cls = $('sClass').value.trim(), sm = summary(), d = new Date();
+  var FA = S.fa || {};
+  function A(pi, i){ var k = pi + '-' + i; return FA[k] !== undefined ? FA[k] : S.a[k]; }
+  var diem = sm.max ? Math.round(sm.got / TOTAL * 100) / 10 : 0;
+  var muc = diem >= 8.5 ? 'Nắm vững – có thể chuyển sang Map / Process.' : diem >= 7 ? 'Nắm khá – ôn lại các phần chưa đạt 70%.' : diem >= 5 ? 'Nắm một phần – học lại các phần chưa đạt.' : 'Chưa nắm – học lại tài liệu Task 1 từ Phần 1.';
+  var h = '<div class="rp"><div class="hd"><img src="../logo.png" alt=""><span class="g">Grow with English</span><span class="m">Tiếng Anh Ms. Minh Thư</span></div>'
+    + '<h1>BÀI LÀM KIỂM TRA IELTS WRITING TASK 1</h1><p class="sub">Line graph · Bar chart · Table · Pie chart</p>'
+    + '<table><tr><th>Học sinh</th><td>' + esc(name || '…') + '</td><th>Lớp</th><td>' + esc(cls || '…') + '</td><th>Ngày</th><td>' + d.toLocaleDateString('vi-VN') + '</td></tr></table>'
+    + '<p><span class="big">' + sm.got + '/' + TOTAL + ' câu</span> &nbsp;·&nbsp; quy ra thang 10: <b>' + diem.toFixed(1).replace('.', ',') + ' điểm</b>' + (sm.cnt < P.length ? ' &nbsp;<span class="no">(mới nộp ' + sm.cnt + '/' + P.length + ' phần)</span>' : '') + '</p>'
+    + '<p><b>Mức độ:</b> ' + muc + '</p>'
+    + '<table><tr><th>Phần</th><th>Nội dung</th><th>Đúng</th><th>Đạt 70%?</th><th>Nếu chưa đạt, ôn lại</th></tr>';
+  P.forEach(function(p, pi){
+    var n = p.items.length, f = S.first[pi];
+    h += '<tr><td>' + LT[pi] + '</td><td>' + esc(TAB[pi]) + '</td><td>' + (f === undefined ? '<span class="mu">chưa làm</span>' : f + '/' + n) + '</td><td>'
+      + (f === undefined ? '' : f / n >= 0.7 ? '<span class="ok">✓ Đạt</span>' : '<span class="no">✗ Chưa</span>') + '</td><td>' + (f !== undefined && f / n < 0.7 ? esc(ON[pi]) : '') + '</td></tr>';
+  });
+  h += '</table>';
+  P.forEach(function(p, pi){
+    if(S.first[pi] === undefined) return;
+    h += '<h2>' + esc(p.t) + ' — ' + S.first[pi] + '/' + p.items.length + '</h2>';
+    p.items.forEach(function(it, i){
+      var a = A(pi, i), ok = rightAns(it, a), n = START[pi] + i + 1;
+      h += '<div class="pq"><p><b>' + n + '.</b> ' + esc(plain(it.q)) + (it.s ? ' <span class="mu">(' + esc(it.s) + ' …)</span>' : '') + '</p>'
+        + '<p class="' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' : '✗ ') + 'Bài làm: ' + esc(ansText(it, a)) + '</p>';
+      if(!ok) h += '<p>→ ' + (it.t === 'write' ? 'Câu mẫu: ' : 'Đáp án: ') + esc(rightText(it)) + '</p>';
+      if(it.t === 'write' && a) fbText(it, a).lines.forEach(function(l){ if(!ok || l.c === 'spell') h += '<p class="' + (l.c === 'err' ? 'er' : 'mu') + '">• ' + esc(l.t) + '</p>'; });
+      if(!ok && it.t !== 'write' && it.e) h += '<p class="mu">' + esc(it.e) + '</p>';
+      h += '</div>';
+    });
+  });
+  h += '<div class="gvnx"><b>Nhận xét của giáo viên:</b></div></div>';
+  return h;
+}
+function loadLib(cb){
+  if(window.html2pdf) return cb(true);
+  var s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+  s.onload = function(){ cb(!!window.html2pdf); }; s.onerror = function(){ cb(false); };
+  document.head.appendChild(s);
+}
+function makePdf(){
+  var msg = $('pdfMsg');
+  if(!summary().cnt){ msg.className = 'msg warn'; msg.textContent = 'Em chưa nộp phần nào.'; return; }
+  if(!$('sName').value.trim()){ msg.className = 'msg warn'; msg.textContent = 'Em nhập họ tên ở trên trước nhé.'; $('sName').focus(); return; }
+  $('pdfBox').innerHTML = reportHtml();
+  msg.className = 'msg'; msg.textContent = 'Đang tạo file PDF…';
+  loadLib(function(ok){
+    var el = $('pdfBox').firstChild;
+    var fname = 'Bai lam Writing Task 1 - ' + $('sName').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w ]/g, '') + '.pdf';
+    if(!ok){ msg.textContent = 'Không tải được công cụ PDF – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); return; }
+    html2pdf().set({margin:[8, 6, 10, 6], filename:fname, image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true},
+      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css', 'legacy'], avoid:['.pq', 'tr', 'h2']}})
+      .from(el).save().then(function(){ msg.className = 'msg ok'; msg.textContent = '✓ Đã tải file ' + fname; }, function(){ msg.className = 'msg warn'; msg.textContent = 'Tạo PDF lỗi – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); });
+  });
 }
 function goTab(t){ S.tab = t; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
 
@@ -283,6 +386,7 @@ document.addEventListener('click', function(e){
   if(b.dataset.act === 'submit') submit();
   else if(b.dataset.act === 'redo'){ var pi = S.tab; P[pi].items.forEach(function(it, i){ delete S.a[pi + '-' + i]; }); S.dn[pi] = false; S.rev[pi] = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
   else if(b.dataset.act === 'resend') send(S.tab);
+  else if(b.dataset.act === 'pdf') makePdf();
 });
 document.addEventListener('input', function(e){
   var t = e.target;
