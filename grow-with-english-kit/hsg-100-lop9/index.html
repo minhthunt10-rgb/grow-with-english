@@ -190,7 +190,7 @@ function render(){
   if(done){
     h += '<div class="score"><span class="big">' + partScore(pi) + '/' + p.items.length + '</span><span class="msg">' + (S.rev[pi] ? 'Lần ôn lại' : 'Lần nộp chính')
       + ' · Điểm lần đầu gửi cô: ' + S.first[pi] + '/' + p.items.length + '</span></div>'
-      + '<p class="msg' + (S.sent[pi] ? ' ok' : '') + '" id="sendMsg">' + (S.sent[pi] ? '✓ Đã gửi kết quả phần này cho cô.' : (S.rev[pi] ? '' : 'Đang gửi kết quả cho cô…')) + '</p>';
+      + '<p class="msg' + (S.sent[pi] ? ' ok' : '') + '" id="sendMsg">' + (S.sent[pi] ? '🎉 Giỏi lắm, em đã hoàn thành phần này! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.' : (S.rev[pi] ? '' : '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')) + '</p>';
   }
   if(p.pass) h += '<div class="pass">' + p.pass.split('\n\n').map(function(t){ return '<p>' + esc(t).replace(/\((\d+)\) ___/g, '<span class="gap">($1) ______</span>') + '</p>'; }).join('') + '</div>';
   p.items.forEach(function(it, i){
@@ -242,7 +242,7 @@ function send(pi){
     total:sm.got, max:sm.max, pct:pct, skills:skl,
     comment:'HSG 100 câu – đã nộp ' + sm.cnt + '/' + P.length + ' phần, ' + pct + '%: ' + (pct >= 80 ? 'làm tốt.' : pct >= 50 ? 'cần xem lại giải thích các câu sai.' : 'cần ôn lại cấu trúc, cụm từ và làm lại.')};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
-    .then(function(){ S.sent[pi] = true; save(); var m = $('sendMsg'); if(m && S.tab === pi){ m.className = 'msg ok'; m.textContent = '✓ Đã gửi kết quả phần này cho cô.'; } })
+    .then(function(){ S.sent[pi] = true; save(); var m = $('sendMsg'); if(m && S.tab === pi){ m.className = 'msg ok'; m.textContent = '🎉 Giỏi lắm, em đã hoàn thành phần này! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.'; } })
     .catch(function(){ var m = $('sendMsg'); if(m && S.tab === pi){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
 }
 function submit(){

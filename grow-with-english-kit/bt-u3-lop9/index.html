@@ -159,7 +159,7 @@ function render(){
   if(S.done){
     var sc = score();
     h += '<div class="score"><span class="big">' + sc + '/' + ALL.length + '</span><span class="msg">' + (S.review ? 'Lần ôn lại' : 'Lần nộp chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first + '/' + ALL.length : '') + '</span></div>';
-    h += '<p class="msg' + (S.sent ? ' ok' : '') + '" id="sendMsg">' + (S.sent ? '✓ Đã gửi kết quả cho cô.' : (S.review ? '' : 'Đang gửi kết quả cho cô…')) + '</p>';
+    h += '<p class="msg' + (S.sent ? ' ok' : '') + '" id="sendMsg">' + (S.sent ? '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.' : (S.review ? '' : '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')) + '</p>';
     h += '<div class="row" style="margin-top:4px"><button class="btn ghost" data-act="redo">Làm lại để ôn</button></div>';
   }
   var n = 0;
@@ -214,7 +214,7 @@ function send(){
     total:sc, max:max, pct:pct, skills:skills(),
     comment:'Unit 3 bài tập bổ trợ ' + pct + '%: ' + (pct >= 80 ? 'làm tốt.' : pct >= 50 ? 'cần xem lại giải thích các câu sai.' : 'cần ôn lại từ vựng và ngữ pháp Unit 3 rồi làm lại.')};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
-    .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '✓ Đã gửi kết quả cho cô.'; } })
+    .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.'; } })
     .catch(function(){ var m = $('sendMsg'); if(m){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
 }
 function submit(){

@@ -190,7 +190,7 @@ function renderPart(p){
   if(s.done){
     var sc = score(p), k = P.indexOf(p);
     h += '<div class="score" style="margin-top:8px"><span class="big">' + sc + '/' + p.items.length + '</span><span class="msg">' + (s.review ? 'Lần ôn lại' : 'Lần nộp chính') + (s.first ? ' · Điểm lần đầu gửi cô: ' + s.first.score + '/' + s.first.max : '') + '</span></div>';
-    h += '<p class="msg' + (s.sent ? ' ok' : '') + '" id="sendMsg">' + (s.sent ? '✓ Đã gửi kết quả cho cô.' : (s.review ? '' : 'Đang gửi kết quả cho cô…')) + '</p>';
+    h += '<p class="msg' + (s.sent ? ' ok' : '') + '" id="sendMsg">' + (s.sent ? '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.' : (s.review ? '' : '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')) + '</p>';
     h += '<div class="row"><button class="btn ghost" data-act="redo">Làm lại để ôn</button>' + (k + 1 < P.length ? '<button class="btn" data-tab="' + P[k + 1].id + '">Sang Bài ' + (k + 2) + ' →</button>' : '') + '</div>';
   }
   if(p.type === 'mcq'){
@@ -239,7 +239,7 @@ function send(p){
     comment:'Từ vựng ' + pct + '%: ' + (pct >= 80 ? 'nắm từ tốt.' : pct >= 50 ? 'cần ôn lại các câu sai.' : 'cần học lại bảng từ rồi làm lại.')};
   var s = st(p.id);
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
-    .then(function(){ s.sent = true; save(); var m = $('sendMsg'); if(m && cur === p.id){ m.className = 'msg ok'; m.textContent = '✓ Đã gửi kết quả cho cô.'; } })
+    .then(function(){ s.sent = true; save(); var m = $('sendMsg'); if(m && cur === p.id){ m.className = 'msg ok'; m.textContent = '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.'; } })
     .catch(function(){ var m = $('sendMsg'); if(m && cur === p.id){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
 }
 
