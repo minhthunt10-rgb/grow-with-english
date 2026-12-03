@@ -143,13 +143,13 @@ h3:first-child{margin-top:0}
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js?v=4"></script>
-<script src="cham.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="cham.js?v=5"></script>
 <script>
 /* Chia 9 phần thành 9 tab: mỗi lần chỉ hiện 1 phần, nộp riêng từng phần (lần nộp đầu của mỗi phần gửi cô). */
 var SHEET_URL = window.GWE_SHEET_URL || '';
 var UNIT = 'IELTS - Kiem tra Writing Task 1';
-var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCD', KEY = 'gwe-kt-writing-task1-v2';
+var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCD', KEY = 'gwe-kt-writing-task1-v3';
 var TAB = ['Viết lại câu','Nối câu','Bảng số liệu','Mở bài & Overview'];
 var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
 var START = [], c0 = 0; P.forEach(function(p){ START.push(c0); c0 += p.items.length; });
