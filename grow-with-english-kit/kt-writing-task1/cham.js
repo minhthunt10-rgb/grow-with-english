@@ -26,7 +26,7 @@ var SYN = [
   [/\b(approximately|about|roughly|around)\b/g,'around'],[/\b(unchanged|constant|stable)\b/g,'stable'],[/\bstayed\b/g,'remained'],
   [/\b(in comparison with|as opposed to|compared to)\b/g,'compared with'],[/\boverall it is clear that\b/g,'overall'],
   [/\bsmartphones?\b/g,'smartphone'],[/\bdigital cameras\b/g,'digital camera'],[/\b(was|were) the highest\b/g,'had the highest'],
-  [/\b(made up|comprised)\b/g,'accounted for'],[/\b(make up|comprise)\b/g,'account for'],
+  [/\b(made up|comprised)\b/g,'accounted for'],[/\b(make up|comprise)\b/g,'account for'],[/\b(makes up|comprises)\b/g,'accounts for'],
   [/\b(the|some|only|also|just)\b/g,' ']
 ];
 function soft(s){ s = base(s); SYN.forEach(function(r){ s = s.replace(r[0], r[1]); }); return s.replace(/\s+/g, ' ').trim(); }
@@ -102,8 +102,11 @@ function rules(t, raw){
   re = /\bthe number of ((?:(?!(?:who|that|which|was|is|has)\b)[\w']+ ){1,4})(are|were|have)\b/g;
   while((m = re.exec(t))){ var fx = {are:'is', were:'was', have:'has'}[m[2]]; add('the number of ' + m[1] + m[2], 'the number of ' + m[1] + fx, '“The number of + N số nhiều” → động từ chia SỐ ÍT: ' + m[2] + ' → ' + fx + '.'); }
   // 5. The number of + danh từ số ít
-  re = /\b(?:the|a) number of ([a-z]+)\b/g;
-  while((m = re.exec(t))){ if(COUNT_N.test(m[1])){ var pl = IRR[m[1]] || m[1] + 's'; add('number of ' + m[1], 'number of ' + pl, '“The number of” + danh từ SỐ NHIỀU (thêm s).'); } }
+  re = /\b(?:the|a) number of ([a-z]+)(?: ([a-z]+))?/g;
+  while((m = re.exec(t))){
+    var w1 = m[1], w2 = m[2] || '', pre1 = COUNT_N.test(w2) && !COUNT_N.test(w1) ?w1 + ' ' : '', nn = pre1 ? w2 : w1;
+    if(COUNT_N.test(nn)){ var pl = IRR[nn] || nn + 's'; add('number of ' + pre1 + nn, 'number of ' + pre1 + pl, '“The number of” + danh từ SỐ NHIỀU (thêm s).'); }
+  }
   // 6. The graph show
   re = /\bthe (?:line |bar |pie )?(?:graph|chart|table|diagram|figure) (show|illustrate|compare|give|indicate|present|provide)\b/g;
   while((m = re.exec(t))){ add(m[0], m[0] + 's', 'Chủ ngữ số ít (the graph/chart/table) → động từ thêm s.'); }
@@ -131,8 +134,10 @@ function rules(t, raw){
   while((m = re.exec(t))){ add(m[0], m[1] + ' that of', 'Bội số: twice / three times / half + THAT OF (không dùng than).'); }
   // 11. Despite + mệnh đề / despite of
   if(/\bdespite of\b/.test(t)) add('despite of', 'despite / in spite of', 'Despite không đi với of (in spite of mới có of).');
-  re = /\bdespite (?:the |its |this |there )?[a-z']+(?: [a-z']+)? (was|were|is|are|fluctuated|rose|fell|increased|decreased|had|remained|stayed)\b/;
-  if((m = re.exec(t))) add(m[0], 'Despite + (some) + ADJ + N (vd: Despite some slight fluctuations, …) / hoặc Although + mệnh đề', 'Sau Despite dùng DANH TỪ / cụm danh từ, không dùng cả mệnh đề (S + V).');
+  var dm = /\bdespite\b([^,.;]*)/i.exec(String(raw || ''));
+  m = null;
+  if(dm && !/^\s*(?:(?:some|a|an|several|many) )?(?:[a-z]+ )?fluctuations?\b/i.test(dm[1]) && /\b(was|were|is|are|fluctuated|fluctuates|rose|fell|increased|decreased|declined|dropped|had|has|remained|stayed|changed)\b/i.test(dm[1])) m = ['despite' + dm[1].replace(/\s+$/, '').toLowerCase()];
+  if(m) add(m[0], 'Despite + (some) + ADJ + N (vd: Despite some slight fluctuations, …) / hoặc Although + mệnh đề', 'Sau Despite dùng DANH TỪ / cụm danh từ, không dùng cả mệnh đề (S + V).');
   // 12. After / Before + động từ không -ing
   re = /\b(after|before) (reach|reached|fall|fell|rise|rose|peak|peaked|increase|increased|drop|dropped|decline|declined|hit|grew|grow)\b/g;
   while((m = re.exec(t))){
@@ -146,6 +151,9 @@ function rules(t, raw){
   // 14. stood / peaked … thiếu at
   re = /\b(stood|stands|stand|peaked|peak|levelled off|bottomed out|remained stable|remained) (\$?\d[\d.%]*)/g;
   while((m = re.exec(t))){ add(m[0], m[1] + ' at ' + m[2], m[1] + ' + AT + số liệu.'); }
+  // 14b. tăng/giảm + % mà thiếu by
+  re = /\b(rose|fell|increased|decreased|declined|dropped|grew|climbed) (\d[\d.]*%)/g;
+  while((m = re.exec(t))){ add(m[0], m[1] + ' by ' + m[2], 'Tăng / giảm THÊM bao nhiêu → dùng BY: ' + m[1] + ' by ' + m[2] + '.'); }
   // 15. Ý kiến cá nhân
   if((m = /\b(i think|in my opinion|i believe|i feel)\b/.exec(t))) add(m[0], '(bỏ ý kiến cá nhân)', 'Task 1 chỉ mô tả số liệu, không đưa ý kiến cá nhân.');
   // 16. a rise of the number → in

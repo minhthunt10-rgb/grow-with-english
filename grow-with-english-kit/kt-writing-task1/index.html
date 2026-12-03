@@ -143,14 +143,14 @@ h3:first-child{margin-top:0}
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js?v=2"></script>
-<script src="cham.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="cham.js?v=3"></script>
 <script>
 /* Chia 9 phần thành 9 tab: mỗi lần chỉ hiện 1 phần, nộp riêng từng phần (lần nộp đầu của mỗi phần gửi cô). */
 var SHEET_URL = window.GWE_SHEET_URL || '';
 var UNIT = 'IELTS - Kiem tra Writing Task 1';
 var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCDEFGHIJK', KEY = 'gwe-kt-writing-task1';
-var TAB = ['Khung bài','Nghĩa cụm từ','Từ xu hướng','Giới từ','Phần trăm','Thì & lỗi sai','Viết lại câu','Nối câu','Bảng số liệu','Mở bài & Overview','Sửa câu sai'];
+var TAB = ['Mô tả biểu đồ','Dịch Việt → Anh','Từ xu hướng','Giới từ','Phần trăm','Thì & lỗi sai','Viết lại câu','Nối câu','Bảng số liệu','Mở bài & Overview','Sửa câu sai'];
 var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
 var START = [], c0 = 0; P.forEach(function(p){ START.push(c0); c0 += p.items.length; });
 var TOTAL = c0;
@@ -312,7 +312,7 @@ function submit(){
   if(firstTime) send(pi);
 }
 /* ---------- PDF bài làm ---------- */
-var ON = ['Phần 1, 3, 11 (khung bài)','Phần 8 (cụm từ)','Phần 2.1, 2.2','Phần 2.3, 2.4','Phần 5.1, 4.2','Phần 6','Phần 4.1, 10B','Phần 4.2, 4.3','Phần 4','Phần 3','Phần 6, 10'];
+var ON = ['Phần 3, 4, 7 (mô tả biểu đồ)','Phần 9 (dịch Việt → Anh)','Phần 2.1, 2.2','Phần 2.3, 2.4','Phần 5.1, 4.2','Phần 6','Phần 4.1, 10B','Phần 4.2, 4.3','Phần 4','Phần 3','Phần 6, 10'];
 function plain(s){ return String(s).replace(/[\[\]]/g, ''); }
 function ansText(it, a){
   if(a === undefined || a === null || a === '') return '(bỏ trống)';
