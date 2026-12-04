@@ -434,6 +434,13 @@ function allDone(){ return PARTS.every(partDone); }
 function stepDone(i){ var s = STEPS[i]; if(s.key === 'cards') return S.started; if(s.key === 'res') return !!S.first; return partDone(s); }
 function unlocked(i){ return i === 0 || S.started; }
 function partScore(p){ if(p.kind === 'speak' && speakOff()) return null; var g = 0; p.qs.forEach(function(q){ if(right(q)) g++; }); return [g, p.qs.length]; }
+var SPEAK_W = 0.05; /* phần nói chỉ chiếm 5% điểm tổng kết */
+function pctNow(){
+  var a = 0, b = 0, sa = 0, sb = 0;
+  PARTS.forEach(function(p){ var ps = partScore(p); if(!ps) return; if(p.kind === 'speak'){ sa += ps[0]; sb += ps[1]; } else { a += ps[0]; b += ps[1]; } });
+  if(!b && !sb) return 0; if(!sb) return Math.round(a / b * 100); if(!b) return Math.round(sa / sb * 100);
+  return Math.round((a / b * (1 - SPEAK_W) + sa / sb * SPEAK_W) * 100);
+}
 function scoreNow(){
   var sc = 0, max = 0, by = [], wrong = [];
   PARTS.forEach(function(p){
@@ -725,12 +732,12 @@ function resultHtml(){
     var left = PARTS.filter(function(p){ return !partDone(p); });
     return '<div class="qcard"><div class="done"><div class="em">🧭</div><h3 style="margin-top:6px">Còn ' + left.length + ' chặng chưa xong</h3><p class="lead">Em làm hết ' + PARTS.length + ' chặng thì điểm mới được tính và gửi cho cô: ' + left.map(function(p){ return p.key + '. ' + esc(p.name); }).join(', ') + '.</p></div>' + mapHtml() + '</div>';
   }
-  var sc = scoreNow(), h = '<div class="qcard done"><div class="em">🏆</div><h3 style="margin-top:6px">' + (nick() ? 'Chúc mừng ' + esc(nick()) + '! · ' : '') + 'Kết quả Bài ' + B + '</h3><p class="big" style="margin:8px 0">' + sc.score + '/' + sc.max + '</p>';
-  h += '<p class="msg">' + (S.review ? 'Lần ôn lại' : 'Lần làm chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first.score + '/' + S.first.max : '') + (speakOff() ? ' · (không chấm phần nói)' : '') + '</p>';
+  var sc = scoreNow(), h = '<div class="qcard done"><div class="em">🏆</div><h3 style="margin-top:6px">' + (nick() ? 'Chúc mừng ' + esc(nick()) + '! · ' : '') + 'Kết quả Bài ' + B + '</h3><p class="big" style="margin:8px 0">' + pctNow() + '%</p><p class="msg" style="margin-top:0">Đúng ' + sc.score + '/' + sc.max + ' câu' + (speakOff() ? '' : ' · phần nói chỉ tính ' + Math.round(SPEAK_W * 100) + '% điểm') + '</p>';
+  h += '<p class="msg">' + (S.review ? 'Lần ôn lại' : 'Lần làm chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + (S.first.pct != null ? S.first.pct + '% (' + S.first.score + '/' + S.first.max + ')' : S.first.score + '/' + S.first.max) : '') + (speakOff() ? ' · (không chấm phần nói)' : '') + '</p>';
   h += '<p class="msg' + (S.sent ? ' ok' : '') + '" id="sendMsg">' + (S.sent ? '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.' : (S.review ? '' : '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')) + '</p></div>';
   var sk = {};
   PARTS.forEach(function(p){ var ps = partScore(p); if(!ps) return; sk[p.skill] = sk[p.skill] || [0, 0]; sk[p.skill][0] += ps[0]; sk[p.skill][1] += ps[1]; });
-  h += '<div class="skills">' + Object.keys(sk).map(function(k){ return '<div class="skill"><b>' + sk[k][0] + '/' + sk[k][1] + '</b><span>' + k + '</span></div>'; }).join('') + '</div>';
+  h += '<div class="skills">' + Object.keys(sk).map(function(k){ var spk = PARTS.some(function(p){ return p.kind === 'speak' && p.skill === k; }) && PARTS.some(function(p){ return p.kind !== 'speak'; }); return '<div class="skill"><b>' + sk[k][0] + '/' + sk[k][1] + '</b><span>' + k + (spk ? ' (tính ' + Math.round(SPEAK_W * 100) + '%)' : '') + '</span></div>'; }).join('') + '</div>';
   if(sc.wrong.length){
     h += '<div class="warnbox">Các từ em cần ôn lại: <b>' + uniq(sc.wrong.map(function(w){ return w.root; })).map(esc).join(', ') + '</b></div><div class="review">';
     sc.wrong.forEach(function(w){ h += '<div><span class="qn">' + w.n + '</span> <b>' + esc(w.ans) + '</b>' + (w.ans !== w.root ? ' (' + esc(w.root) + ')' : '') + ' = ' + esc(w.mean) + ' <span class="hint">(em: ' + esc(w.got || '—') + ')</span></div>'; });
@@ -768,7 +775,7 @@ function hub(){
   LESSONS.forEach(function(ls, i){
     var b = i + 1, st = load(PFX + '-b' + b), n = ls.items.length; total += n;
     if(ls.u !== lastU){ lastU = ls.u; h += '<h3 class="unit-h">' + esc(UNITS[ls.u] || ('Unit ' + ls.u)) + '</h3>'; }
-    var done = st && st.first ? '<span class="ok">✓ Đã làm · ' + st.first.score + '/' + st.first.max + '</span>' : '';
+    var done = st && st.first ? '<span class="ok">✓ Đã làm · ' + (st.first.pct != null ? st.first.pct + '%' : st.first.score + '/' + st.first.max) + '</span>' : '';
     h += '<a class="mlink' + (n ? '' : ' soon') + '" href="?b=' + b + '"><span class="num">' + b + '</span><span class="t"><b>' + esc(ls.t) + '</b><span>' + esc(ls.sub) + (n ? ' · ' + n + ' từ' : ' · đang soạn') + '</span>' + done + '</span><span class="go">›</span></a>';
   });
   h += '</div><div class="card"><h2>Tra cứu kho từ</h2><p class="lead">' + total + ' từ và cụm từ trong kho. Gõ để tìm (tiếng Anh hoặc tiếng Việt).</p><input class="search" id="q" placeholder="VD: festival, dân tộc, worship…"><div class="tblwrap"><table class="tbl"><thead><tr><th>Từ</th><th>Loại</th><th>Nghĩa</th><th>Bài</th></tr></thead><tbody id="tb"></tbody></table></div></div>';
@@ -831,7 +838,7 @@ function start(){
   var mp = document.querySelector('.stations'); if(mp) window.scrollTo(0, $('main').offsetTop - 10);
 }
 function finish(){
-  var sc = scoreNow(); S.first = {score:sc.score, max:sc.max, wrong:sc.wrong, noSpeak:speakOff()}; save(); render();
+  var sc = scoreNow(); S.first = {score:sc.score, max:sc.max, pct:pctNow(), wrong:sc.wrong, noSpeak:speakOff()}; save(); render();
   if(!S.review && !S.sent) send();
 }
 function redo(){ S = fresh(S); save(); go(0); }
@@ -839,7 +846,7 @@ function send(){
   if(!SHEET_URL || !S.first) return;
   var inf = info();
   var payload = {type:'wordform', name:(inf.n || '').trim(), cls:(inf.c || '').trim(), unit:'Bộ flashcard Unit 4–5 · Lớp 8',
-    section:title() + (S.first.noSpeak ? ' (không chấm phần nói)' : ''), score:S.first.score, max:S.first.max, wrong:S.first.wrong};
+    section:title() + (S.first.pct != null ? ' · ' + S.first.pct + '%' : '') + (S.first.noSpeak ? ' (không chấm phần nói)' : ' (nói tính ' + Math.round(SPEAK_W * 100) + '%)'), score:S.first.score, max:S.first.max, wrong:S.first.wrong};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
     .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.'; } })
     .catch(function(){ var m = $('sendMsg'); if(m){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost sm" data-act="resend">Gửi lại</button>'; } });
