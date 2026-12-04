@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>
+<title>Đề thi thử chi tiết số 7 · Lớp 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+/* Layout: một cột hẹp như tờ bài tập; hàng nhóm bài và hàng bài con cuộn ngang; mỗi bài nộp một lần rồi khóa */
+:root{
+  --bg:#f7f6f0; --card:#ffffff; --ink:#22301c; --mute:#5d6957; --line:#e2e4d8;
+  --brand:#3f6e2a; --brand-ink:#ffffff; --hi:#fde5d3; --hi-line:#e8a274; --green:#5a923f; --orange:#e8742f;
+  --ok:#17703f; --ok-bg:#e3f1dc; --bad:#b0391a; --bad-bg:#fde8e3; --chip:#eef4e8;
+  --f-display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a11; --card:#1b2418; --ink:#e7eee2; --mute:#a3b09b; --line:#2e3a29;
+  --brand:#8cc56b; --brand-ink:#0f1f08; --hi:#3e2b1d; --hi-line:#a8643a; --green:#8cc56b; --orange:#f0965c;
+  --ok:#8fd99b; --ok-bg:#1b3a22; --bad:#ffa593; --bad-bg:#3d1f1a; --chip:#232f1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131a11; --card:#1b2418; --ink:#e7eee2; --mute:#a3b09b; --line:#2e3a29;
+  --brand:#8cc56b; --brand-ink:#0f1f08; --hi:#3e2b1d; --hi-line:#a8643a; --green:#8cc56b; --orange:#f0965c;
+  --ok:#8fd99b; --ok-bg:#1b3a22; --bad:#ffa593; --bad-bg:#3d1f1a; --chip:#232f1f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.banner{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px 18px}
+.brandrow{display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:10px;border-bottom:3px solid var(--orange);font:italic 700 15px/1.2 "Times New Roman",Georgia,serif}
+.brandrow img{width:40px;height:40px;object-fit:contain;border-radius:8px;flex:0 0 auto}
+.brandrow .gwe{color:var(--green)} .brandrow .msm{color:var(--orange);margin-left:auto;text-align:right}
+
+.banner h1{color:var(--brand);font:700 26px/1.2 var(--f-display);margin:4px 0 2px;text-wrap:balance}
+.banner p{margin:0;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.info{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.info label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.info input{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-width:0}
+.rule{grid-column:1/-1;margin:2px 0 0;color:var(--mute);font-size:13px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:560px){.info{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tab{flex:0 0 auto;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;min-width:112px}
+.tab b{display:block;font-size:13px}
+.tab span{font-size:12px;color:var(--mute)}
+.tab.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.tab.done span{color:var(--ok);font-weight:600}
+.tabs.sub .tab{min-width:96px;padding:6px 10px;border-radius:10px;background:var(--chip)}
+.tabs.sub .tab.on{background:var(--card)}
+.sechead h2{font:700 22px/1.2 var(--f-display);margin:0}
+.sechead p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.instr{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.tip{background:var(--hi);border:1px solid var(--hi-line);border-radius:12px;padding:10px 14px;font-size:14px;overflow-x:auto}
+.tip b{display:block;margin-bottom:2px}
+.theory p{margin:6px 0}
+.theory table{margin:6px 0;min-width:420px}
+.theory th,.theory td{border:1px solid var(--hi-line);padding:5px 8px;font-size:13px;vertical-align:top}
+.q{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.q:first-of-type{margin-top:0}
+.q.miss{border:1.5px solid var(--bad);border-radius:10px;padding:10px;background:var(--bad-bg)}
+.warn{color:var(--bad);font-weight:600;font-size:13px;margin-top:6px}
+.qn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--hi);font-weight:700;font-size:13px;margin-right:8px;padding:0 4px;color:var(--ink)}
+.qt{margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;text-align:left;min-width:0;max-width:100%}
+.opt b{color:var(--brand);margin-right:4px}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--chip)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);text-decoration:line-through}
+.opt:disabled{cursor:default}
+u{text-underline-offset:3px}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)} .fb.no{background:var(--bad-bg);color:var(--bad)} .fb.neu{background:var(--chip);color:var(--ink)}
+.fb div{color:var(--ink)} .fb strong{font-size:14px}
+.fb .vn{color:var(--mute);font-style:italic}
+.gl{margin-top:4px;padding-top:6px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:13px}
+.gl span{color:var(--mute)} .gl .c{color:var(--ok);font-weight:600}
+.passage{background:var(--chip);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.passage h3{font:700 16px var(--f-display);margin:0 0 4px}
+.passage p{margin:6px 0}
+.passage .pvi{color:var(--mute);font-style:italic;font-size:14px;border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+.blank{display:inline-block;min-width:44px;text-align:center;border-bottom:2px solid var(--brand);color:var(--brand);font-weight:700;margin:0 2px}
+.txt{font:inherit;width:100%;max-width:340px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea.txt{max-width:none;min-height:64px;resize:vertical}
+select.txt{max-width:260px}
+.txt:disabled{opacity:1;color:var(--ink)}
+.txt.right{border-color:var(--ok);background:var(--ok-bg)} .txt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{font:600 15px var(--f-body);background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.note{color:var(--mute);font-size:13px}
+.score{font:700 20px var(--f-display);color:var(--brand)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.scroll{overflow-x:auto}
+.sk{padding:10px 0;border-top:1px dashed var(--line)}
+.skh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.skh b{flex:1 1 90px}
+.pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.mid{background:var(--hi);color:var(--ink)} .pill.no{background:var(--bad-bg);color:var(--bad)}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.bar.ok i{background:var(--ok)} .bar.mid i{background:var(--hi-line)} .bar.no i{background:var(--bad)}
+.sum{background:var(--chip);border-radius:10px;padding:10px 12px;margin:10px 0 4px;font-size:14px}
+.sk p{margin:6px 0 0}
+.vrow.rev td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.vrow td{font-size:14px}
+.vsearch{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);margin:8px 0}
+textarea.rep{width:100%;min-height:200px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;z-index:20}
+</style>
+<link rel="stylesheet" href="../kho-giao-dien.css?v=1">
+
+<div class="wrap">
+  <header class="banner">
+    <div class="brandrow"><img src="../logo.png" alt="Logo Grow with English"><span class="gwe">Grow with English</span><span class="msm">Tiếng Anh Ms. Minh Thư</span></div>
+    <h1>Đề thi thử chi tiết số 7 · Lớp 12</h1>
+    <p>Ôn tập cuối HKI · Unit 3 – 4 – 5 · 40 câu, 6 phần. Nộp từng phần để xem đáp án, giải thích, nghĩa từng phương án và bản dịch.</p>
+  </header>
+
+  <section class="card info">
+    <label for="sName">Họ và tên học sinh *<input id="sName" placeholder="VD: Nguyễn Minh Anh" autocomplete="off"></label>
+    <label for="sClass">Lớp *<input id="sClass" placeholder="VD: 12A1" autocomplete="off"></label>
+    <p class="rule">Phải <b>làm đủ tất cả các câu</b> của bài thì mới bấm được <b>Nộp bài này</b>. Mỗi bài chỉ nộp được 1 lần và không sửa lại được. Điểm và nhận xét sẽ tự gửi về cô sau mỗi lần nộp.</p>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Nhóm bài"></nav>
+  <nav class="tabs sub" id="subtabs" aria-label="Các bài trong nhóm"></nav>
+  <main id="main" class="wrap" style="gap:14px"></main>
+</div>
+<div id="toast" hidden></div>
+
+<script src="../config.js"></script>
+<script>
+var DATA={"secs":[{"id":"d7-1","grp":"Đề 7","title":"Phần 1","sub":"Câu 1–6 · Tờ rơi","instr":"Đọc tờ rơi, chọn đáp án đúng cho mỗi chỗ trống.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":1,"p":"Câu 1 – chỗ trống (1):<br><i class=\"hint\">Gợi ý: Sau chỗ trống là \"it into compost\". Động từ nào đi với \"into\" nghĩa là \"biến thành\"?</i>","o":["turn","take","give","make"],"g":["biến (turn sth into)","lấy","cho","làm ra"],"a":0,"sk":"tv","tp":"Cụm động từ (câu 1)","ex":"turn sth into sth: biến cái gì thành cái gì → turn it into compost.","gi":0},{"t":"mcq","n":2,"p":"Câu 2 – chỗ trống (2):<br><i class=\"hint\">Gợi ý: Cuối câu có \"last year\". Mốc thời gian này đi với thì nào?</i>","o":["opens","has opened","is opening","opened"],"g":["mở (HTĐ)","đã mở (HTHT – không đi với last year)","đang mở (HTTD)","đã mở (QKĐ)"],"a":3,"sk":"np","tp":"Thì QKĐ (câu 2)","ex":"Trạng từ \"last year\" (mốc quá khứ đã kết thúc) → QKĐ: opened. HTHT không đi với \"last year\".","gi":0},{"t":"mcq","n":3,"p":"Câu 3 – chỗ trống (3):<br><i class=\"hint\">Gợi ý: \"Đăng ký trước\" trong tiếng Anh là \"register ___ advance\". Giới từ nào đi với \"advance\"?</i>","o":["on","in","at","by"],"g":["trên","(in advance) trước","tại","bởi"],"a":1,"sk":"tv","tp":"Cụm giới từ (câu 3)","ex":"Cụm giới từ cố định: in advance: trước, sớm.","gi":0},{"t":"mcq","n":4,"p":"Câu 4 – chỗ trống (4):<br><i class=\"hint\">Gợi ý: Chủ ngữ là \"kinds of waste\", trước chỗ trống là \"can\". Rác tự ủ hay được ủ?</i>","o":["compost","composting","be composted","have composted"],"g":["ủ phân (chủ động)","việc ủ phân","được ủ phân (bị động)","đã ủ (hoàn thành chủ động)"],"a":2,"sk":"np","tp":"Bị động với động từ khuyết thiếu (câu 4)","ex":"Rác \"được ủ\" thành phân → bị động với động từ khuyết thiếu: can + be + V3 → can be composted.","gi":0},{"t":"mcq","n":5,"p":"Câu 5 – chỗ trống (5):<br><i class=\"hint\">Gợi ý: Sau chỗ trống là cụm danh từ \"chemical fertilisers\". Dùng phân ủ \"thay vì\" phân hóa học – cụm nào đứng được trước danh từ?</i>","o":["instead","because of","in spite","instead of"],"g":["thay vào đó (không có tân ngữ)","vì (+ N)","(thiếu \"of\")","thay vì (+ N)"],"a":3,"sk":"tv","tp":"Giới từ (câu 5)","ex":"instead of + N: thay vì → instead of chemical fertilisers. \"instead\" đứng một mình không có tân ngữ; \"in spite\" thiếu \"of\".","gi":0},{"t":"mcq","n":6,"p":"Câu 6 – chỗ trống (6):<br><i class=\"hint\">Gợi ý: Vế sau là \"the sooner you will see results\". Vế đầu \"The … you start\" cần dạng nào của \"soon\"?</i>","o":["sooner","soon","soonest","more soon"],"g":["sớm hơn (the sooner)","sớm","sớm nhất","(sai: more soon)"],"a":0,"sk":"np","tp":"So sánh kép (câu 6)","ex":"So sánh kép: The sooner …, the sooner … (càng sớm … càng sớm …).","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"ttl\">TURN YOUR KITCHEN WASTE INTO GOLD – FREE COMPOSTING WORKSHOP</p>\n<p>A large part of household rubbish is food and garden waste. Instead of throwing it away, why not <span class=\"blank\">(1) ______</span> it into compost?</p>\n<p><b>Workshop details</b></p>\n<p>• Date: Sunday 10 November, 8–11 a.m., at Green House Community Centre, which <span class=\"blank\">(2) ______</span> last year.</p>\n<p>• The workshop is free, but places are limited, so please register <span class=\"blank\">(3) ______</span> advance.</p>\n<p><b>What you will learn</b></p>\n<p>• Which kinds of waste can <span class=\"blank\">(4) ______</span> and which cannot.</p>\n<p>• How to use compost to grow healthier vegetables <span class=\"blank\">(5) ______</span> chemical fertilisers.</p>\n<p>The <span class=\"blank\">(6) ______</span> you start, the sooner you will see results!</p>","vi":"BIẾN RÁC NHÀ BẾP THÀNH VÀNG – HỘI THẢO Ủ PHÂN MIỄN PHÍ. Một phần lớn rác sinh hoạt của các gia đình là rác thực phẩm và rác vườn. Thay vì vứt đi, sao không biến chúng thành phân ủ? Thông tin hội thảo: Chủ nhật 10 tháng 11, 8–11 giờ sáng, tại Trung tâm cộng đồng Green House, nơi mở cửa năm ngoái. Hội thảo miễn phí nhưng số chỗ có hạn, vì vậy hãy đăng ký trước. Bạn sẽ học được: Những loại rác nào có thể ủ phân và loại nào không. Cách dùng phân ủ để trồng rau khỏe hơn thay vì dùng phân bón hóa học. Bắt đầu càng sớm, bạn sẽ càng sớm thấy kết quả!","qs":[0,1,2,3,4,5]}]},{"id":"d7-2","grp":"Đề 7","title":"Phần 2","sub":"Câu 7–12 · Quảng cáo","instr":"Đọc quảng cáo, chọn đáp án đúng cho mỗi chỗ trống.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":7,"p":"Câu 7 – chỗ trống (7):<br><i class=\"hint\">Gợi ý: Sau chỗ trống là giới từ \"about\". Tính từ nào đi với \"about\"?</i>","o":["interested","capable","passionate","fond"],"g":["quan tâm (đi với in)","có khả năng (đi với of)","đam mê (passionate about)","thích (đi với of)"],"a":2,"sk":"np","tp":"Tính từ + giới từ (câu 7)","ex":"Tính từ + giới từ: passionate about: đam mê. interested in; capable of; fond of – không đi với \"about\".","gi":0},{"t":"mcq","n":8,"p":"Câu 8 – chỗ trống (8):<br><i class=\"hint\">Gợi ý: \"help students ___ their homework\". Giúp ai \"làm việc gì\" dùng giới từ nào?</i>","o":["for","with","on","about"],"g":["cho","với (help sb with sth)","trên","về"],"a":1,"sk":"np","tp":"Động từ + giới từ (câu 8)","ex":"help sb with sth: giúp ai việc gì → help students with their homework.","gi":0},{"t":"mcq","n":9,"p":"Câu 9 – chỗ trống (9):<br><i class=\"hint\">Gợi ý: Chủ ngữ \"Previous teaching experience\" + \"is not ___\". Kinh nghiệm tự \"yêu cầu\" hay \"được yêu cầu\"?</i>","o":["requirement","require","requiring","required"],"g":["yêu cầu (n)","yêu cầu (v nguyên mẫu)","đang yêu cầu","bắt buộc (be required)"],"a":3,"sk":"tv","tp":"Từ loại – bị động (câu 9)","ex":"Kinh nghiệm \"không bắt buộc\" → bị động/tính từ: be required: được yêu cầu, bắt buộc. Sau \"is not\" không dùng danh từ không có mạo từ (requirement) hay V nguyên mẫu.","gi":0},{"t":"mcq","n":10,"p":"Câu 10 – chỗ trống (10):<br><i class=\"hint\">Gợi ý: \"free training ___ teaching skills\". Đào tạo \"về\" lĩnh vực gì dùng giới từ nào?</i>","o":["in","at","to","by"],"g":["về (training in)","tại","tới","bởi"],"a":0,"sk":"np","tp":"Danh từ + giới từ (câu 10)","ex":"training in sth: đào tạo về lĩnh vực gì → training in teaching skills.","gi":0},{"t":"mcq","n":11,"p":"Câu 11 – chỗ trống (11):<br><i class=\"hint\">Gợi ý: Trước chỗ trống là \"Applicants\", sau chỗ trống là danh từ \"CVs\". CV là của ai – đại từ nào chỉ sở hữu?</i>","o":["who","which","whose","whom"],"g":["người mà","cái mà","(CV) của người đó – whose","người mà (tân ngữ)"],"a":2,"sk":"np","tp":"Đại từ quan hệ sở hữu (câu 11)","ex":"Sau chỗ trống là danh từ \"CVs\" (CV của ứng viên) → đại từ quan hệ sở hữu: whose + N.","gi":0},{"t":"mcq","n":12,"p":"Câu 12 – chỗ trống (12):<br><i class=\"hint\">Gợi ý: \"while you are still ___ university\". \"Đang học đại học\" dùng giới từ nào?</i>","o":["on","at","in","by"],"g":["trên","(be at university) đang học","trong","bởi"],"a":1,"sk":"tv","tp":"Cụm giới từ (câu 12)","ex":"Cụm cố định: be at university: đang học đại học.","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"ttl\">WANTED: PART-TIME ENGLISH TUTORS</p>\n<p class=\"para\">Bright Future English Centre is looking for university students to work as part-time tutors. Candidates must be good at English and <span class=\"blank\">(7) ______</span> about working with children. Tutors will help students aged 8 to 15 <span class=\"blank\">(8) ______</span> their homework and prepare for exams. Previous teaching experience is an advantage but is not <span class=\"blank\">(9) ______</span>. We offer flexible working hours, a friendly working environment and free training <span class=\"blank\">(10) ______</span> teaching skills. Applicants <span class=\"blank\">(11) ______</span> CVs are selected will be invited to a short interview and a teaching demo. Don't miss this chance to gain valuable work experience while you are still <span class=\"blank\">(12) ______</span> university!</p>","vi":"CẦN TUYỂN: GIA SƯ TIẾNG ANH BÁN THỜI GIAN. Trung tâm Anh ngữ Bright Future đang tìm sinh viên đại học làm gia sư bán thời gian. Ứng viên phải giỏi tiếng Anh và đam mê làm việc với trẻ em. Gia sư sẽ giúp học sinh từ 8 đến 15 tuổi làm bài tập về nhà và ôn thi. Có kinh nghiệm dạy học là một lợi thế nhưng không bắt buộc. Chúng tôi có giờ làm việc linh hoạt, môi trường làm việc thân thiện và đào tạo miễn phí về kỹ năng giảng dạy. Những ứng viên có CV được chọn sẽ được mời phỏng vấn ngắn và dạy thử. Đừng bỏ lỡ cơ hội tích lũy kinh nghiệm làm việc quý giá khi bạn vẫn còn đang học đại học!","qs":[0,1,2,3,4,5]}]},{"id":"d7-3","grp":"Đề 7","title":"Phần 3","sub":"Câu 13–17 · Sắp xếp câu","instr":"Chọn cách sắp xếp hợp lý nhất để tạo thành đoạn hội thoại, lá thư hoặc đoạn văn.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":13,"p":"a. Huy: Have you downloaded the new bus app yet?<br>b. Huy: Yes, very. It shows you exactly when the next bus will arrive.<br>c. Lan: Not yet. Is it useful?","o":["a – b – c","c – a – b","b – c – a","a – c – b"],"g":["","","",""],"a":3,"sk":"rd","tp":"câu 13","ex":"a (hỏi đã tải ứng dụng chưa) → c (chưa, hỏi có hữu ích không) → b (rất hữu ích, giải thích).","vi":"Huy: Cậu đã tải ứng dụng xe buýt mới chưa? – Lan: Chưa. Nó có hữu ích không? – Huy: Rất hữu ích. Nó cho cậu biết chính xác khi nào chuyến xe buýt tiếp theo đến."},{"t":"mcq","n":14,"p":"a. Kim: I'm going to university in Ho Chi Minh City next year. Where should I live?<br>b. Tuan: You could stay in a dormitory. It's cheap and close to the campus.<br>c. Kim: But I've heard that dormitories can be crowded and noisy.<br>d. Tuan: That's true. Then you might rent a small room with a friend.<br>e. Kim: Good idea. That way, we can share the rent.","o":["a – b – c – d – e","a – d – c – b – e","b – a – c – d – e","a – b – d – c – e"],"g":["","","",""],"a":0,"sk":"rd","tp":"câu 14","ex":"a (hỏi nên sống ở đâu) → b (gợi ý ký túc xá) → c (phản đối: đông, ồn) → d (gợi ý khác: thuê phòng chung) → e (đồng ý, chia tiền thuê).","vi":"Kim: Năm sau mình học đại học ở TP Hồ Chí Minh. Mình nên ở đâu nhỉ? – Tuấn: Cậu có thể ở ký túc xá. Vừa rẻ vừa gần trường. – Kim: Nhưng mình nghe nói ký túc xá có thể đông và ồn. – Tuấn: Đúng vậy. Thế thì cậu có thể thuê một phòng nhỏ với bạn. – Kim: Ý hay đấy. Như vậy bọn mình có thể chia tiền thuê nhà."},{"t":"mcq","n":15,"p":"Dear Sir or Madam,<br>a. I am writing to complain about the poor condition of the streetlights on Tran Phu Street.<br>b. As a result, it is very dangerous for people walking home at night.<br>c. For the past two months, more than half of them have not been working.<br>d. I would be grateful if you could repair them as soon as possible.<br>e. In fact, two cyclists were injured there last week.<br>Yours faithfully,<br>Nguyen Hoa","o":["a – b – c – e – d","c – a – b – e – d","a – c – b – e – d","a – c – e – b – d"],"g":["","","",""],"a":2,"sk":"rd","tp":"câu 15","ex":"a (mục đích: phàn nàn về đèn đường) → c (chi tiết: hơn nửa số đèn hỏng) → b (As a result: hậu quả, nguy hiểm) → e (In fact: dẫn chứng tai nạn) → d (đề nghị sửa).","vi":"Kính gửi Quý cơ quan, Tôi viết thư này để phàn nàn về tình trạng tồi tệ của đèn đường trên phố Trần Phú. Trong hai tháng qua, hơn một nửa số đèn không hoạt động. Vì vậy, người đi bộ về nhà vào ban đêm rất nguy hiểm. Thực tế, tuần trước đã có hai người đi xe đạp bị thương ở đó. Tôi rất biết ơn nếu Quý cơ quan có thể sửa chúng càng sớm càng tốt. Trân trọng, Nguyễn Hòa."},{"t":"mcq","n":16,"p":"a. For one thing, it teaches them how to manage their time and money.<br>b. More and more teenagers are taking part-time jobs while they are still at school.<br>c. However, if they work too many hours, their studies may suffer.<br>d. For another, it gives them useful experience for their future careers.<br>e. Therefore, parents should make sure that their children find the right balance.","o":["b – d – a – c – e","b – a – d – c – e","a – d – b – c – e","b – a – c – d – e"],"g":["","","",""],"a":1,"sk":"rd","tp":"câu 16","ex":"b (câu chủ đề) → a (For one thing: lợi ích 1) → d (For another: lợi ích 2) → c (However: mặt trái) → e (Therefore: kết luận).","vi":"Ngày càng nhiều thanh thiếu niên làm thêm bán thời gian khi vẫn còn đi học. Thứ nhất, việc này dạy các em cách quản lý thời gian và tiền bạc. Thứ hai, nó cho các em kinh nghiệm hữu ích cho nghề nghiệp sau này. Tuy nhiên, nếu làm quá nhiều giờ, việc học của các em có thể bị ảnh hưởng. Vì vậy, cha mẹ nên đảm bảo con mình tìm được sự cân bằng hợp lý."},{"t":"mcq","n":17,"p":"a. Secondly, eat less meat, because producing meat uses a lot of water and land.<br>b. Small changes in our daily lives can help reduce our carbon footprint.<br>c. Firstly, walk, cycle or use public transport instead of driving.<br>d. If everyone made these changes, we could slow down climate change.<br>e. Lastly, buy fewer new clothes and choose second-hand items when possible.","o":["b – a – c – e – d","c – b – a – e – d","b – c – e – a – d","b – c – a – e – d"],"g":["","","",""],"a":3,"sk":"rd","tp":"câu 17","ex":"b (câu chủ đề) → c (Firstly) → a (Secondly) → e (Lastly) → d (kết luận: nếu ai cũng thay đổi).","vi":"Những thay đổi nhỏ trong cuộc sống hằng ngày có thể giúp giảm dấu chân các-bon của chúng ta. Thứ nhất, hãy đi bộ, đạp xe hoặc dùng phương tiện công cộng thay vì lái xe. Thứ hai, ăn ít thịt hơn, vì sản xuất thịt tốn nhiều nước và đất. Cuối cùng, mua ít quần áo mới hơn và chọn đồ cũ khi có thể. Nếu ai cũng thực hiện những thay đổi này, chúng ta có thể làm chậm biến đổi khí hậu."}],"groups":[]},{"id":"d7-4","grp":"Đề 7","title":"Phần 4","sub":"Câu 18–22 · Điền câu","instr":"Đọc bài, chọn câu/cụm phù hợp nhất cho mỗi chỗ trống.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":18,"p":"Câu 18 – chỗ trống (18):<br><i class=\"hint\">Gợi ý: Câu sau nói xe máy là nguồn gây ô nhiễm không khí lớn. Câu (18) cần nêu lý do vì sao xe máy gây ô nhiễm.</i>","o":["Most of them run on petrol and produce harmful exhaust fumes","Riding a motorbike, the air becomes much cleaner","Although motorbikes are cheap to buy","Few people in Viet Nam know how to ride a motorbike"],"g":["Phần lớn chạy bằng xăng và thải khí độc hại","Lái xe máy, không khí sạch hơn nhiều (sai chủ ngữ)","Mặc dù xe máy rẻ (chỉ là mệnh đề phụ)","Ít người Việt Nam biết đi xe máy (trái ý)"],"a":0,"sk":"rd","tp":"câu 18","ex":"Câu sau \"they are a major source of air pollution\" → (18) giải thích: phần lớn xe chạy xăng và thải khí độc. B sai chủ ngữ cụm phân từ (the air không lái xe); C chỉ là mệnh đề phụ; D trái ý câu trước.","gi":0},{"t":"mcq","n":19,"p":"Câu 19 – chỗ trống (19):<br><i class=\"hint\">Gợi ý: Chỗ trống đứng sau dấu phẩy, ngay sau \"electric motorbikes\". Từ nối nào đứng được sau dấu phẩy, và sau nó có cần thêm chủ ngữ nữa không?</i>","o":["which they produce no exhaust fumes while running","which produce no exhaust fumes while running","that produce no exhaust fumes while running","produce no exhaust fumes while running"],"g":["(thừa chủ ngữ they)","loại xe không thải khí khi chạy","(sai: that sau dấu phẩy)","(thiếu đại từ quan hệ)"],"a":1,"sk":"rd","tp":"câu 19","ex":"Sau dấu phẩy, MĐQH không xác định thay cho \"electric motorbikes\" → which produce … A thừa chủ ngữ \"they\"; C: that không đứng sau dấu phẩy; D thiếu đại từ quan hệ.","gi":0},{"t":"mcq","n":20,"p":"Câu 20 – chỗ trống (20):<br><i class=\"hint\">Gợi ý: Câu trước nói xe điện \"not perfect\", câu sau có \"Many riders also worry …\". Câu (20) phải nêu một nhược điểm – nhược điểm nào liên quan đến pin?</i>","o":["They are much more powerful than petrol motorbikes","Having been charged overnight, the price is lower","Their batteries are expensive to replace and need to be recycled carefully","Because of their batteries are expensive"],"g":["Chúng mạnh hơn xe xăng nhiều (là ưu điểm – trái ý)","Được sạc qua đêm, giá rẻ hơn (sai chủ ngữ)","Pin của chúng thay rất đắt và cần được tái chế cẩn thận","(sai: because of + mệnh đề)"],"a":2,"sk":"rd","tp":"câu 20","ex":"Câu trước \"not perfect\" và câu sau \"also worry … the battery\" → (20) nêu nhược điểm thứ nhất: pin đắt, phải tái chế cẩn thận. A là ưu điểm (trái ý); B sai chủ ngữ cụm phân từ; D sai cấu trúc (because of + mệnh đề).","gi":0},{"t":"mcq","n":21,"p":"Câu 21 – chỗ trống (21):<br><i class=\"hint\">Gợi ý: Câu trước nói điện sạc xe thường đến từ nhà máy nhiệt điện than. Điều đó ảnh hưởng thế nào đến lợi ích môi trường của xe điện?</i>","o":["Coal is the cleanest source of energy in the world","Charging at night, the coal is burnt more slowly","Despite the electricity comes from coal","This means that their environmental benefits are smaller than many people think"],"g":["Than là nguồn năng lượng sạch nhất thế giới (sai)","Sạc ban đêm, than cháy chậm hơn (sai chủ ngữ)","(sai: despite + mệnh đề)","Điều này có nghĩa là lợi ích môi trường của chúng nhỏ hơn nhiều người nghĩ"],"a":3,"sk":"rd","tp":"câu 21","ex":"Câu trước: điện sạc xe đến từ nhiệt điện than → (21) rút ra hệ quả: lợi ích môi trường nhỏ hơn nhiều người nghĩ. A sai sự thật; B sai chủ ngữ; C sai cấu trúc (despite + mệnh đề).","gi":0},{"t":"mcq","n":22,"p":"Câu 22 – chỗ trống (22):<br><i class=\"hint\">Gợi ý: Sau chỗ trống là dấu phẩy và \"they will become a truly green choice\". Vế trước cần từ nối nào để nêu điều kiện?</i>","o":["As long as more electricity comes from clean sources like solar and wind","More electricity comes from clean sources like solar and wind","Coming more electricity from clean sources like solar and wind","Despite more electricity coming from clean sources like solar and wind"],"g":["Miễn là ngày càng nhiều điện đến từ nguồn sạch như mặt trời và gió","Nhiều điện hơn đến từ nguồn sạch (thiếu liên từ)","(sai cấu trúc)","Mặc dù nhiều điện đến từ nguồn sạch (sai nghĩa)"],"a":0,"sk":"rd","tp":"câu 22","ex":"Trước dấu phẩy + mệnh đề chính tương lai \"they will become …\" → cần mệnh đề điều kiện: As long as + S + V (miễn là). B thiếu liên từ; C sai cấu trúc; D sai nghĩa (mặc dù).","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"para\">Motorbikes are the most popular means of transport in Viet Nam, with tens of millions of them on the roads. <span class=\"blank\">(18) ______</span>. In big cities such as Ha Noi and Ho Chi Minh City, they are a major source of air pollution.</p>\n<p class=\"para\">To tackle this problem, more and more people are switching to electric motorbikes, <span class=\"blank\">(19) ______</span>. They are also quiet, cheap to run and easy to charge at home.</p>\n<p class=\"para\">However, electric motorbikes are not perfect. <span class=\"blank\">(20) ______</span>. Many riders also worry that the battery will run out in the middle of a long journey.</p>\n<p class=\"para\">In addition, the electricity used to charge them often comes from coal power plants. <span class=\"blank\">(21) ______</span>.</p>\n<p class=\"para\">Experts say that electric motorbikes are a step in the right direction. <span class=\"blank\">(22) ______</span>, they will become a truly green choice for Vietnamese cities.</p>","vi":"Xe máy là phương tiện giao thông phổ biến nhất ở Việt Nam, với hàng chục triệu chiếc trên đường. Phần lớn chạy bằng xăng và thải ra khí thải độc hại. Ở các thành phố lớn như Hà Nội và TP Hồ Chí Minh, xe máy là nguồn gây ô nhiễm không khí lớn. Để giải quyết vấn đề này, ngày càng nhiều người chuyển sang xe máy điện, loại xe không thải khí khi chạy. Chúng cũng êm, chi phí sử dụng rẻ và dễ sạc ở nhà. Tuy nhiên, xe máy điện không hoàn hảo. Pin của chúng thay rất đắt và cần được tái chế cẩn thận. Nhiều người đi xe cũng lo pin sẽ hết giữa chặng đường dài. Ngoài ra, điện dùng để sạc xe thường đến từ các nhà máy nhiệt điện than. Điều này có nghĩa là lợi ích môi trường của chúng nhỏ hơn nhiều người nghĩ. Các chuyên gia cho rằng xe máy điện là một bước đi đúng hướng. Miễn là ngày càng nhiều điện đến từ nguồn sạch như năng lượng mặt trời và gió, chúng sẽ trở thành lựa chọn thực sự xanh cho các thành phố Việt Nam.","qs":[0,1,2,3,4]}]},{"id":"d7-5","grp":"Đề 7","title":"Phần 5","sub":"Câu 23–30 · Đọc hiểu","instr":"Đọc bài và trả lời câu hỏi.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":23,"p":"Which of the following could be the best title for the passage?","o":["How to Cook Pho at Home","Street Vendors: A Hard Life in a Lively City","The History of Ha Noi","Why Tourists Avoid Ha Noi"],"g":["Cách nấu phở ở nhà","Người bán hàng rong: cuộc sống vất vả giữa thành phố sôi động","Lịch sử Hà Nội","Vì sao du khách tránh Hà Nội"],"a":1,"sk":"rd","tp":"câu 23","ex":"Bài nói về cuộc sống vất vả của người bán hàng rong (đoạn 1–3) và vai trò của họ trong thành phố sôi động (đoạn 4–5) → B. A, C, D không phải nội dung chính.","gi":0},{"t":"mcq","n":24,"p":"The word <b><u>memorable</u></b> in paragraph 1 is closest in meaning to _______.","o":["unforgettable","boring","dangerous","expensive"],"g":["khó quên","nhàm chán","nguy hiểm","đắt đỏ"],"a":0,"sk":"tv","tp":"câu 24","ex":"memorable: đáng nhớ = unforgettable: khó quên. B trái nghĩa; C, D không hợp nghĩa.","gi":0},{"t":"mcq","n":25,"p":"According to paragraph 2, why do many women choose street selling?","o":["They enjoy working outdoors.","It is very well paid.","They have university degrees.","It needs little money to start."],"g":["Họ thích làm việc ngoài trời.","Nghề này lương rất cao.","Họ có bằng đại học.","Nghề này cần ít vốn để bắt đầu."],"a":3,"sk":"rd","tp":"câu 25","ex":"\"they choose street selling because it requires little money to start\" → D. B trái (income is low); C trái (without the qualifications); A không được nhắc.","gi":0},{"t":"mcq","n":26,"p":"The word <b><u>unstable</u></b> in paragraph 2 is OPPOSITE in meaning to _______.","o":["uncertain","changing","steady","low"],"g":["không chắc chắn","thay đổi","ổn định, đều đặn","thấp"],"a":2,"sk":"rd","tp":"câu 26","ex":"unstable: không ổn định, bấp bênh ≠ steady: đều đặn, ổn định. A, B gần nghĩa; D không phải nghĩa đối lập.","gi":0},{"t":"mcq","n":27,"p":"The word <b><u>they</u></b> in paragraph 3 refers to _______.","o":["vendors","city officials","pedestrians","goods"],"g":["người bán hàng rong","cán bộ thành phố","người đi bộ","hàng hóa"],"a":1,"sk":"rd","tp":"câu 27","ex":"\"Some city officials argue that vendors make the streets crowded and untidy, and they want to move them into official markets\" → they = city officials (họ muốn chuyển người bán hàng – \"them\" – vào chợ).","gi":0},{"t":"mcq","n":28,"p":"Which of the following is NOT mentioned in paragraph 4 as a role of street vendors?","o":["providing jobs for tourists","providing cheap food and goods","making the city more lively","attracting tourists"],"g":["tạo việc làm cho du khách","cung cấp đồ ăn, hàng hóa rẻ","làm thành phố sôi động hơn","thu hút du khách"],"a":0,"sk":"rd","tp":"câu 28","ex":"Đoạn 4 nêu: cung cấp đồ ăn, hàng hóa rẻ (B), làm thành phố sôi động (C), thu hút du khách (D). Không nói tạo việc làm cho du khách.","gi":0},{"t":"mcq","n":29,"p":"Which of the following is TRUE according to the passage?","o":["Most street vendors are men from the city.","Street vendors work only in the afternoon.","Everyone agrees that vendors should be moved into markets.","Vendors can be fined for blocking pedestrians."],"g":["Phần lớn người bán hàng rong là đàn ông ở thành phố.","Người bán hàng rong chỉ làm buổi chiều.","Mọi người đều đồng ý nên chuyển người bán hàng vào chợ.","Người bán hàng có thể bị phạt vì cản trở người đi bộ."],"a":3,"sk":"rd","tp":"câu 29","ex":"\"they can be fined by the authorities for blocking pedestrians\" → D. A trái (women from rural areas); B trái (before dawn … late at night); C trái (Others, however, believe …).","gi":0},{"t":"mcq","n":30,"p":"Which of the following best paraphrases the underlined sentence in paragraph 5?","o":["The city must lose its character in order to become orderly.","Special areas would make the city more crowded.","These solutions could help the city remain tidy and still keep its special identity.","The city's character is not important at all."],"g":["Thành phố phải mất bản sắc để trở nên trật tự.","Khu vực riêng sẽ làm thành phố đông đúc hơn.","Những giải pháp này giúp thành phố gọn gàng mà vẫn giữ được bản sắc riêng.","Bản sắc thành phố hoàn toàn không quan trọng."],"a":2,"sk":"rd","tp":"câu 30","ex":"stay orderly = remain tidy; while keeping its unique character = still keep its special identity → C. A trái nghĩa; B, D sai.","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"para\">Walk along any street in Ha Noi and you will see street vendors selling everything from fresh fruit to bowls of hot pho. For many visitors, these vendors are one of the most <b><u>memorable</u></b> parts of the city. For the vendors themselves, however, street selling is not a romantic image but a hard way to earn a living.</p>\n<p class=\"para\">Most street vendors are women who have moved from rural areas to the city in search of work. Without the qualifications needed for office jobs, they choose street selling because it requires little money to start. Many of them get up before dawn to buy goods at wholesale markets and work until late at night. Their income is low and often <b><u>unstable</u></b>, as it depends on the weather and the number of customers.</p>\n<p class=\"para\">Street vendors also face other difficulties. Because they often sell their goods on pavements, they can be fined by the authorities for blocking pedestrians. Some city officials argue that vendors make the streets crowded and untidy, and <b><u>they</u></b> want to move them into official markets. Others, however, believe that street vendors are an important part of the city's culture and should be allowed to continue their work.</p>\n<p class=\"para\">In fact, street vendors play a useful role in urban life. They provide cheap food and goods for students, workers and low-income families. They also make the city more lively and attract tourists, who enjoy taking photos of the colourful baskets carried on shoulder poles.</p>\n<p class=\"para\">Finding a balance between keeping streets tidy and protecting vendors' livelihoods is not easy. Some experts suggest that cities could set up special areas where vendors can sell their goods legally at certain times of the day. <b><u>Such solutions would allow the city to stay orderly while keeping its unique character.</u></b></p>","vi":"Đi dọc bất kỳ con phố nào ở Hà Nội, bạn sẽ thấy những người bán hàng rong bán đủ thứ, từ trái cây tươi đến những bát phở nóng hổi. Với nhiều du khách, những người bán hàng này là một trong những điều đáng nhớ nhất của thành phố. Tuy nhiên, với chính người bán hàng, bán rong không phải là một hình ảnh lãng mạn mà là một cách mưu sinh vất vả. Phần lớn người bán hàng rong là phụ nữ từ nông thôn lên thành phố tìm việc. Không có bằng cấp để làm văn phòng, họ chọn bán rong vì cần ít vốn để bắt đầu. Nhiều người dậy từ trước bình minh để lấy hàng ở chợ đầu mối và làm đến khuya. Thu nhập của họ thấp và thường bấp bênh vì phụ thuộc vào thời tiết và lượng khách. Người bán hàng rong còn gặp những khó khăn khác. Vì thường bán hàng trên vỉa hè, họ có thể bị chính quyền phạt vì cản trở người đi bộ. Một số cán bộ thành phố cho rằng người bán hàng rong làm đường phố đông đúc, lộn xộn và họ muốn chuyển những người này vào chợ chính thức. Tuy nhiên, những người khác tin rằng người bán hàng rong là một phần quan trọng của văn hóa thành phố và nên được tiếp tục công việc. Thực tế, người bán hàng rong có vai trò hữu ích trong đời sống đô thị. Họ cung cấp đồ ăn và hàng hóa giá rẻ cho học sinh, công nhân và các gia đình thu nhập thấp. Họ cũng làm thành phố sôi động hơn và thu hút du khách, những người thích chụp ảnh những chiếc thúng đầy màu sắc trên đòn gánh. Tìm sự cân bằng giữa giữ đường phố gọn gàng và bảo vệ sinh kế của người bán hàng không dễ. Một số chuyên gia đề xuất các thành phố có thể lập khu vực riêng nơi người bán hàng được bán hợp pháp vào những giờ nhất định trong ngày. Những giải pháp như vậy sẽ giúp thành phố trật tự mà vẫn giữ được nét đặc trưng riêng.","qs":[0,1,2,3,4,5,6,7]}]},{"id":"d7-6","grp":"Đề 7","title":"Phần 6","sub":"Câu 31–40 · Đọc hiểu","instr":"Đọc bài và trả lời câu hỏi.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":31,"p":"Where in paragraph 1 does the following sentence best fit?<br><b><i>Over the past decade, however, it has quickly become part of our everyday lives.</i></b>","o":["[I]","[II]","[III]","[IV]"],"g":["","","",""],"a":1,"sk":"rd","tp":"câu 31","ex":"\"however\" đối lập với câu trước \"AI is no longer something found only in science fiction\" (không còn chỉ là khoa học viễn tưởng → nay đã thành một phần cuộc sống), và câu sau \"Today, it helps doctors …\" đưa ví dụ → câu chèn ở vị trí [II].","gi":0},{"t":"mcq","n":32,"p":"The word <b><u>repetitive</u></b> in paragraph 2 is closest in meaning to _______.","o":["creative","difficult","done again and again","well-paid"],"g":["sáng tạo","khó","được làm đi làm lại","lương cao"],"a":2,"sk":"tv","tp":"câu 32","ex":"repetitive: lặp đi lặp lại = done again and again. A trái nghĩa; B, D không hợp nghĩa.","gi":0},{"t":"mcq","n":33,"p":"According to paragraph 2, which jobs are most at risk?","o":["jobs that consist mainly of repetitive, rule-based tasks","jobs that need a lot of creativity","jobs in hospitals","jobs done by young people"],"g":["công việc chủ yếu gồm nhiệm vụ lặp lại, theo quy tắc","công việc cần nhiều sáng tạo","công việc ở bệnh viện","công việc của người trẻ"],"a":0,"sk":"rd","tp":"câu 33","ex":"\"AI is very good at tasks that are repetitive and follow clear rules … Jobs that consist mainly of such tasks are most at risk.\" → A. B, C trái đoạn 3; D không được nhắc.","gi":0},{"t":"mcq","n":34,"p":"The word <b><u>them</u></b> in paragraph 3 refers to _______.","o":["machines","experts","human emotions","these jobs"],"g":["máy móc","chuyên gia","cảm xúc con người","những công việc này"],"a":3,"sk":"rd","tp":"câu 34","ex":"\"AI will change these jobs rather than replace them\" → them = these jobs (công việc của y tá, giáo viên, nhân viên xã hội, nhà thiết kế).","gi":0},{"t":"mcq","n":35,"p":"Which of the following best paraphrases the underlined sentence in paragraph 3?","o":["Teachers will soon be replaced by AI that marks tests.","AI could save teachers time on marking so that they can help each student more.","Students should use AI to do their tests.","Teachers spend too much time supporting individual students."],"g":["Giáo viên sắp bị thay bằng AI chấm bài.","AI có thể giúp giáo viên tiết kiệm thời gian chấm bài để hỗ trợ từng học sinh nhiều hơn.","Học sinh nên dùng AI làm bài kiểm tra.","Giáo viên dành quá nhiều thời gian hỗ trợ từng học sinh."],"a":1,"sk":"rd","tp":"câu 35","ex":"use AI to mark simple tests = AI could save teachers time on marking; more time to support individual students = help each student more → B. A trái ý đoạn 3; C, D sai.","gi":0},{"t":"mcq","n":36,"p":"Which of the following is NOT mentioned in paragraph 4 as a new job?","o":["web designers","IT technicians","bank managers","data analysts"],"g":["nhà thiết kế web","kỹ thuật viên CNTT","giám đốc ngân hàng","chuyên viên phân tích dữ liệu"],"a":2,"sk":"rd","tp":"câu 36","ex":"Đoạn 4 nêu: nhà thiết kế web (A), kỹ thuật viên CNTT (B), chuyên viên phân tích dữ liệu (D). Không nhắc giám đốc ngân hàng.","gi":0},{"t":"mcq","n":37,"p":"Which of the following is TRUE according to the passage?","o":["AI is better than humans at understanding emotions.","Banks have stopped using chatbots.","Computers caused all office jobs to disappear.","Some banks use chatbots instead of some of their customer service staff."],"g":["AI hiểu cảm xúc giỏi hơn con người.","Ngân hàng đã ngừng dùng chatbot.","Máy tính làm mọi việc văn phòng biến mất.","Một số ngân hàng dùng chatbot thay cho một phần nhân viên chăm sóc khách hàng."],"a":3,"sk":"rd","tp":"câu 37","ex":"\"some banks have already replaced part of their customer service staff with chatbots\" → D. A trái đoạn 3; B trái; C trái đoạn 4 (some jobs did disappear, many new ones were created).","gi":0},{"t":"mcq","n":38,"p":"The word <b><u>complement</u></b> in paragraph 5 is closest in meaning to _______.","o":["go well with","compete with","replace","ignore"],"g":["kết hợp tốt với","cạnh tranh với","thay thế","phớt lờ"],"a":0,"sk":"tv","tp":"câu 38","ex":"complement: bổ sung, kết hợp tốt với = go well with. B trái nghĩa (rather than compete with it); C, D sai.","gi":0},{"t":"mcq","n":39,"p":"Which of the following can be inferred from paragraph 5?","o":["Young people do not need to learn about AI.","Lifelong learning will be essential for future workers.","Communication skills will become less important.","The jobs of tomorrow will be exactly the same as today's."],"g":["Người trẻ không cần học về AI.","Học tập suốt đời sẽ thiết yếu với người lao động tương lai.","Kỹ năng giao tiếp sẽ kém quan trọng hơn.","Công việc ngày mai sẽ giống hệt hôm nay."],"a":1,"sk":"rd","tp":"câu 39","ex":"\"Above all, workers will need to keep learning throughout their lives\" → học tập suốt đời là thiết yếu. A, C, D trái đoạn 5.","gi":0},{"t":"mcq","n":40,"p":"Which of the following best summarises the passage?","o":["AI will soon replace all human workers.","AI is still only found in science fiction.","AI will replace some routine jobs and change others, so workers need new skills and lifelong learning.","History shows that technology never creates new jobs."],"g":["AI sẽ sớm thay thế mọi người lao động.","AI vẫn chỉ có trong khoa học viễn tưởng.","AI sẽ thay thế một số việc lặp lại và làm thay đổi các việc khác, nên người lao động cần kỹ năng mới và học tập suốt đời.","Lịch sử cho thấy công nghệ không bao giờ tạo ra việc làm mới."],"a":2,"sk":"rd","tp":"câu 40","ex":"C bao quát: đoạn 2 (việc lặp lại dễ bị thay thế), đoạn 3 (nhiều nghề chỉ thay đổi), đoạn 4 (AI tạo việc mới), đoạn 5 (cần kỹ năng mới, học suốt đời). A, B, D sai.","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"ttl\">Will Artificial Intelligence Take Our Jobs?</p>\n<p class=\"para\">[I] Artificial intelligence (AI) is no longer something found only in science fiction. [II] Today, it helps doctors read medical scans, answers customers' questions online and even writes simple reports. [III] As AI becomes more powerful, many workers are asking the same worrying question: will a machine take my job? [IV]</p>\n<p class=\"para\">The answer is not simple. Experts agree that AI is very good at tasks that are <b><u>repetitive</u></b> and follow clear rules, such as data entry, checking documents or sorting products in a warehouse. Jobs that consist mainly of such tasks are most at risk. For example, some banks have already replaced part of their customer service staff with chatbots that can work 24 hours a day without a break.</p>\n<p class=\"para\">On the other hand, AI is far less capable when it comes to creativity, complex decision-making and understanding human emotions. Nurses, teachers, social workers and designers rely on skills that machines find difficult to copy. Many experts therefore believe that AI will change these jobs rather than replace <b><u>them</u></b>. <b><u>A teacher, for instance, might use AI to mark simple tests, which gives him or her more time to support individual students.</u></b></p>\n<p class=\"para\">History also offers some comfort. When computers became common in offices, people feared mass unemployment. Although some jobs did disappear, many new ones were created, such as web designers and IT technicians. In the same way, AI is already creating new jobs, from data analysts to specialists who train and check AI systems.</p>\n<p class=\"para\">To prepare for this future, young people need to develop skills that <b><u>complement</u></b> technology rather than compete with it. Learning how to use AI tools effectively will be important, but so will skills such as communication, teamwork and critical thinking. Above all, workers will need to keep learning throughout their lives, because the jobs of tomorrow may look very different from those of today.</p>","vi":"TRÍ TUỆ NHÂN TẠO CÓ LẤY MẤT VIỆC LÀM CỦA CHÚNG TA? Trí tuệ nhân tạo (AI) không còn là thứ chỉ có trong khoa học viễn tưởng. Tuy nhiên, trong khoảng mười năm qua, nó đã nhanh chóng trở thành một phần cuộc sống hằng ngày. Ngày nay, AI giúp bác sĩ đọc phim chụp y khoa, trả lời câu hỏi của khách hàng trên mạng và thậm chí viết những báo cáo đơn giản. Khi AI ngày càng mạnh, nhiều người lao động cùng đặt ra một câu hỏi đáng lo: liệu máy móc có lấy mất việc của tôi? Câu trả lời không đơn giản. Các chuyên gia đồng ý rằng AI rất giỏi những việc lặp đi lặp lại và theo quy tắc rõ ràng, như nhập dữ liệu, kiểm tra giấy tờ hay phân loại hàng trong kho. Những công việc chủ yếu gồm các nhiệm vụ như vậy có nguy cơ cao nhất. Chẳng hạn, một số ngân hàng đã thay một phần nhân viên chăm sóc khách hàng bằng chatbot có thể làm việc 24 giờ một ngày không nghỉ. Mặt khác, AI kém hơn nhiều khi cần sáng tạo, ra quyết định phức tạp và thấu hiểu cảm xúc con người. Y tá, giáo viên, nhân viên công tác xã hội và nhà thiết kế dựa vào những kỹ năng mà máy móc khó bắt chước. Vì vậy, nhiều chuyên gia tin rằng AI sẽ thay đổi những công việc này chứ không thay thế chúng. Ví dụ, một giáo viên có thể dùng AI chấm các bài kiểm tra đơn giản, nhờ đó có thêm thời gian hỗ trợ từng học sinh. Lịch sử cũng mang lại phần nào yên tâm. Khi máy tính trở nên phổ biến ở văn phòng, người ta lo sợ thất nghiệp hàng loạt. Dù một số việc làm đã biến mất, nhiều công việc mới được tạo ra như thiết kế web và kỹ thuật viên CNTT. Tương tự, AI đã và đang tạo ra việc làm mới, từ chuyên viên phân tích dữ liệu đến chuyên gia huấn luyện và kiểm tra hệ thống AI. Để chuẩn bị cho tương lai này, người trẻ cần phát triển những kỹ năng bổ trợ cho công nghệ chứ không cạnh tranh với nó. Học cách dùng công cụ AI hiệu quả sẽ quan trọng, nhưng các kỹ năng như giao tiếp, làm việc nhóm và tư duy phản biện cũng vậy. Trên hết, người lao động sẽ cần học tập suốt đời, vì công việc của ngày mai có thể rất khác công việc hôm nay.","qs":[0,1,2,3,4,5,6,7,8,9]}]}],"vocab":{"words":[],"phrases":[]},"tips":{"pa":"","gt":"","tv":"Ôn lại bảng từ vựng Unit 3–4–5 trong đề (họ từ, cụm từ cố định, từ đồng nghĩa trong bài đọc).","np":"Ôn mệnh đề quan hệ và rút gọn, bị động, thì HTHT với since/for, giới từ + V-ing, cấu trúc song song.","rd":"Đọc câu trước và câu sau chỗ trống; với câu hỏi đọc hiểu, gạch chân từ khóa rồi tìm đúng đoạn trong bài.","wr":""}};
+var SHEET_URL = window.GWE_SHEET_URL || ''; // link nằm trong config.js (dùng chung mọi trang)
+var UNIT = 'Lớp 12 - Đề thi thử chi tiết số 7 (Unit 3-4-5)';
+var SECTIONS = DATA.secs, VOCAB = DATA.vocab;
+var SKILLS = {
+ pa:{n:'Phát âm',tip:'Luyện lại quy tắc phát âm và trọng âm, nghe mẫu từng từ.'},
+ tv:{n:'Từ vựng',tip:'Học lại bảng từ vựng, đặt câu với mỗi từ cần ôn.'},
+ np:{n:'Ngữ pháp',tip:'Xem lại công thức sai khiến (have/get), làm thêm bài cùng dạng.'},
+ gt:{n:'Giao tiếp',tip:'Đọc lại mẫu hội thoại.'},
+ rd:{n:'Đọc hiểu',tip:'Xác định loại từ cần điền, đọc cả câu trước khi chọn.'},
+ wr:{n:'Viết',tip:'Chú ý từ nối và thứ tự ý khi sắp xếp đoạn văn.'},
+ ls:{n:'Nghe',tip:'Đọc câu hỏi trước khi nghe.'}
+};
+if(DATA.tips) for(var tk in DATA.tips) SKILLS[tk].tip=DATA.tips[tk];
+var SK_ORDER = ['pa','tv','np','gt','rd','wr','ls'];
+var LEAD = {ex1:'Chọn từ có phần gạch chân phát âm khác với ba từ còn lại.', ex2:'Chọn từ có trọng âm chính khác với ba từ còn lại.', ex5:'Sắp xếp các câu sau thành đoạn văn hợp lý:'};
+var HAS_VOCAB = VOCAB.words.length+VOCAB.phrases.length>0;
+var HOME = HAS_VOCAB?'ref':SECTIONS[0].id;
+var S = {cur:HOME, ans:{}, done:{}, score:{}, warn:{}};
+var $ = function(id){return document.getElementById(id)};
+var L = ['A','B','C','D'];
+function key(s,i){return s+'-'+i}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(t){return String(t).replace(/<[^>]+>/g,'')}
+function secById(id){return SECTIONS.filter(function(s){return s.id===id})[0]}
+function norm(t){return String(t||'').toLowerCase().replace(/\s+/g,' ').trim()}
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2600)}
+function scored(sec){return sec.qs.filter(function(q){return q.t!=='trans'})}
+function secLabel(s){return s.grp+' - '+s.title}
+
+var GROUPS = [];
+SECTIONS.forEach(function(s){ if(GROUPS.indexOf(s.grp)<0) GROUPS.push(s.grp) });
+
+function answered(sec,i){
+  var q=sec.qs[i], a=S.ans[key(sec.id,i)];
+  if(q.t==='mcq') return a!==undefined;
+  return norm(a)!=='';
+}
+function missingList(sec){var m=[];sec.qs.forEach(function(q,i){ if(!answered(sec,i)) m.push(i) });return m}
+function isRight(sec,i){
+  var q=sec.qs[i], a=S.ans[key(sec.id,i)];
+  if(q.t==='mcq') return a===q.a || (q.alt||[]).indexOf(a)>=0;
+  if(q.t==='fill'||q.t==='sel') return norm(a)===norm(q.a)||(q.alts||[]).some(function(x){return norm(a)===norm(x)});
+  return false;
+}
+
+/* ---------- Nhận xét theo kỹ năng ---------- */
+function stats(ids){
+  var st={};
+  SECTIONS.forEach(function(s){
+    if(!S.done[s.id]||(ids&&ids.indexOf(s.id)<0)) return;
+    s.qs.forEach(function(q,i){
+      if(q.t==='trans') return;
+      var o=st[q.sk]=st[q.sk]||{got:0,max:0,miss:[]};
+      o.max++;
+      if(isRight(s,i)) o.got++; else if(q.tp && o.miss.indexOf(q.tp)<0) o.miss.push(q.tp);
+    });
+  });
+  return st;
+}
+function lvl(p){return p>=80?['Tốt','ok']:(p>=50?['Khá, cần ôn thêm','mid']:['Cần cải thiện','no'])}
+function pct(o){return Math.round(o.got/o.max*100)}
+function clip(a,n){return a.length>n? a.slice(0,n).join('; ')+'; … (+'+(a.length-n)+')' : a.join('; ')}
+function commentText(st){
+  var good=[],weak=[],lines=[];
+  SK_ORDER.forEach(function(k){ if(!st[k]) return; var p=pct(st[k]);
+    if(p>=80) good.push(SKILLS[k].n); else { weak.push(SKILLS[k].n); lines.push(SKILLS[k].n+' ('+p+'%): cần ôn '+clip(st[k].miss,6)+'.'); } });
+  var t='';
+  if(good.length) t+='Làm tốt: '+good.join(', ')+'. ';
+  if(weak.length) t+='Cần cải thiện: '+weak.join(', ')+'. '+lines.join(' ');
+  else if(good.length) t+='Chưa có phần nào cần ôn lại.';
+  return t.trim();
+}
+function feedbackHTML(st){
+  var h='', any=false;
+  SK_ORDER.forEach(function(k){
+    if(!st[k]) return; any=true;
+    var o=st[k], p=pct(o), l=lvl(p);
+    h+='<div class="sk"><div class="skh"><b>'+SKILLS[k].n+'</b><span class="pill '+l[1]+'">'+l[0]+'</span><span>'+o.got+'/'+o.max+'</span></div><div class="bar '+l[1]+'"><i style="width:'+p+'%"></i></div>';
+    if(o.miss.length) h+='<p class="note"><b>Cần ôn:</b> '+esc(clip(o.miss,8))+'. '+esc(SKILLS[k].tip)+'</p>';
+    h+='</div>';
+  });
+  if(!any) return '<p class="note">Nộp một bài để xem nhận xét.</p>';
+  return '<div class="sum">'+esc(commentText(st))+'</div>'+h;
+}
+
+/* ---------- Gửi kết quả ---------- */
+function payload(latestId){
+  var secs=[],tot=0,max=0;
+  SECTIONS.forEach(function(s){ if(S.done[s.id]&&!s.selfcheck){var m=scored(s).length;secs.push({id:s.id,title:secLabel(s),score:S.score[s.id],max:m});tot+=S.score[s.id];max+=m} });
+  var st=stats(), sk=[]; SK_ORDER.forEach(function(k){ if(st[k]) sk.push({k:k,n:SKILLS[k].n,got:st[k].got,max:st[k].max}) });
+  var lt=latestId?secById(latestId):null;
+  return {ts:new Date().toISOString(),name:$('sName').value.trim(),cls:$('sClass').value.trim(),unit:UNIT,latest:(lt&&!lt.selfcheck)?latestId:null,sections:secs,total:tot,max:max,pct:max?Math.round(tot/max*100):0,skills:sk,comment:commentText(st)};
+}
+function sendResult(latestId,manual){
+  if(!SHEET_URL){ if(manual) toast('Bản xem thử chưa gắn Google Sheet. Em dùng Sao chép kết quả nhé.'); return }
+  try{
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload(latestId))})
+      .then(function(){toast('🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')},function(){toast('Chưa gửi được. Em bấm Sao chép kết quả rồi gửi Zalo nhé.')});
+  }catch(e){toast('Chưa gửi được. Em bấm Sao chép kết quả rồi gửi Zalo nhé.')}
+}
+
+/* ---------- Giao diện ---------- */
+function groupOf(id){ if(id==='ref')return 'Bảng từ vựng'; if(id==='sum')return 'Tổng kết'; return secById(id).grp }
+function renderTabs(){
+  var cg=groupOf(S.cur), h='';
+  if(HAS_VOCAB) h+='<button class="tab'+(cg==='Bảng từ vựng'?' on':'')+'" data-act="tab" data-id="ref"><b>Bảng từ vựng</b><span>'+VOCAB.words.length+' từ · '+VOCAB.phrases.length+' cụm</span></button>';
+  GROUPS.forEach(function(g){
+    var ss=SECTIONS.filter(function(s){return s.grp===g}), d=ss.filter(function(s){return S.done[s.id]}).length;
+    h+='<button class="tab'+(cg===g?' on':'')+(d===ss.length?' done':'')+'" data-act="grp" data-g="'+esc(g)+'"><b>'+esc(g)+'</b><span>'+d+'/'+ss.length+' bài đã nộp</span></button>';
+  });
+  h+='<button class="tab'+(cg==='Tổng kết'?' on':'')+'" data-act="tab" data-id="sum"><b>★ Tổng kết</b><span>Điểm và nhận xét</span></button>';
+  $('tabs').innerHTML=h;
+  var sh='';
+  if(GROUPS.indexOf(cg)>=0){
+    SECTIONS.filter(function(s){return s.grp===cg}).forEach(function(s){
+      var d=S.done[s.id], sc=S.score[s.id], n=scored(s).length;
+      sh+='<button class="tab'+(S.cur===s.id?' on':'')+(d?' done':'')+'" data-act="tab" data-id="'+s.id+'"><b>'+esc(s.title)+'</b><span>'+(d?(s.selfcheck?'✓ Đã xem':'✓ '+sc+'/'+n):('đã làm '+(s.qs.length-missingList(s).length)+'/'+s.qs.length))+'</span></button>';
+    });
+  }
+  $('subtabs').innerHTML=sh; $('subtabs').hidden=!sh;
+}
+
+function groupHTML(sec,g,done){
+  var h='<div class="passage">'+(g.title?'<h3>'+esc(g.title)+'</h3>':'')+g.html;
+  if(done && g.vi) h+='<div class="pvi"><b>Dịch bài đọc:</b> '+esc(g.vi)+'</div>';
+  return h+'</div>';
+}
+
+function qHTML(sec,q,i){
+  var k=key(sec.id,i), done=S.done[sec.id], h='';
+  if(q.gi!==undefined){ var g=sec.groups[q.gi]; if(g.qs[0]===i) h+=groupHTML(sec,g,done); }
+  var ok=done&&isRight(sec,i), wn=!done&&(S.warn[sec.id]||[]).indexOf(i)>=0;
+  h+='<div class="q'+(wn?' miss':'')+'" data-qi="'+i+'" data-sid="'+sec.id+'"><p class="qt"><span class="qn">'+q.n+'</span>';
+  if(q.t==='mcq'){
+    var lead=LEAD[sec.id]||'';
+    h+=(lead&&!q.p?lead:(lead?lead+'<br>':'')+(q.p||'Chọn đáp án đúng:'))+'</p><div class="opts">';
+    q.o.forEach(function(o,oi){
+      var c='opt';
+      if(done){ if(oi===q.a||(q.alt||[]).indexOf(oi)>=0) c+=' right'; else if(S.ans[k]===oi) c+=' wrong'; }
+      else if(S.ans[k]===oi) c+=' sel';
+      h+='<button class="'+c+'" data-act="pick" data-s="'+sec.id+'" data-q="'+i+'" data-o="'+oi+'"'+(done?' disabled':'')+'><b>'+L[oi]+'.</b>'+o+'</button>';
+    });
+    h+='</div>';
+  } else if(q.t==='fill'){
+    h+=q.p+'</p><input class="txt'+(done?(ok?' right':' wrong'):'')+'" id="in-'+k+'" data-k="'+k+'" value="'+esc(S.ans[k]||'')+'" placeholder="'+esc(q.ph||'Nhập dạng đúng của động từ')+'" autocomplete="off" autocapitalize="off"'+(done?' disabled':'')+'>';
+  } else if(q.t==='sel'){
+    h+=q.p+'</p><select class="txt'+(done?(ok?' right':' wrong'):'')+'" id="in-'+k+'" data-k="'+k+'"'+(done?' disabled':'')+'><option value="">— chọn từ —</option>';
+    q.bank.forEach(function(w){h+='<option value="'+esc(w)+'"'+(S.ans[k]===w?' selected':'')+'>'+esc(w)+'</option>'});
+    h+='</select>';
+  } else {
+    h+=q.p+'</p><textarea class="txt" id="in-'+k+'" data-k="'+k+'" placeholder="'+esc(q.ph||'Em viết bản dịch của mình')+'" '+(done?'disabled':'')+'>'+esc(S.ans[k]||'')+'</textarea>';
+  }
+  if(wn) h+='<div class="warn">Câu này chưa trả lời. Em cần làm đủ mọi câu mới nộp được.</div>';
+  if(done){
+    if(q.t==='trans'){
+      h+='<div class="fb neu"><div><b>Đáp án mẫu (em tự đối chiếu):</b> '+esc(q.model)+'</div>'+(q.ex?'<div><b>Giải thích:</b> '+q.ex+'</div>':'')+'</div>';
+    } else {
+      var mine, right;
+      if(q.t==='mcq'){ mine=S.ans[k]===undefined?'(bỏ trống)':L[S.ans[k]]+'. '+plain(q.o[S.ans[k]]); right=L[q.a]+'. '+plain(q.o[q.a]); }
+      else { mine=S.ans[k]?S.ans[k]:'(bỏ trống)'; right=q.a; }
+      h+='<div class="fb '+(ok?'ok':'no')+'"><strong>'+(ok?'✓ Đúng':'✗ Chưa đúng')+'</strong>';
+      if(!ok) h+='<div>Em chọn/viết: <i>'+esc(mine)+'</i></div><div>Đáp án: <b>'+esc(right)+'</b></div>';
+      if(q.ex) h+='<div><b>Giải thích:</b> '+q.ex+'</div>';
+      if(q.vi) h+='<div class="vn"><b>Dịch câu:</b> '+esc(q.vi)+'</div>';
+      if(q.t==='mcq' && q.g.some(function(x){return x})){
+        h+='<div class="gl">';
+        q.o.forEach(function(o,oi){ var cor=(oi===q.a); h+='<div'+(cor?' class="c"':'')+'><b>'+L[oi]+'.</b> '+o+(q.g[oi]?' <span>— '+esc(q.g[oi])+'</span>':'')+'</div>' });
+        h+='</div>';
+      }
+      h+='</div>';
+    }
+  }
+  return h+'</div>';
+}
+
+function renderSection(sec){
+  var done=S.done[sec.id], n=scored(sec).length;
+  var h='<section class="card sechead"><h2>'+esc(sec.grp)+' · '+esc(sec.title)+'</h2><p>'+esc(sec.sub)+' · '+sec.qs.length+' câu'+(sec.selfcheck?' · tự đối chiếu, không tính điểm':'')+'</p><div class="instr">'+esc(sec.instr)+'</div></section>';
+  if(sec.tip) h+='<div class="tip"><b>Kiến thức trọng tâm</b>'+sec.tip+'</div>';
+  h+='<section class="card">';
+  sec.qs.forEach(function(q,i){h+=qHTML(sec,q,i)});
+  h+='<div class="actions">';
+  if(done) h+= sec.selfcheck ? '<span class="score">Đã xem đáp án mẫu</span>' : '<span class="score">'+S.score[sec.id]+'/'+n+' điểm · đã nộp</span>';
+  else h+='<button class="btn" data-act="submit" data-s="'+sec.id+'">'+(sec.selfcheck?'Xem đáp án mẫu':'Nộp bài này')+'</button><span class="note" id="cnt">Đã làm '+(sec.qs.length-missingList(sec).length)+'/'+sec.qs.length+' câu. '+(sec.selfcheck?'Em viết hết các câu trước rồi mới xem đáp án mẫu.':'Phải làm đủ mọi câu mới nộp được. Nộp xong không sửa lại được.')+'</span>';
+  h+='</div>';
+  if(done && !sec.selfcheck) h+='<div style="margin-top:12px"><b>Nhận xét bài này</b>'+feedbackHTML(stats([sec.id]))+'</div>';
+  h+='</section>';
+  return h;
+}
+
+function revSet(){
+  var r=[]; SECTIONS.forEach(function(s){ if(!S.done[s.id]) return; s.qs.forEach(function(q,i){ if(q.sk==='tv' && q.tp && !isRight(s,i)) r.push(norm(q.tp)) }) });
+  return r;
+}
+function renderRef(){
+  var rev=revSet();
+  function isRev(w){w=norm(w);return rev.some(function(t){return t===w||t.indexOf(w)===0||w.indexOf(t)===0})}
+  var h='<section class="card sechead"><h2>Bảng từ vựng</h2><p>'+VOCAB.words.length+' từ và '+VOCAB.phrases.length+' cụm từ của bài. Từ có thanh đỏ là từ em đã làm sai trong các bài đã nộp.</p><input id="vq" class="vsearch" placeholder="Tìm từ hoặc nghĩa…" autocomplete="off"></section>';
+  h+='<section class="card"><div class="scroll"><table id="vt"><thead><tr><th>Từ vựng</th><th>Loại</th><th>Phiên âm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody>';
+  VOCAB.words.forEach(function(w){ h+='<tr class="vrow'+(isRev(w[0])?' rev':'')+'"><td><b>'+esc(w[0])+'</b></td><td>'+esc(w[1])+'</td><td>'+esc(w[2])+'</td><td>'+esc(w[3])+'</td><td><i>'+esc(w[4])+'</i></td></tr>' });
+  VOCAB.phrases.forEach(function(w){ h+='<tr class="vrow'+(isRev(w[0])?' rev':'')+'"><td><b>'+esc(w[0])+'</b></td><td>cụm</td><td></td><td>'+esc(w[1])+'</td><td><i>'+esc(w[2])+'</i></td></tr>' });
+  return h+'</tbody></table></div></section>';
+}
+
+function report(){
+  var p=payload(null), t=UNIT+'\nHọc sinh: '+(p.name||'(chưa nhập tên)')+' | Lớp: '+(p.cls||'(chưa nhập lớp)')+'\n';
+  SECTIONS.forEach(function(s){
+    if(s.selfcheck) return;
+    if(S.done[s.id]){ var wrong=[];s.qs.forEach(function(q,i){if(!isRight(s,i))wrong.push(i+1)});
+      t+='\n'+secLabel(s)+': '+S.score[s.id]+'/'+scored(s).length+(wrong.length?' - Sai câu: '+wrong.join(', '):' - Đúng hết'); }
+    else t+='\n'+secLabel(s)+': chưa nộp';
+  });
+  t+='\n\nTỔNG: '+p.total+'/'+p.max+' ('+p.pct+'%)\nNHẬN XÉT: '+p.comment;
+  return t;
+}
+function renderSummary(){
+  var p=payload(null), rows='';
+  SECTIONS.forEach(function(s){
+    if(s.selfcheck) return; var d=S.done[s.id];
+    rows+='<tr><td>'+esc(secLabel(s))+'</td><td>'+(d?S.score[s.id]+'/'+scored(s).length:'—')+'</td><td>'+(d?'Đã nộp':'Chưa nộp')+'</td></tr>';
+  });
+  var h='<section class="card sechead"><h2>Tổng kết</h2><p>Điểm từng bài và nhận xét theo kỹ năng của các bài đã nộp.</p></section>';
+  h+='<section class="card"><div class="scroll"><table><thead><tr><th>Bài</th><th>Điểm</th><th>Trạng thái</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="score" style="margin:10px 0 0">Tổng: '+p.total+'/'+p.max+(p.max?' ('+p.pct+'%)':'')+'</p></section>';
+  h+='<section class="card"><b>Điểm và nhận xét theo kỹ năng</b>'+feedbackHTML(stats())+'</section>';
+  h+='<section class="card"><b>Gửi kết quả cho giáo viên</b><p class="note" style="margin:4px 0 8px">'+(SHEET_URL?'Kết quả đã tự gửi về bảng tính của cô sau mỗi lần nộp. Bấm Gửi lại nếu mạng bị lỗi.':'Bản xem thử chưa gắn Google Sheet. Bấm Sao chép rồi dán vào Zalo gửi cô.')+'</p><textarea class="rep" id="rep" readonly>'+esc(report())+'</textarea><div class="actions"><button class="btn" data-act="send">Gửi kết quả cho cô</button><button class="btn ghost" data-act="copy">Sao chép kết quả</button><button class="btn ghost" data-act="reset">Làm lại từ đầu</button></div></section>';
+  return h;
+}
+
+function render(){
+  renderTabs();
+  $('main').innerHTML = S.cur==='ref' ? renderRef() : (S.cur==='sum' ? renderSummary() : renderSection(secById(S.cur)));
+}
+
+function submitSec(id){
+  var sec=secById(id);
+  if(!sec.selfcheck && (!$('sName').value.trim()||!$('sClass').value.trim())){toast('Em nhập Họ tên và Lớp trước khi nộp nhé.');$('sName').focus();return}
+  var miss=missingList(sec);
+  if(miss.length){
+    S.warn[id]=miss; render();
+    var f=document.querySelector('.q.miss'); if(f&&f.scrollIntoView) f.scrollIntoView({behavior:'smooth',block:'center'});
+    toast('Còn '+miss.length+' câu chưa làm: câu '+miss.slice(0,8).map(function(x){return x+1}).join(', ')+(miss.length>8?'…':'')+'. Em làm đủ rồi mới nộp nhé.');
+    return;
+  }
+  S.warn[id]=[];
+  var sc=0; sec.qs.forEach(function(q,i){ if(q.t!=='trans' && isRight(sec,i)) sc++ });
+  S.done[id]=true; S.score[id]=sc; render(); window.scrollTo({top:0,behavior:'smooth'});
+  if(sec.selfcheck){toast('Đây là đáp án mẫu, em tự đối chiếu bài của mình.');return}
+  toast('Đã nộp: '+sc+'/'+scored(sec).length+' câu đúng.');
+  sendResult(id,false);
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  var a=b.dataset.act, s=b.dataset.s, q=b.dataset.q, k=s?key(s,q):'';
+  if(a==='tab'){S.cur=b.dataset.id;render();window.scrollTo({top:0})}
+  else if(a==='grp'){
+    var ss=SECTIONS.filter(function(x){return x.grp===b.dataset.g});
+    var nx=ss.filter(function(x){return !S.done[x.id]})[0]||ss[0];
+    S.cur=nx.id;render();window.scrollTo({top:0});
+  }
+  else if(a==='pick'){ if(S.done[s])return; S.ans[k]=+b.dataset.o; S.warn[s]=(S.warn[s]||[]).filter(function(x){return x!==+q}); render() }
+  else if(a==='submit') submitSec(s);
+  else if(a==='send') sendResult(null,true);
+  else if(a==='copy'){
+    var ta=$('rep'); ta.select();
+    try{navigator.clipboard.writeText(ta.value).then(function(){toast('Đã sao chép kết quả.')},function(){toast('Đã chọn sẵn văn bản, hãy sao chép thủ công.')})}
+    catch(x){toast('Đã chọn sẵn văn bản, hãy sao chép thủ công.')}
+  }
+  else if(a==='reset'){S={cur:HOME,ans:{},done:{},score:{},warn:{}};render();window.scrollTo({top:0})}
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.k){
+    S.ans[t.dataset.k]=t.value;
+    var box=t.closest('.q');
+    if(box&&box.dataset.sid){
+      var sid=box.dataset.sid, qi=+box.dataset.qi;
+      if(norm(t.value)!==''){ S.warn[sid]=(S.warn[sid]||[]).filter(function(x){return x!==qi}); box.classList.remove('miss'); var w=box.querySelector('.warn'); if(w) w.remove(); }
+      var c=$('cnt'), sc=secById(sid); if(c&&sc) c.textContent='Đã làm '+(sc.qs.length-missingList(sc).length)+'/'+sc.qs.length+' câu. '+(sc.selfcheck?'Em viết hết các câu trước rồi mới xem đáp án mẫu.':'Phải làm đủ mọi câu mới nộp được. Nộp xong không sửa lại được.');
+    }
+  }
+  if(t.id==='vq'){
+    var v=norm(t.value); var rs=document.querySelectorAll('#vt tbody tr');
+    for(var i=0;i<rs.length;i++) rs[i].hidden = v && norm(rs[i].textContent).indexOf(v)<0;
+  }
+});
+render();
+</script>
+
+</body></html>
