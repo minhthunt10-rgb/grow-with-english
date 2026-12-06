@@ -118,7 +118,7 @@ h3:first-child{margin-top:0}
 .rp .pq{border-bottom:1px dashed #e2e4d8;padding:5px 0;page-break-inside:avoid;break-inside:avoid}
 .rp .pq p{margin:1px 0}.rp .ok{color:#17703f}.rp .no{color:#b0391a}.rp .er{color:#b0391a;font-size:12px}.rp .mu{color:#5d6957;font-size:12px}
 .rp .gvnx{border:1.5px solid #e8742f;border-radius:8px;padding:8px 12px;margin-top:12px;min-height:90px}
-@media print{body>*{display:none!important}#pdfBox{display:block!important;position:static}}
+@media print{body>*{display:none!important}#pdfBox{display:block!important;position:static}#pdfBox .rp{width:auto;padding:0}}
 </style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
 </head>
 <body><div class="wrap">
@@ -138,7 +138,7 @@ h3:first-child{margin-top:0}
 </section>
 
 <section class="card" id="main"></section>
-<section class="card pdfcard"><h3>📄 Xuất PDF bài làm</h3><p class="lead" id="pdfInfo" style="margin:0;flex:1 1 300px"></p><button class="btn" data-act="pdf">Tải PDF bài làm</button><span class="msg" id="pdfMsg"></span></section>
+<section class="card pdfcard"><h3>📄 Xuất PDF bài làm</h3><p class="lead" id="pdfInfo" style="margin:0;flex:1 1 300px"></p><button class="btn" data-act="pdf">Tải PDF bài làm</button><button class="btn ghost" data-act="print">In / Lưu PDF</button><span class="msg" id="pdfMsg"></span></section>
 <div id="pdfBox"></div>
 </div>
 
@@ -356,13 +356,6 @@ function reportHtml(){
   h += '<div class="gvnx"><b>Nhận xét của giáo viên:</b></div></div>';
   return h;
 }
-function loadLib(cb){
-  if(window.html2pdf) return cb(true);
-  var s = document.createElement('script');
-  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-  s.onload = function(){ cb(!!window.html2pdf); }; s.onerror = function(){ cb(false); };
-  document.head.appendChild(s);
-}
 function splitPages(rp){
   var MAXH = 940, kids = [].slice.call(rp.children), box = $('pdfBox'), pages = [], cur = [], used = 0;
   var hs = kids.map(function(k, i){ var nx = kids[i + 1]; return nx ? nx.offsetTop - k.offsetTop : rp.offsetHeight - 24 - k.offsetTop; });
@@ -379,22 +372,46 @@ function splitPages(rp){
   box.innerHTML = '';
   return pages.map(function(list){ var d = document.createElement('div'); d.className = 'rp'; list.forEach(function(k){ d.appendChild(k); }); box.appendChild(d); return d; });
 }
+function loadJs(src, ok){ var s = document.createElement('script'); s.src = src; s.onload = function(){ ok(true); }; s.onerror = function(){ ok(false); }; document.head.appendChild(s); }
+function loadLib(cb){
+  if(window.html2canvas && window.jspdf) return cb(true);
+  loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', function(a){
+    if(!a) return cb(false);
+    loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', function(b){ cb(b && !!window.html2canvas && !!window.jspdf); });
+  });
+}
+var IOS = /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function printPdf(){
+  var msg = $('pdfMsg');
+  if(!summary().cnt){ msg.className = 'msg warn'; msg.textContent = 'Em chưa nộp phần nào.'; return; }
+  $('pdfBox').innerHTML = reportHtml(); window.print();
+}
 function makePdf(){
   var msg = $('pdfMsg');
   if(!summary().cnt){ msg.className = 'msg warn'; msg.textContent = 'Em chưa nộp phần nào.'; return; }
   if(!$('sName').value.trim()){ msg.className = 'msg warn'; msg.textContent = 'Em nhập họ tên ở trên trước nhé.'; $('sName').focus(); return; }
   $('pdfBox').innerHTML = reportHtml();
   msg.className = 'msg'; msg.textContent = 'Đang tạo file PDF…';
+  var fname = 'Bai lam Writing Task 1 - ' + $('sName').value.trim().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w ]/g, '') + '.pdf';
+  function fail(){ msg.className = 'msg warn'; msg.innerHTML = 'Chưa tạo được file. Em bấm <b>In / Lưu PDF</b> bên cạnh nhé.'; }
   loadLib(function(ok){
-    var el = $('pdfBox').firstChild;
-    var fname = 'Bai lam Writing Task 1 - ' + $('sName').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w ]/g, '') + '.pdf';
-    if(!ok){ msg.textContent = 'Không tải được công cụ PDF – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); return; }
-    /* Chia bài làm thành từng trang A4 rồi vẽ riêng từng trang: iPad/iPhone không vẽ được 1 ảnh quá dài (ra trang trắng). */
-    var els = splitPages(el);
-    var w = html2pdf().set({margin:[8, 6, 10, 6], filename:fname, image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, scrollX:0, scrollY:0},
-      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:[]}}).from(els[0]).toPdf();
-    els.slice(1).forEach(function(pg){ w = w.get('pdf').then(function(pdf){ pdf.addPage(); }).from(pg).toContainer().toCanvas().toPdf(); });
-    w.save().then(function(){ msg.className = 'msg ok'; msg.textContent = '✓ Đã tải file ' + fname; }, function(){ msg.className = 'msg warn'; msg.textContent = 'Tạo PDF lỗi – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); });
+    if(!ok) return fail();
+    /* Mỗi trang A4 vẽ thành 1 ảnh nhỏ riêng, vẽ xong giải phóng ngay: iPad/iPhone không vẽ nổi ảnh quá lớn (ra trang trắng). */
+    var pages = splitPages($('pdfBox').firstChild), pdf = new window.jspdf.jsPDF({unit:'mm', format:'a4', orientation:'portrait'}), i = 0, SC = IOS ? 1.5 : 2;
+    function next(){
+      if(i >= pages.length){
+        try{ pdf.save(fname); msg.className = 'msg ok'; msg.textContent = '✓ Đã tạo file ' + fname + (IOS ? ' – bấm nút Chia sẻ để lưu vào Tệp hoặc gửi Zalo.' : ''); }catch(e){ fail(); }
+        return;
+      }
+      msg.textContent = 'Đang tạo file PDF… trang ' + (i + 1) + '/' + pages.length;
+      window.html2canvas(pages[i], {scale:SC, useCORS:true, backgroundColor:'#ffffff', scrollX:0, scrollY:0, logging:false}).then(function(cv){
+        var w = 198, h = cv.height * w / cv.width;
+        if(i) pdf.addPage();
+        pdf.addImage(cv.toDataURL('image/jpeg', 0.9), 'JPEG', 6, 8, w, h);
+        cv.width = cv.height = 0; i++; setTimeout(next, 30);
+      }, fail);
+    }
+    next();
   });
 }
 function goTab(t){ S.tab = t; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
@@ -408,6 +425,7 @@ document.addEventListener('click', function(e){
   else if(b.dataset.act === 'redo'){ var pi = S.tab; P[pi].items.forEach(function(it, i){ delete S.a[pi + '-' + i]; }); S.dn[pi] = false; S.rev[pi] = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
   else if(b.dataset.act === 'resend') send(S.tab);
   else if(b.dataset.act === 'pdf') makePdf();
+  else if(b.dataset.act === 'print') printPdf();
 });
 document.addEventListener('input', function(e){
   var t = e.target;
