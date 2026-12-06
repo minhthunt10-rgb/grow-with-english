@@ -526,7 +526,7 @@ function qOneHtml(p){
     h += '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(bare(it)) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="ipa">' + esc(it.i || '') + '</span></div></div><p class="prompt" style="font-size:15px;font-weight:500;margin:10px 0 0">' + filled(it, true) + '</p>' + optsHtml(q);
   } else if(p.kind === 'gap'){
     var v = S.a[q.id], fill = v === undefined ? '&nbsp;' : esc(q.o[v]), cls = 'gap' + (answered ? (right(q) ? ' ok' : ' bad') : '');
-    h += '<div class="prompt">' + esc(it.s).replace('___', '<span class="' + cls + '">' + fill + '</span>') + '</div><span class="hint">' + it.e + ' Gợi ý: ' + esc(it.vi) + '</span>' + optsHtml(q);
+    h += '<div class="prompt">' + esc(it.s).replace('___', '<span class="' + cls + '">' + fill + '</span>') + '</div>' + optsHtml(q);
   } else if(p.kind === 'syn'){
     h += '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(bare(it)) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="tag">' + esc(posLabel(it.p)) + '</span> <span class="hint">' + esc(it.vi) + '</span></div></div><p class="prompt" style="font-size:16px;margin:10px 0 0">Chọn từ <b>' + (q.mode === 'sy' ? 'ĐỒNG NGHĨA (=)' : 'TRÁI NGHĨA (≠)') + '</b> với <b>' + esc(bare(it)) + '</b>:</p>' + optsHtml(q);
   } else if(p.kind === 'type'){
