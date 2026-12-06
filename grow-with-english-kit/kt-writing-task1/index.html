@@ -373,7 +373,7 @@ function makePdf(){
     var el = $('pdfBox').firstChild;
     var fname = 'Bai lam Writing Task 1 - ' + $('sName').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w ]/g, '') + '.pdf';
     if(!ok){ msg.textContent = 'Không tải được công cụ PDF – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); return; }
-    html2pdf().set({margin:[8, 6, 10, 6], filename:fname, image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true},
+    html2pdf().set({margin:[8, 6, 10, 6], filename:fname, image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, scrollX:0, scrollY:0},
       jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css', 'legacy'], avoid:['.pq', 'tr', 'h2']}})
       .from(el).save().then(function(){ msg.className = 'msg ok'; msg.textContent = '✓ Đã tải file ' + fname; }, function(){ msg.className = 'msg warn'; msg.textContent = 'Tạo PDF lỗi – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); });
   });
