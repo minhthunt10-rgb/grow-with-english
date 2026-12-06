@@ -363,6 +363,22 @@ function loadLib(cb){
   s.onload = function(){ cb(!!window.html2pdf); }; s.onerror = function(){ cb(false); };
   document.head.appendChild(s);
 }
+function splitPages(rp){
+  var MAXH = 940, kids = [].slice.call(rp.children), box = $('pdfBox'), pages = [], cur = [], used = 0;
+  var hs = kids.map(function(k, i){ var nx = kids[i + 1]; return nx ? nx.offsetTop - k.offsetTop : rp.offsetHeight - 24 - k.offsetTop; });
+  kids.forEach(function(k, i){
+    if(cur.length && used + hs[i] > MAXH){
+      var carry = [];
+      while(cur.length && /^H[12]$/.test(cur[cur.length - 1].tagName)){ carry.unshift(cur.pop()); }
+      if(cur.length) pages.push(cur);
+      cur = carry; used = carry.reduce(function(s, x){ return s + hs[kids.indexOf(x)]; }, 0);
+    }
+    cur.push(k); used += hs[i];
+  });
+  if(cur.length) pages.push(cur);
+  box.innerHTML = '';
+  return pages.map(function(list){ var d = document.createElement('div'); d.className = 'rp'; list.forEach(function(k){ d.appendChild(k); }); box.appendChild(d); return d; });
+}
 function makePdf(){
   var msg = $('pdfMsg');
   if(!summary().cnt){ msg.className = 'msg warn'; msg.textContent = 'Em chưa nộp phần nào.'; return; }
@@ -373,9 +389,12 @@ function makePdf(){
     var el = $('pdfBox').firstChild;
     var fname = 'Bai lam Writing Task 1 - ' + $('sName').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w ]/g, '') + '.pdf';
     if(!ok){ msg.textContent = 'Không tải được công cụ PDF – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); return; }
-    html2pdf().set({margin:[8, 6, 10, 6], filename:fname, image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, scrollX:0, scrollY:0},
-      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css', 'legacy'], avoid:['.pq', 'tr', 'h2']}})
-      .from(el).save().then(function(){ msg.className = 'msg ok'; msg.textContent = '✓ Đã tải file ' + fname; }, function(){ msg.className = 'msg warn'; msg.textContent = 'Tạo PDF lỗi – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); });
+    /* Chia bài làm thành từng trang A4 rồi vẽ riêng từng trang: iPad/iPhone không vẽ được 1 ảnh quá dài (ra trang trắng). */
+    var els = splitPages(el);
+    var w = html2pdf().set({margin:[8, 6, 10, 6], filename:fname, image:{type:'jpeg', quality:0.92}, html2canvas:{scale:2, useCORS:true, scrollX:0, scrollY:0},
+      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:[]}}).from(els[0]).toPdf();
+    els.slice(1).forEach(function(pg){ w = w.get('pdf').then(function(pdf){ pdf.addPage(); }).from(pg).toContainer().toCanvas().toPdf(); });
+    w.save().then(function(){ msg.className = 'msg ok'; msg.textContent = '✓ Đã tải file ' + fname; }, function(){ msg.className = 'msg warn'; msg.textContent = 'Tạo PDF lỗi – em chọn “Lưu dưới dạng PDF” trong hộp in nhé.'; window.print(); });
   });
 }
 function goTab(t){ S.tab = t; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
