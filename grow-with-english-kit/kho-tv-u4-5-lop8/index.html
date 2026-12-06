@@ -512,7 +512,7 @@ function partEnd(p){
   var em = pct === 1 ? '🏆' : pct >= .8 ? '🎉' : pct >= .5 ? '👍' : '💪';
   var msg = withName(pct === 1 ? 'Xuất sắc, {n} đúng hết rồi!' : pct >= .8 ? 'Rất tốt, {n}!' : pct >= .5 ? 'Khá rồi {n}, cố thêm chút nữa nhé!' : 'Đừng nản nha {n}, ôn lại thẻ từ rồi làm tiếp nhé!');
   return '<div class="qcard"><div class="done"><div class="em">' + em + '</div><h3 style="margin-top:8px">Xong chặng ' + p.key + ' · ' + esc(p.name) + '</h3>' +
-    (ps ? '<p class="big" style="margin:8px 0">' + ps[0] + '/' + ps[1] + '</p>' : '') + '<p class="lead">' + msg + '</p></div>' + mapHtml(allDone() ? '🎯 Em đã hoàn thành mọi chặng!' : '👉 Chọn chặng tiếp theo') + '</div>';
+    (ps ? '<p class="big" style="margin:8px 0">' + ps[0] + '/' + ps[1] + '</p>' : '') + '<p class="lead">' + msg + '</p>' + (p.kind !== 'match' ? '<p><button class="btn ghost sm" data-prev="' + p.key + '">← Xem lại câu đã làm</button></p>' : '') + '</div>' + mapHtml(allDone() ? '🎯 Em đã hoàn thành mọi chặng!' : '👉 Chọn chặng tiếp theo') + '</div>';
 }
 function qOneHtml(p){
   var pos = S.pos[p.key] || 0;
@@ -536,7 +536,9 @@ function qOneHtml(p){
   }
   if(answered && p.kind !== 'speak') h += exHtml(q);
   if(answered) h += cheerHtml(p, pos);
-  if(answered) h += '<div class="nav"><button class="btn ghost sm" data-step="0">🗺️ Bản đồ chặng</button><button class="btn" data-next="' + p.key + '">' + (pos + 1 < p.qs.length ? 'Câu tiếp →' : 'Hoàn thành chặng ' + p.key + ' ✓') + '</button></div>';
+  var prevB = pos > 0 ? '<button class="btn ghost sm" data-prev="' + p.key + '">← Câu trước</button> ' : '';
+  if(!answered && pos > 0) h += '<div class="nav"><span>' + prevB + '</span></div>';
+  if(answered) h += '<div class="nav"><span>' + prevB + '<button class="btn ghost sm" data-step="0">🗺️ Bản đồ chặng</button></span><button class="btn" data-next="' + p.key + '">' + (pos + 1 < p.qs.length ? 'Câu tiếp →' : 'Hoàn thành chặng ' + p.key + ' ✓') + '</button></div>';
   return h + '</div>';
 }
 function streakAt(p, pos){ var n = 0; for(var i = pos; i >= 0 && qDone(p.qs[i]) && right(p.qs[i]); i--) n++; return n; }
@@ -810,6 +812,7 @@ document.addEventListener('click', function(e){
   if(t.dataset.act === 'resend') return send();
   if(t.dataset.check !== undefined) return typeCheck(t.dataset.check);
   if(t.dataset.mic !== undefined) return listenMic(+t.dataset.mic);
+  if(t.dataset.prev !== undefined){ var pp = partOf(t.dataset.prev), cp = Math.min(S.pos[pp.key] || 0, pp.qs.length); if(cp > 0){ S.pos[pp.key] = cp - 1; save(); render(); } return; }
   if(t.dataset.next !== undefined){
     var p = partOf(t.dataset.next);
     if(p.kind === 'match'){ S.pos[p.key] = 99; save(); render(); sfx('win'); confetti(); return; }
