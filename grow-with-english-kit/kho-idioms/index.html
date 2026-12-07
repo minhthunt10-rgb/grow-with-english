@@ -787,7 +787,8 @@ else {
 </script>
 <script>
 (function(){var m=document.getElementById('main');if(!m)return;
-function t(){document.body.classList.toggle('play',!!m.querySelector('.qcard,.match'));}
+var hadEx=false;function t(){document.body.classList.toggle('play',!!m.querySelector('.qcard,.match'));
+ var ex=m.querySelector('.qcard .ex');if(ex&&!hadEx){setTimeout(function(){var nv=m.querySelector('.nav.stick'),lim=window.innerHeight-(nv?nv.offsetHeight:0)-10,r=ex.getBoundingClientRect();if(r.bottom>lim)window.scrollBy({top:r.bottom-lim,behavior:'smooth'});},60);}hadEx=!!ex;}
 new MutationObserver(t).observe(m,{childList:true});t();})();
 function gweFit(){var m=document.getElementById('main'),q=m.querySelector('.qcard,.match'),b=document.querySelector('.banner');
  if(!q||!document.body.classList.contains('play')){window.scrollTo(0,m.offsetTop-10);return;}
