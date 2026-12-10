@@ -108,9 +108,6 @@ h3:first-child{margin-top:0}
   <p id="sub"></p>
 </header>
 
-<section class="card th" id="th"></section>
-
-
 <section class="card info">
   <label>Họ và tên học sinh *<input id="sName" autocomplete="name" placeholder="VD: Nguyễn Minh Anh"></label>
   <label>Lớp *<input id="sClass" placeholder="VD: 10A1"></label>
@@ -216,7 +213,7 @@ function send(){
   P.forEach(function(p, pi){ var g = 0; p.items.forEach(function(it, i){ if(S.firstOk && S.firstOk[pi + '-' + i]) g++; }); secs.push({id:'p' + pi, title:p.t, score:g, max:p.items.length}); });
   var payload = {name:$('sName').value.trim(), cls:$('sClass').value.trim(), unit:UNIT, latest:'all', sections:secs,
     total:sc, max:max, pct:pct, skills:skills(),
-    comment:"Giới từ Unit " + U + " " + pct + "%: " + (pct >= 80 ? "làm tốt." : pct >= 50 ? "cần xem lại giải thích các câu sai." : "cần học lại bảng giới từ đầu trang rồi làm lại.")};
+    comment:"Giới từ Unit " + U + " " + pct + "%: " + (pct >= 80 ? "làm tốt." : pct >= 50 ? "cần xem lại giải thích các câu sai." : "cần ôn lại cụm giới từ của Unit rồi làm lại.")};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
     .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.'; } })
     .catch(function(){ var m = $('sendMsg'); if(m){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
@@ -258,8 +255,7 @@ document.addEventListener('keydown', function(e){
 $('rule').innerHTML = 'Làm đủ ' + ALL.length + ' câu mới nộp được. Lần nộp đầu tiên được gửi cho cô; sau đó em có thể bấm <b>Làm lại để ôn</b>.';
 document.title = "Kiểm tra giới từ · " + D.name + " · Khối 10";
 $("ttl").textContent = "Kiểm tra giới từ – " + D.name;
-$("sub").textContent = "Tiếng Anh 10 Global Success · " + ALL.length + " câu: chọn giới từ, điền giới từ, đọc điền · có giải thích chi tiết.";
-$("th").innerHTML = "<h2>Ghi nhớ: giới từ & cụm từ " + esc(D.name.split(" · ")[0]) + "</h2><p class=\"lead\">Đọc kĩ bảng này trước khi làm bài.</p><div class=\"tw\"><table class=\"tb\"><tr><th>Cụm từ</th><th>Nghĩa</th><th>Ví dụ</th></tr>" + D.theo.map(function(r){ return "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + "</table></div><div class=\"note\">Sau giới từ, động từ chia <b>V-ing</b>: interested in <b>helping</b>, used for <b>making</b>, capable of <b>recognising</b>.</div>";
+$("sub").textContent = "Tiếng Anh 10 Global Success · " + ALL.length + " câu: chọn giới từ, điền giới từ, đọc điền · có giải thích sau khi nộp.";
 load(); loadWho(); render();
 if(S.first !== undefined && !S.sent && !S.review && $('sName').value.trim()) send();
 </script>
