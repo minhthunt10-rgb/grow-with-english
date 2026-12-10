@@ -82,6 +82,19 @@ h2{font:700 22px/1.2 var(--f-display);margin:0}
 .part{font:700 18px/1.3 var(--f-display);margin:18px 0 0;padding-top:12px;border-top:2px solid var(--line);color:var(--orange)}
 .vq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .vq .mean{font-weight:600}
+/* đề kiểm tra */
+.mlink.kt .num{background:var(--brand);color:var(--brand-ink);font-size:15px}
+.timer{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--brand);border-radius:12px;padding:8px 14px;font-weight:600}
+.timer .t{font:700 24px/1 var(--f-display);color:var(--brand)}
+.timer.low{border-color:var(--bad)} .timer.low .t{color:var(--bad)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px;margin-top:6px}
+@media(max-width:560px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:6px 9px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.opt input{accent-color:var(--brand);margin:0}
+.opt b{color:var(--orange)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.mcblank{display:inline-block;min-width:5em;border-bottom:2px solid var(--hi-line)}
 </style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
 </head>
 <body><div class="wrap">
@@ -91,7 +104,7 @@ h2{font:700 22px/1.2 var(--f-display);margin:0}
 <script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
 <script>var GV=false;try{GV=localStorage.getItem("gwe-gv")==="1"}catch(e){}</script>
   <h1 id="h1">Word Form · Chuyên Anh 9</h1>
-  <p id="sub">Mỗi mục là 1 bài: 30 câu Word Form + 20 câu viết từ tiếng Anh theo nghĩa.</p>
+  <p id="sub">Mỗi phần là 1 bài: 30 câu Word Form + 20 câu viết từ tiếng Anh theo nghĩa.</p>
 </header>
 
 <section class="card info" id="info" hidden>
@@ -105,13 +118,18 @@ h2{font:700 22px/1.2 var(--f-display);margin:0}
 
 <script src="../config.js"></script>
 <script src="data-01.js"></script>
+<script src="data-02.js"></script>
+<script src="data-03.js"></script>
+<script src="data-04.js"></script>
+<script src="data-05.js"></script>
+<script src="kiem-tra-data.js"></script>
 <script>
 var SHEET_URL = window.GWE_SHEET_URL || '';
 var UNIT = 'Word Form Chuyên Anh 9';
 var PER = 30, NB = 20;              // mỗi mục: 30 câu Word Form + 20 câu nghĩa → từ (lấy trong 30 từ đó)
 var WF = window.WF || [];
 var NSEC = Math.ceil(WF.length / PER);
-var M = parseInt(new URLSearchParams(location.search).get('m'), 10);   // ?m=1, ?m=2 … ; không có → danh sách mục
+var M = parseInt(new URLSearchParams(location.search).get('m'), 10);   // ?m=1, ?m=2 … ; không có → danh sách phần
 var K = (M >= 1 && M <= NSEC) ? M - 1 : -1;
 var S = null;   // {a:{i:[..]}, b:{i:'..'}, done, sent, first:{score,max,sa,sb}, review}
 
@@ -148,13 +166,18 @@ function pickB(k){
   return pool.slice(0, NB);
 }
 
-/* ---------- danh sách mục ---------- */
+/* ---------- danh sách phần ---------- */
 function renderHub(){
   var h = '<div class="hub">';
   for(var k = 0; k < NSEC; k++){
     var r = secRange(k), s = loadSec(k);
     var st = s && s.first ? '<span class="ok">✓ Đã nộp: ' + s.first.score + '/' + s.first.max + '</span>' : '<span>Câu ' + (r[0] + 1) + '–' + r[1] + ' · 30 câu Word Form + ' + NB + ' câu nghĩa</span>';
-    h += '<a class="mlink" href="?m=' + (k + 1) + '"><span class="num">' + (k + 1) + '</span><span class="t"><b>Mục ' + (k + 1) + '</b>' + st + '</span><span class="go" aria-hidden="true">›</span></a>';
+    h += '<a class="mlink" href="?m=' + (k + 1) + '"><span class="num">' + (k + 1) + '</span><span class="t"><b>Phần ' + (k + 1) + '</b>' + st + '</span><span class="go" aria-hidden="true">›</span></a>';
+  }
+  if(window.KT){
+    var kt = ktLoad();
+    var kst = kt && kt.first ? '<span class="ok">✓ Đã nộp: ' + kt.first.diem + ' điểm (' + kt.first.score + '/' + kt.first.max + ' câu)</span>' : '<span>45 phút · 25 câu trắc nghiệm + 15 câu viết dạng đúng của từ</span>';
+    h += '<a class="mlink kt" href="?m=kt"><span class="num">KT</span><span class="t"><b>Đề kiểm tra · Phần 1–10</b>' + kst + '</span><span class="go" aria-hidden="true">›</span></a>';
   }
   $('main').innerHTML = h + '</div>';
 }
@@ -178,7 +201,7 @@ function bHtml(i, n){
   var q = WF[i], got = S.b[i] || '', show = S.done, right = show && isRightB(i, got);
   var h = '<div class="q"><p class="qs vq"><span class="qn">' + n + '</span><span class="tag">' + esc(q[3]) + '</span><span class="mean">' + esc(q[4]) + ':</span>'
     + '<input class="blank vb' + (show ? (right ? ' ok' : ' bad') : '') + '" data-b="' + i + '" value="' + esc(got) + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (show ? ' readonly' : '') + ' aria-label="Nghĩa câu ' + n + '"></p>';
-  if(show) h += '<div class="ex' + (right ? '' : ' bad') + '"><p class="ans">' + (right ? '✓ Đúng: ' : '✗ Đáp án: ') + '<b>' + esc(q[1].join(' / ')) + '</b> <span class="msg">(câu ' + (i + 1) + ' phần A)</span></p></div>';
+  if(show) h += '<div class="ex' + (right ? '' : ' bad') + '"><p class="ans">' + (right ? '✓ Đúng: ' : '✗ Đáp án: ') + '<b>' + esc(q[1].join(' / ')) + '</b> <span class="msg">(câu ' + (i + 1) + ' bài A)</span></p></div>';
   return h + '</div>';
 }
 
@@ -202,21 +225,21 @@ function scoreNow(){
 
 function renderSec(){
   var r = secRange(K), B = pickB(K), h = '<div class="card">';
-  h += '<h2>Mục ' + (K + 1) + ' · Câu ' + (r[0] + 1) + '–' + r[1] + '</h2>';
+  h += '<h2>Phần ' + (K + 1) + ' · Câu ' + (r[0] + 1) + '–' + r[1] + '</h2>';
   if(S.done){
     var sc = scoreNow();
-    h += '<div class="score" style="margin-top:8px"><span class="big">' + sc.score + '/' + sc.max + '</span><span class="msg">Phần A: ' + sc.sa + '/' + (r[1] - r[0]) + ' · Phần B: ' + sc.sb + '/' + B.length + '<br>' + (S.review ? 'Lần ôn lại' : 'Lần nộp chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first.score + '/' + S.first.max : '') + '</span></div>';
+    h += '<div class="score" style="margin-top:8px"><span class="big">' + sc.score + '/' + sc.max + '</span><span class="msg">Bài A: ' + sc.sa + '/' + (r[1] - r[0]) + ' · Bài B: ' + sc.sb + '/' + B.length + '<br>' + (S.review ? 'Lần ôn lại' : 'Lần nộp chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first.score + '/' + S.first.max : '') + '</span></div>';
     h += '<p class="msg' + (S.sent ? ' ok' : '') + '" id="sendMsg">' + (S.sent ? '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.' : (S.review ? '' : '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')) + '</p>';
-    if(sc.score === sc.max) h += '<p class="msg ok">Tuyệt vời, em đúng hết cả mục!</p>';
-    h += '<div class="row"><button class="btn ghost" data-act="redo">Làm lại để ôn</button>' + (GV && K + 1 < NSEC ? '<a class="btn" style="text-decoration:none" href="?m=' + (K + 2) + '">Sang Mục ' + (K + 2) + ' →</a>' : '') + '</div>';
+    if(sc.score === sc.max) h += '<p class="msg ok">Tuyệt vời, em đúng hết cả phần!</p>';
+    h += '<div class="row"><button class="btn ghost" data-act="redo">Làm lại để ôn</button>' + (GV && K + 1 < NSEC ? '<a class="btn" style="text-decoration:none" href="?m=' + (K + 2) + '">Sang Phần ' + (K + 2) + ' →</a>' : '') + '</div>';
   }
-  h += '<h3 class="part">Phần A · Word Form (30 câu)</h3>';
+  h += '<h3 class="part">Bài A · Word Form (30 câu)</h3>';
   h += '<p class="lead">Viết dạng đúng của từ in hoa trong ngoặc. Không cần viết hoa; gạch nối và chính tả Anh–Mỹ (‑ise/‑ize, ‑our/‑or) đều được chấp nhận.</p>';
   for(var i = r[0]; i < r[1]; i++) h += qHtml(i);
-  h += '<h3 class="part">Phần B · Viết từ tiếng Anh theo nghĩa (' + B.length + ' câu)</h3>';
-  h += '<p class="lead">Các từ đều nằm trong 30 đáp án của phần A. Đọc nghĩa và loại từ, viết từ tiếng Anh vào ô.</p>';
+  h += '<h3 class="part">Bài B · Viết từ tiếng Anh theo nghĩa (' + B.length + ' câu)</h3>';
+  h += '<p class="lead">Các từ đều nằm trong 30 đáp án của bài A. Đọc nghĩa và loại từ, viết từ tiếng Anh vào ô.</p>';
   B.forEach(function(i, x){ h += bHtml(i, x + 1); });
-  if(!S.done) h += '<div class="row"><button class="btn" data-act="submit">Nộp bài Mục ' + (K + 1) + '</button><span class="msg" id="subMsg"></span></div>';
+  if(!S.done) h += '<div class="row"><button class="btn" data-act="submit">Nộp bài Phần ' + (K + 1) + '</button><span class="msg" id="subMsg"></span></div>';
   $('main').innerHTML = h + '</div>';
 }
 
@@ -225,7 +248,7 @@ function send(){
   if(!SHEET_URL) return;
   var r = secRange(K);
   var payload = {type:'wordform', name:$('sName').value.trim(), cls:$('sClass').value.trim(), unit:UNIT,
-    section:'Mục ' + (K + 1) + ' (câu ' + (r[0] + 1) + '–' + r[1] + ')', score:S.first.score, max:S.first.max, wrong:S.first.wrong};
+    section:'Phần ' + (K + 1) + ' (câu ' + (r[0] + 1) + '–' + r[1] + ')', score:S.first.score, max:S.first.max, wrong:S.first.wrong};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
     .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.'; } })
     .catch(function(){ var m = $('sendMsg'); if(m){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
@@ -271,16 +294,152 @@ document.addEventListener('click', function(e){
   else if(a === 'resend') send();
 });
 
-if(K < 0){
+/* ================= ĐỀ KIỂM TRA 45 PHÚT ================= */
+/* T = {start, mc:{x:'đáp án chọn'}, wf:{x:'chữ'}, done, sent, first, review}
+   Bấm "Bắt đầu" mới tính giờ; hết giờ tự nộp (câu bỏ trống tính sai). Nộp tay thì phải làm đủ 40 câu. */
+var T = null, ktTick = null;
+function ktLoad(){ try{ return JSON.parse(localStorage.getItem('gwe-wf9-kt') || 'null'); }catch(e){ return null; } }
+function ktSave(){ try{ localStorage.setItem('gwe-wf9-kt', JSON.stringify(T)); }catch(e){} }
+function ktOpts(x){            // trộn A–D cố định theo số câu (mọi HS cùng đề)
+  var o = KT.mc[x][1].slice(), seed = (x + 3) * 48271;
+  function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for(var j = o.length - 1; j > 0; j--){ var t = Math.floor(rnd() * (j + 1)), y = o[j]; o[j] = o[t]; o[t] = y; }
+  return o;
+}
+function ktLeft(){ return T.start ? Math.max(0, T.start + KT.minutes * 60000 - Date.now()) : KT.minutes * 60000; }
+function ktFmt(ms){ var s = Math.ceil(ms / 1000), m = Math.floor(s / 60); s = s % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+function ktScore(){
+  var mc = 0, wf = 0;
+  KT.mc.forEach(function(it, x){ if(T.mc[x] === it[1][0]) mc++; });
+  KT.wf.forEach(function(n, x){ if(isRightB(n - 1, T.wf[x])) wf++; });
+  var max = KT.mc.length + KT.wf.length, sc = mc + wf;
+  return {mc:mc, wf:wf, score:sc, max:max, diem:Math.round(sc / max * 100) / 10};
+}
+function ktWrong(){
+  var out = [];
+  KT.mc.forEach(function(it, x){ if(T.mc[x] !== it[1][0]) out.push({n:'TN' + (x + 1), root:WF[it[0] - 1][2], got:T.mc[x] || '', ans:it[1][0], type:WF[it[0] - 1][3], mean:WF[it[0] - 1][4]}); });
+  KT.wf.forEach(function(n, x){ if(!isRightB(n - 1, T.wf[x])) out.push({n:'WF' + (x + 1), root:WF[n - 1][2], got:T.wf[x] || '', ans:WF[n - 1][1].join(' / '), type:WF[n - 1][3], mean:WF[n - 1][4]}); });
+  return out;
+}
+function ktSentence(q, inner){ var p = esc(q[0]).split('___'); return p[0] + inner + p.slice(1).join('___'); }
+function ktRender(){
+  var h = '';
+  if(!T.start){
+    h = '<div class="card"><h2>Đề kiểm tra Word Form · Phần 1–10</h2>'
+      + '<p class="lead">Thời gian: <b>' + KT.minutes + ' phút</b> · 40 câu · mỗi câu 0,25 điểm (thang 10).</p>'
+      + '<p class="lead">I. Trắc nghiệm: ' + KT.mc.length + ' câu chọn dạng đúng của từ.<br>II. Word Form: ' + KT.wf.length + ' câu tự viết dạng đúng của từ in hoa.</p>'
+      + '<p class="lead">Bấm <b>Bắt đầu</b> là đồng hồ chạy, kể cả khi em tải lại trang. Hết giờ bài tự nộp, câu bỏ trống tính sai.</p>'
+      + '<div class="row"><button class="btn" data-kt="start">Bắt đầu làm bài</button><span class="msg" id="ktMsg"></span></div></div>';
+    $('main').innerHTML = h; return;
+  }
+  var show = T.done;
+  if(!show) h += '<div class="timer" id="ktTimer"><span>⏱ Còn lại</span><span class="t" id="ktT">' + ktFmt(ktLeft()) + '</span></div>';
+  h += '<div class="card"><h2>Đề kiểm tra Word Form · Phần 1–10</h2>';
+  if(show){
+    var sc = ktScore();
+    h += '<div class="score" style="margin-top:8px"><span class="big" data-nopct>' + String(sc.diem).replace('.', ',') + ' điểm</span><span class="msg">' + sc.score + '/' + sc.max + ' câu đúng · Trắc nghiệm: ' + sc.mc + '/' + KT.mc.length + ' · Word Form: ' + sc.wf + '/' + KT.wf.length + '<br>' + (T.review ? 'Lần ôn lại' : 'Lần nộp chính') + (T.first ? ' · Điểm lần đầu gửi cô: ' + String(T.first.diem).replace('.', ',') : '') + '</span></div>';
+    h += '<p class="msg' + (T.sent ? ' ok' : '') + '" id="sendMsg">' + (T.review ? '' : '🎉 Em đã nộp bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.') + '</p>';
+    h += '<div class="row"><button class="btn ghost" data-kt="redo">Làm lại để ôn</button></div>';
+  }
+  h += '<h3 class="part">I. Trắc nghiệm (' + KT.mc.length + ' câu)</h3><p class="lead">Chọn dạng đúng của từ in hoa để hoàn thành câu.</p>';
+  KT.mc.forEach(function(it, x){
+    var q = WF[it[0] - 1], got = T.mc[x], right = got === it[1][0], opts = ktOpts(x);
+    h += '<div class="q"><p class="qs"><span class="qn">' + (x + 1) + '</span>' + ktSentence(q, '<span class="mcblank">' + (show ? '' : (got ? esc(got) : '&nbsp;')) + '</span>') + ' <span class="root">(' + esc(q[2]) + ')</span></p><div class="opts">';
+    opts.forEach(function(o, j){
+      var cls = show ? (o === it[1][0] ? ' ok' : (o === got ? ' bad' : '')) : '';
+      h += '<label class="opt' + cls + '"><input type="radio" name="kt' + x + '" data-km="' + x + '" value="' + esc(o) + '"' + (got === o ? ' checked' : '') + (show ? ' disabled' : '') + '><b>' + 'ABCD'[j] + '.</b> ' + esc(o) + '</label>';
+    });
+    h += '</div>';
+    if(show) h += '<div class="ex' + (right ? '' : ' bad') + '"><p class="ans">' + (right ? '✓ Đúng: ' : '✗ Đáp án: ') + '<b>' + esc(it[1][0]) + '</b><span class="tag">' + esc(q[3]) + '</span> : ' + esc(q[4]) + '</p><p>' + esc(q[5]) + '</p>' + (it[2] ? '<p class="note">Bẫy: ' + esc(it[2]) + '</p>' : '') + '<p class="vi">' + esc(q[6]) + '</p></div>';
+    h += '</div>';
+  });
+  h += '<h3 class="part">II. Word Form (' + KT.wf.length + ' câu)</h3><p class="lead">Viết dạng đúng của từ in hoa trong ngoặc. Không cần viết hoa; gạch nối và chính tả Anh–Mỹ đều được chấp nhận.</p>';
+  KT.wf.forEach(function(n, x){
+    var q = WF[n - 1], got = T.wf[x] || '', right = show && isRightB(n - 1, got);
+    var inp = '<input class="blank' + (show ? (right ? ' ok' : ' bad') : '') + '" data-kw="' + x + '" value="' + esc(got) + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (show ? ' readonly' : '') + ' aria-label="Câu ' + (KT.mc.length + x + 1) + '">';
+    h += '<div class="q"><p class="qs"><span class="qn">' + (KT.mc.length + x + 1) + '</span>' + ktSentence(q, inp) + ' <span class="root">(' + esc(q[2]) + ')</span></p>';
+    if(show) h += '<div class="ex' + (right ? '' : ' bad') + '"><p class="ans">' + (right ? '✓ Đúng: ' : '✗ Đáp án: ') + '<b>' + esc(q[1].join(' / ')) + '</b><span class="tag">' + esc(q[3]) + '</span> : ' + esc(q[4]) + '</p><p>' + esc(q[5]) + '</p><p class="vi">' + esc(q[6]) + '</p>' + (q[7] ? '<p class="note">Ghi chú: ' + esc(q[7]) + '</p>' : '') + '</div>';
+    h += '</div>';
+  });
+  if(!show) h += '<div class="row"><button class="btn" data-kt="submit">Nộp bài kiểm tra</button><span class="msg" id="subMsg"></span></div>';
+  $('main').innerHTML = h + '</div>';
+  ktClock();
+}
+function ktClock(){
+  clearInterval(ktTick);
+  if(!T.start || T.done) return;
+  ktTick = setInterval(function(){
+    var left = ktLeft(), el = $('ktT');
+    if(el){ el.textContent = ktFmt(left); $('ktTimer').classList.toggle('low', left < 5 * 60000); }
+    if(left <= 0){ clearInterval(ktTick); ktSubmit(true); }
+  }, 1000);
+}
+function ktSend(){
+  if(!SHEET_URL) return;
+  var payload = {type:'wordform', name:$('sName').value.trim(), cls:$('sClass').value.trim(), unit:UNIT,
+    section:'Đề kiểm tra 45 phút (Phần 1–10) · ' + String(T.first.diem).replace('.', ',') + ' điểm', score:T.first.score, max:T.first.max, wrong:T.first.wrong};
+  fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
+    .then(function(){ T.sent = true; ktSave(); var m = $('sendMsg'); if(m && !T.review){ m.className = 'msg ok'; } })
+    .catch(function(){ var m = $('sendMsg'); if(m){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-kt="resend">Gửi lại</button>'; } });
+}
+function ktSubmit(auto){
+  var msg = $('subMsg');
+  if(!auto){
+    var miss = [];
+    KT.mc.forEach(function(it, x){ if(!T.mc[x]) miss.push(x + 1); });
+    KT.wf.forEach(function(n, x){ if(!(T.wf[x] || '').trim()) miss.push(KT.mc.length + x + 1); });
+    if(miss.length){ msg.className = 'msg warn'; msg.textContent = 'Còn ' + miss.length + ' câu chưa làm: ' + miss.slice(0, 12).join(', ') + (miss.length > 12 ? '…' : ''); return; }
+  }
+  T.done = true; clearInterval(ktTick);
+  var firstTime = !T.first;
+  if(firstTime){ var sc = ktScore(); T.first = {score:sc.score, max:sc.max, diem:sc.diem, wrong:ktWrong()}; T.review = false; }
+  ktSave(); ktRender(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'});
+  if(auto && !T.review){ var m = $('sendMsg'); if(m) m.textContent = '⏰ Hết giờ, bài đã tự nộp. ' + m.textContent; }
+  if(firstTime) ktSend();
+}
+document.addEventListener('change', function(e){
+  var t = e.target; if(!T || t.dataset.km === undefined) return;
+  T.mc[+t.dataset.km] = t.value; ktSave();
+  var b = t.closest('.q').querySelector('.mcblank'); if(b) b.textContent = t.value;
+});
+document.addEventListener('input', function(e){
+  var t = e.target; if(!T || t.dataset.kw === undefined) return;
+  T.wf[+t.dataset.kw] = t.value; ktSave();
+});
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-kt]'); if(!b || !T) return;
+  var a = b.dataset.kt;
+  if(a === 'start'){
+    if(!$('sName').value.trim() || !$('sClass').value.trim()){ var m = $('ktMsg'); m.className = 'msg warn'; m.textContent = 'Em nhập họ tên và lớp ở trên trước nhé.'; $('sName').focus(); return; }
+    saveWho(); T.start = Date.now(); ktSave(); ktRender();
+  }
+  else if(a === 'submit') ktSubmit(false);
+  else if(a === 'redo'){ T.mc = {}; T.wf = {}; T.done = false; T.review = true; T.start = Date.now(); ktSave(); ktRender(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
+  else if(a === 'resend') ktSend();
+});
+
+if(M !== M && new URLSearchParams(location.search).get('m') === 'kt' && window.KT){
+  T = ktLoad() || {start:0, mc:{}, wf:{}, done:false, sent:false};
+  document.title = 'Word Form Chuyên Anh 9 · Đề kiểm tra 45 phút';
+  $('h1').textContent = 'Word Form · Chuyên Anh 9 · Đề kiểm tra';
+  $('sub').textContent = KT.minutes + ' phút · 25 câu trắc nghiệm + 15 câu viết dạng đúng của từ · ôn Phần 1–10.';
+  $('back').href = './'; $('back').textContent = '← Tất cả phần Word Form';
+  $('info').hidden = false;
+  $('info').querySelector('.rule').innerHTML = 'Lần nộp đầu tiên được gửi cho cô. Sau đó em có thể bấm <b>Làm lại để ôn</b> (không gửi lại).';
+  loadWho();
+  if(T.start && !T.done && ktLeft() <= 0){ ktRender(); ktSubmit(true); }
+  else ktRender();
+  if(T.first && !T.sent && $('sName').value.trim()) ktSend();
+} else if(K < 0){
   renderHub();
 } else {
   var r0 = secRange(K);
   S = loadSec(K) || {a:{}, b:{}, done:false, sent:false};
   S.b = S.b || {};
-  document.title = 'Word Form Chuyên Anh 9 · Mục ' + (K + 1);
-  $('h1').textContent = 'Word Form · Chuyên Anh 9 · Mục ' + (K + 1);
+  document.title = 'Word Form Chuyên Anh 9 · Phần ' + (K + 1);
+  $('h1').textContent = 'Word Form · Chuyên Anh 9 · Phần ' + (K + 1);
   $('sub').textContent = 'Câu ' + (r0[0] + 1) + '–' + r0[1] + ': 30 câu Word Form + ' + pickB(K).length + ' câu viết từ tiếng Anh theo nghĩa.';
-  $('back').href = './'; $('back').textContent = '← Tất cả mục Word Form';
+  $('back').href = './'; $('back').textContent = '← Tất cả phần Word Form';
   $('info').hidden = false;
   loadWho(); renderSec();
   // lần nộp đầu chưa gửi được (mất mạng, đóng trang) → gửi lại khi mở trang
