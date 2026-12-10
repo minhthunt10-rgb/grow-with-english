@@ -195,7 +195,7 @@ function diff(ans, model){
   return {thieu:thieu, thua:thua, same:L[0][0]};
 }
 
-function kwRe(k){ return new RegExp('(^| )(?:' + k.replace(/\bthe /g, '') + ')(?= |$)'); }
+function kwRe(k){ return new RegExp('(^| )(?:' + k.replace(/\bthe /g, '').replace(/\babout\b/g, 'around') + ')(?= |$)'); }
 
 C.judge = function(it, sentence){
   var r = {ok:false, errs:[], miss:[], spell:[], diff:null, noHit:false};
