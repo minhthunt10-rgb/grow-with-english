@@ -101,6 +101,10 @@ h3:first-child{margin-top:0}
 .tab b{color:var(--orange)} .tab span{margin-left:auto;flex:0 0 auto;font-weight:500;font-size:12px;color:var(--mute);background:var(--chip);border-radius:999px;padding:0 7px}
 .tab.full span{background:var(--ok-bg);color:var(--ok)}
 .tab.on{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)} .tab.on b{color:var(--brand-ink)} .tab.on span{background:rgba(255,255,255,.25);color:var(--brand-ink)}
+.chart{margin:14px 0 6px;background:#fff;border:1px solid #d9dccd;border-radius:12px;padding:8px 6px 4px}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cn{font:700 13px var(--f-body);color:#e8742f;margin:0 6px}
+.fb.note{color:#8a5a12}
 .fb{margin:3px 0;font-size:14px}.fb.err{color:var(--bad);font-weight:600}.fb.miss{color:var(--ink)}.fb.spell{color:var(--mute)}
 .pdfcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .pdfcard h3{margin:0;width:100%}
@@ -127,7 +131,7 @@ h3:first-child{margin-top:0}
   <a class="back" href="../#ielts" data-gv hidden>← Kho bài tập · IELTS</a>
 <script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
   <h1>Kiểm tra IELTS Writing Task 1 – Đề số 2</h1>
-  <p>Line graph · Bar chart · Table · Pie chart · Viết lại câu, nối câu, đọc số liệu viết câu, mở bài và Overview.</p>
+  <p>Line graph · Bar chart · Pie chart · Nhìn biểu đồ, tự viết câu miêu tả số liệu, mở bài và Overview.</p>
 </header>
 
 
@@ -143,14 +147,15 @@ h3:first-child{margin-top:0}
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=4"></script>
 <script src="../kt-writing-task1/cham.js?v=6"></script>
+<script src="cham-de2.js?v=3"></script>
 <script>
 /* Chia 9 phần thành 9 tab: mỗi lần chỉ hiện 1 phần, nộp riêng từng phần (lần nộp đầu của mỗi phần gửi cô). */
 var SHEET_URL = window.GWE_SHEET_URL || '';
 var UNIT = 'IELTS - Kiem tra Writing Task 1 - De 2';
-var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCD', KEY = 'gwe-kt-writing-task1-de2-v1';
-var TAB = ['Viết lại câu','Nối câu','Bảng số liệu','Mở bài & Overview'];
+var D = window.NP, P = D.parts, L = 'ABCDE', LT = 'ABCD', KEY = 'gwe-kt-writing-task1-de2-v2';
+var TAB = ['Biểu đồ đường','Biểu đồ cột','Biểu đồ tròn','Mở bài & Overview'];
 var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
 var START = [], c0 = 0; P.forEach(function(p){ START.push(c0); c0 += p.items.length; });
 var TOTAL = c0;
@@ -195,22 +200,20 @@ function isRight(x){
 function rightAns(it, a){
   if(it.t === 'mcq') return Array.isArray(it.k) ? it.k.indexOf(a) >= 0 : a === it.k;
   if(it.t !== 'write'){ var v0 = norm(a); return it.a.some(function(r){ return norm(r) === v0; }); }
-  return CHAM.judge(it, full(it, a)).ok;
+  return CHAM2.judge(it, full(it, a)).ok;
 }
 /* nhận xét chi tiết câu viết: lỗi ngữ pháp, ý còn thiếu, lỗi gõ */
 function fbText(it, a){
-  var j = CHAM.judge(it, full(it, a)), L2 = [];
-  j.errs.forEach(function(e){ L2.push({c:'err', t:'Sai: “' + e.bad + '” → Sửa: “' + e.fix + '”. ' + e.why}); });
+  var j = CHAM2.judge(it, full(it, a)), L2 = [];
+  j.errs.forEach(function(e){ L2.push({c:'err', t:'Lỗi ngữ pháp nặng (trừ điểm): “' + e.bad + '” → Sửa: “' + e.fix + '”. ' + e.why}); });
   if(j.noHit) L2.push({c:'err', t:it.nm || 'Câu có phần không được phép.'});
+  j.numErr.forEach(function(m){ L2.push({c:'err', t:m}); });
   j.miss.forEach(function(m){ L2.push({c:'miss', t:'Còn thiếu / chưa đúng ý: ' + m}); });
-  if(j.diff){
-    if(j.diff.thieu.length) L2.push({c:'miss', t:'So với câu mẫu còn thiếu: “' + j.diff.thieu.join(' ') + '”'});
-    if(j.diff.thua.length) L2.push({c:'miss', t:'Từ thừa hoặc viết khác câu mẫu: “' + j.diff.thua.join(' ') + '”'});
-  }
+  j.notes.forEach(function(e){ L2.push({c:'note', t:'Lưu ý ngữ pháp (không trừ điểm): “' + e.bad + '” → nên viết “' + e.fix + '”. ' + e.why}); });
   j.spell.forEach(function(s){ L2.push({c:'spell', t:'Chú ý chính tả: “' + s.bad + '” → “' + s.fix + '”' + (j.ok ? ' (vẫn tính đúng).' : '.')}); });
   return {j:j, lines:L2};
 }
-function fbHtml(it, a){ return fbText(it, a).lines.map(function(l){ return '<p class="fb ' + l.c + '">' + (l.c === 'err' ? '❌ ' : l.c === 'spell' ? '✏️ ' : '➖ ') + esc(l.t) + '</p>'; }).join('');
+function fbHtml(it, a){ return fbText(it, a).lines.map(function(l){ return '<p class="fb ' + l.c + '">' + (l.c === 'err' ? '❌ ' : l.c === 'spell' ? '✏️ ' : l.c === 'note' ? '⚠️ ' : '➖ ') + esc(l.t) + '</p>'; }).join('');
 }
 function answered(x){ var a = S.a[x.id]; return x.it.t === 'mcq' ? a !== undefined : !!norm(a); }
 function partScore(pi){ var n = 0; P[pi].items.forEach(function(it, i){ if(isRight(X(pi, i))) n++; }); return n; }
@@ -246,8 +249,11 @@ function render(){
   }
   if(p.tbl) h += '<div class="tw"><table class="tb">' + p.tbl.map(function(r, ri){ return '<tr>' + r.map(function(c){ return ri ? '<td>' + esc(c) + '</td>' : '<th>' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
   if(p.pass) h += '<div class="pass">' + p.pass.split('\n\n').map(function(t){ return '<p>' + esc(t).replace(/\((\d+)\) ___/g, '<span class="gap">($1) ______</span>') + '</p>'; }).join('') + '</div>';
+  var curCh = null, sinceCh = 0;
   p.items.forEach(function(it, i){
     if(it.tbl) h += tblHtml(it.tbl);
+    if(it.ch){ h += chartHtml(D.charts[it.ch]); curCh = it.ch; sinceCh = 0; }
+    else if(curCh && ++sinceCh % 5 === 0) h += chartHtml(D.charts[curCh]).replace('<p class="cn">' + esc(D.charts[curCh].name), '<p class="cn">' + esc(D.charts[curCh].name) + ' (xem lại)');
     var x = X(pi, i), id = x.id, ok = done ? isRight(x) : null, a = S.a[id], n = START[pi] + i + 1;
     h += '<div class="q">';
     if(it.t === 'fill'){
@@ -262,7 +268,7 @@ function render(){
       });
       h += '</div>';
     } else {
-      h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q) + '</p><div class="wbox"><span class="arr">→</span><div class="in' + (done ? (ok ? ' ok' : ' bad') : '') + '">' + (it.s ? '<span class="st">' + esc(it.s) + ' …</span>' : '') + '<textarea rows="1" data-id="' + id + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (done ? ' readonly' : '') + ' aria-label="Câu ' + n + '">' + esc(a || '') + '</textarea></div></div>';
+      h += '<p class="qs"><span class="qn">' + n + '</span>' + esc(it.q) + '</p><div class="wbox"><span class="arr">→</span><div class="in' + (done ? (ok ? ' ok' : ' bad') : '') + '">' + (it.s ? '<span class="st">' + esc(it.s) + ' …</span>' : '') + '<textarea rows="2" placeholder="Viết cả câu tiếng Anh…" data-id="' + id + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (done ? ' readonly' : '') + ' aria-label="Câu ' + n + '">' + esc(a || '') + '</textarea></div></div>';
     }
     if(done){
       var ans = it.t === 'mcq' ? [].concat(it.k).map(function(k){ return L[k] + '. ' + it.o[k].replace(/[\[\]]/g, ''); }).join(' / ') : it.a[0];
@@ -281,6 +287,66 @@ function render(){
   $('main').innerHTML = h;
   var smm = summary(); $('pdfInfo').textContent = smm.cnt ? 'Đã nộp ' + smm.cnt + '/' + P.length + ' phần. File PDF ghi điểm, bài làm lần đầu của em, lỗi sai và cách sửa (gửi cô hoặc phụ huynh).' : 'Nộp xong các phần rồi bấm nút này để tải file PDF bài làm (có điểm, lỗi sai và cách sửa).';
   [].forEach.call(document.querySelectorAll('textarea[data-id]'), grow);
+}
+/* ---------- vẽ biểu đồ (SVG) ---------- */
+var PAL = ['#3f6e2a','#e8742f','#2f6f9f','#b8860b','#8c3b7a','#6b8e23'], DASH = ['','6 4','2 3'];
+function niceStep(mx){ var raw = mx / 5, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function fmt(v){ return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function chartHtml(c){
+  if(!c) return '';
+  var NARROW = window.innerWidth < 560, W = NARROW ? 440 : 640, H = NARROW ? 390 : 360, svg = '', T = function(x, y, t, o){ o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 12) + '" fill="' + (o.c || '#333') + '" text-anchor="' + (o.a || 'middle') + '"' + (o.b ? ' font-weight="700"' : '') + (o.r ? ' transform="rotate(-90 ' + x + ' ' + y + ')"' : '') + '>' + esc(t) + '</text>'; };
+  /* tiêu đề dài thì xuống 2 dòng */
+  var tl = [c.title], dy = 0;
+  if(c.title.length * 7.8 > W - 20){ var cut = c.title.lastIndexOf(', ', Math.ceil(c.title.length * 0.65)); if(cut < 10) cut = c.title.lastIndexOf(' ', Math.ceil(c.title.length / 2)); tl = [c.title.slice(0, cut + 1).trim(), c.title.slice(cut + 1).trim()]; dy = 18; }
+  tl.forEach(function(t, i){ svg += T(W / 2, 22 + i * 18, t, {fs:15, b:1, c:'#22301c'}); });
+  if(c.type === 'pie'){
+    var n = c.s.length, r = n > 1 ? Math.min(100, W / 4 - 18) : 115, cy = 165 + dy;
+    c.s.forEach(function(s, k){
+      var cx = n > 1 ? W / 4 + k * W / 2 : W * 0.33, a0 = -Math.PI / 2, tot = s.v.reduce(function(x, y){ return x + y; }, 0);
+      s.v.forEach(function(v, i){
+        var a1 = a0 + v / tot * 2 * Math.PI, la = a1 - a0 > Math.PI ? 1 : 0;
+        svg += '<path d="M' + cx + ' ' + cy + ' L' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + la + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1) + ' Z" fill="' + PAL[i] + '" stroke="#fff" stroke-width="2"/>';
+        var am = (a0 + a1) / 2, rr = v < 8 ? r + 16 : r * 0.62;
+        svg += T(cx + rr * Math.cos(am), cy + rr * Math.sin(am) + 4, v + '%', {fs:13, b:1, c:v < 8 ? '#333' : '#fff'});
+        a0 = a1;
+      });
+      if(n > 1 || c.s[0].n) svg += T(cx, cy + r + 30, s.n, {fs:14, b:1});
+    });
+    var lx = n > 1 ? 30 : W * 0.63, ly = n > 1 ? (NARROW ? H - 44 : H - 22) : 110 + dy, perRow = NARROW ? 3 : 5;
+    c.x.forEach(function(name, i){
+      if(n > 1){ var colW = (W - 30) / perRow, xx = 15 + (i % perRow) * colW, yy = ly + Math.floor(i / perRow) * 22; svg += '<rect x="' + xx + '" y="' + (yy - 11) + '" width="13" height="13" fill="' + PAL[i] + '"/>' + T(xx + 18, yy, name, {a:'start', fs:13}); }
+      else { svg += '<rect x="' + lx + '" y="' + (ly + i * 26 - 11) + '" width="14" height="14" fill="' + PAL[i] + '"/>' + T(lx + 22, ly + i * 26, name, {a:'start', fs:14}); }
+    });
+    return '<div class="chart"><p class="cn">' + esc(c.name) + '</p><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(c.title) + '">' + svg + '</svg></div>';
+  }
+  var L = 62, R = 20, Tp = 44 + dy, B = NARROW ? 96 : 80, pw = W - L - R, ph = H - Tp - B, mx = 0;
+  c.s.forEach(function(s){ s.v.forEach(function(v){ if(v > mx) mx = v; }); });
+  var st = niceStep(mx * 1.08), top = Math.ceil(mx * 1.08 / st) * st;
+  for(var g = 0; g <= top + 1e-9; g += st){ var y = Tp + ph - g / top * ph; svg += '<line x1="' + L + '" x2="' + (L + pw) + '" y1="' + y + '" y2="' + y + '" stroke="#e3e3e3"/>' + T(L - 8, y + 4, fmt(+g.toFixed(2)), {a:'end', fs:11, c:'#666'}); }
+  svg += '<line x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + (Tp + ph) + '" stroke="#888"/><line x1="' + L + '" x2="' + (L + pw) + '" y1="' + (Tp + ph) + '" y2="' + (Tp + ph) + '" stroke="#888"/>';
+  svg += T(16, Tp + ph / 2, c.unit, {r:1, fs:12, c:'#555'});
+  var nx = c.x.length, slot = pw / nx;
+  c.x.forEach(function(x, i){ svg += T(L + slot * (i + 0.5), Tp + ph + 20, x, {fs:12}); });
+  function Y(v){ return Tp + ph - v / top * ph; }
+  if(c.type === 'line'){
+    c.s.forEach(function(s, k){
+      var pts = s.v.map(function(v, i){ return (L + slot * (i + 0.5)).toFixed(1) + ',' + Y(v).toFixed(1); });
+      svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + PAL[k] + '" stroke-width="3"' + (DASH[k] ? ' stroke-dasharray="' + DASH[k] + '"' : '') + '/>';
+      s.v.forEach(function(v, i){ var px = L + slot * (i + 0.5), py = Y(v);
+        /* nhãn số: mặc định ở trên; nếu có điểm khác cao hơn sát bên trên thì đặt xuống dưới */
+        var crowd = c.s.some(function(o, j){ if(j === k) return false; var oy = Y(o.v[i]); return (oy < py || (oy === py && j < k)) && py - oy < 20; });
+        svg += '<circle cx="' + px + '" cy="' + py + '" r="4.5" fill="' + PAL[k] + '"/>' + (crowd && py - Y(c.s[0].v[i]) === 0 && k ? '' : T(px, crowd ? py + 18 : py - 9, fmt(v), {fs:11, c:PAL[k], b:1})); });
+    });
+  } else {
+    var ns = c.s.length, bw = Math.min(34, slot * 0.8 / ns);
+    c.s.forEach(function(s, k){ s.v.forEach(function(v, i){ var bx = L + slot * (i + 0.5) - ns * bw / 2 + k * bw, by = Y(v); svg += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + (bw - 2).toFixed(1) + '" height="' + (Tp + ph - by).toFixed(1) + '" fill="' + PAL[k] + '"/>' + T(bx + (bw - 2) / 2, by - 5, fmt(v), {fs:10, c:'#333'}); }); });
+  }
+  var lw = 0, items = c.s.map(function(s){ var w = 40 + s.n.length * 7.5; lw += w; return w; }), lx2 = Math.max(6, (W - lw) / 2), ly2 = H - 22;
+  c.s.forEach(function(s, k){
+    svg += c.type === 'line' ? '<line x1="' + lx2 + '" x2="' + (lx2 + 24) + '" y1="' + (ly2 - 4) + '" y2="' + (ly2 - 4) + '" stroke="' + PAL[k] + '" stroke-width="3"' + (DASH[k] ? ' stroke-dasharray="' + DASH[k] + '"' : '') + '/>' : '<rect x="' + (lx2 + 6) + '" y="' + (ly2 - 11) + '" width="13" height="13" fill="' + PAL[k] + '"/>';
+    svg += T(lx2 + 29, ly2, s.n, {a:'start', fs:13}); lx2 += items[k];
+  });
+  return '<div class="chart"><p class="cn">' + esc(c.name) + '</p><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(c.title) + '">' + svg + '</svg></div>';
 }
 function tblHtml(t){ return '<div class="tw"><table class="tb">' + t.map(function(r, ri){ return '<tr>' + r.map(function(c){ return ri ? '<td>' + esc(c) + '</td>' : '<th>' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
 function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
@@ -314,7 +380,7 @@ function submit(){
   if(firstTime) send(pi);
 }
 /* ---------- PDF bài làm ---------- */
-var ON = ['Phần 4.1, 10B (V ↔ N)','Phần 4.2, 4.3 (công thức câu)','Phần 4, 5.1 (mô tả số liệu)','Phần 3 (mở bài, Overview)'];
+var ON = ['Phần 4, 5.1 (mô tả xu hướng – line graph)','Phần 4.2, 4.3 (so sánh – bar chart)','Phần 4.2, 5.1 (tỉ lệ – pie chart)','Phần 3 (mở bài, Overview)'];
 function plain(s){ return String(s).replace(/[\[\]]/g, ''); }
 function ansText(it, a){
   if(a === undefined || a === null || a === '') return '(bỏ trống)';
@@ -329,7 +395,7 @@ function reportHtml(){
   var diem = sm.max ? Math.round(sm.got / TOTAL * 100) / 10 : 0;
   var muc = diem >= 8.5 ? 'Nắm vững – có thể chuyển sang Map / Process.' : diem >= 7 ? 'Nắm khá – ôn lại các phần chưa đạt 70%.' : diem >= 5 ? 'Nắm một phần – học lại các phần chưa đạt.' : 'Chưa nắm – học lại tài liệu Task 1 từ Phần 1.';
   var h = '<div class="rp"><div class="hd"><img src="../logo.png" alt=""><span class="g">Grow with English</span><span class="m">Tiếng Anh Ms. Minh Thư</span></div>'
-    + '<h1>BÀI LÀM KIỂM TRA IELTS WRITING TASK 1 – ĐỀ SỐ 2</h1><p class="sub">Line graph · Bar chart · Table · Pie chart</p>'
+    + '<h1>BÀI LÀM KIỂM TRA IELTS WRITING TASK 1 – ĐỀ SỐ 2</h1><p class="sub">Line graph · Bar chart · Pie chart – nhìn biểu đồ, tự miêu tả số liệu</p>'
     + '<table><tr><th>Học sinh</th><td>' + esc(name || '…') + '</td><th>Lớp</th><td>' + esc(cls || '…') + '</td><th>Ngày</th><td>' + d.toLocaleDateString('vi-VN') + '</td></tr></table>'
     + '<p><span class="big">' + sm.got + '/' + TOTAL + ' câu</span> &nbsp;·&nbsp; quy ra thang 10: <b>' + diem.toFixed(1).replace('.', ',') + ' điểm</b>' + (sm.cnt < P.length ? ' &nbsp;<span class="no">(mới nộp ' + sm.cnt + '/' + P.length + ' phần)</span>' : '') + '</p>'
     + '<p><b>Mức độ:</b> ' + muc + '</p>'
@@ -345,6 +411,7 @@ function reportHtml(){
     h += '<h2>' + esc(p.t) + ' — ' + S.first[pi] + '/' + p.items.length + '</h2>';
     p.items.forEach(function(it, i){
       var a = A(pi, i), ok = rightAns(it, a), n = START[pi] + i + 1;
+      if(it.ch) h += '<div class="pq">' + chartHtml(D.charts[it.ch]) + '</div>';
       h += '<div class="pq"><p><b>' + n + '.</b> ' + esc(plain(it.q)) + (it.s ? ' <span class="mu">(' + esc(it.s) + ' …)</span>' : '') + '</p>'
         + '<p class="' + (ok ? 'ok' : 'no') + '">' + (ok ? '✓ ' : '✗ ') + 'Bài làm: ' + esc(ansText(it, a)) + '</p>';
       if(!ok) h += '<p>→ ' + (it.t === 'write' ? 'Câu mẫu: ' : 'Đáp án: ') + esc(rightText(it)) + '</p>';
