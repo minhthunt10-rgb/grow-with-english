@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nộp bài · Đề kiểm tra ĐGNL · Tiếng Anh 12</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+/* Phiếu trả lời 100 câu: HS làm đề giấy, nhập đáp án ở đây, nộp 1 lần. Trang KHÔNG chứa đáp án; bảng tính của cô tự chấm. */
+:root{
+  --bg:#f7f6f0; --card:#ffffff; --ink:#22301c; --mute:#5d6957; --line:#e2e4d8;
+  --brand:#3f6e2a; --brand-ink:#ffffff; --hi:#fde5d3; --hi-line:#e8a274; --green:#5a923f; --orange:#e8742f;
+  --ok:#17703f; --ok-bg:#e3f1dc; --bad:#b0391a; --bad-bg:#fde8e3; --chip:#eef4e8;
+  --f-display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a11; --card:#1b2418; --ink:#e7eee2; --mute:#a3b09b; --line:#2e3a29;
+  --brand:#8cc56b; --brand-ink:#0f1f08; --hi:#3e2b1d; --hi-line:#a8643a; --green:#8cc56b; --orange:#f0965c;
+  --ok:#8fd99b; --ok-bg:#1b3a22; --bad:#ffa593; --bad-bg:#3d1f1a; --chip:#232f1f; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.banner{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px 18px}
+.brandrow{display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:10px;border-bottom:3px solid var(--orange);font:italic 700 15px/1.2 "Times New Roman",Georgia,serif}
+.brandrow img{width:40px;height:40px;object-fit:contain;border-radius:8px;flex:0 0 auto}
+.brandrow .gwe{color:var(--green)} .brandrow .msm{color:var(--orange);margin-left:auto;text-align:right}
+.banner h1{color:var(--brand);font:700 26px/1.2 var(--f-display);margin:4px 0 2px}
+.banner p{margin:0;color:var(--mute)}
+.back{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);text-decoration:none}
+.back[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.info{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.info label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.info input,.info select{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-width:0}
+.info select{font-weight:700;color:var(--orange)}
+.rule{grid-column:1/-1;margin:2px 0 0;color:var(--mute);font-size:13px}
+@media(max-width:600px){.info{grid-template-columns:1fr 1fr}.info label:first-child{grid-column:1/-1}}
+h2{font:700 19px/1.3 var(--f-display);margin:0 0 8px;color:var(--orange)}
+.sec+.sec{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:6px 14px}
+.qr{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.qr .n{min-width:30px;font-weight:700;font-size:13px;text-align:right;color:var(--mute)}
+.qr.miss .n{color:var(--bad)}
+.b{font:700 13px var(--f-body);width:30px;height:30px;border-radius:50%;border:1.5px solid var(--hi-line);background:var(--card);color:var(--ink);cursor:pointer;padding:0;flex:0 0 auto}
+.b.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.b:disabled{cursor:default;opacity:.8}
+.bar{position:sticky;bottom:10px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.bar .cnt{font-weight:700;color:var(--brand)}
+.btn{font:600 14px var(--f-body);background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{font-size:13px;color:var(--mute);flex:1 1 220px}
+.msg:empty{display:none}
+.msg.warn{color:var(--bad);font-weight:600}
+.msg.ok{color:var(--ok);font-weight:600}
+.done{background:var(--ok-bg);border-color:var(--ok);text-align:center}
+.done .big{font:700 24px/1.3 var(--f-display);color:var(--ok);margin:2px 0 6px}
+</style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
+</head>
+<body><div class="wrap">
+<header class="banner">
+  <div class="brandrow"><img src="../logo.png" alt="Logo Grow with English"><span class="gwe">Grow with English</span><span class="msm">Tiếng Anh Ms. Minh Thư</span></div>
+  <a class="back" href="../#khoi-12" data-gv hidden>← Kho bài tập · Khối 12</a>
+<script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
+  <h1>Phiếu trả lời · Đề kiểm tra ĐGNL</h1>
+  <p>Tiếng Anh 12 · 100 câu · 60 phút</p>
+</header>
+
+<section class="card info">
+  <label>Họ và tên học sinh *<input id="sName" autocomplete="name" placeholder="VD: Nguyễn Minh Anh"></label>
+  <label>Lớp *<input id="sClass" placeholder="VD: 12A1"></label>
+  <label>Mã đề *<select id="sMa"><option value="">– chọn –</option></select></label>
+  <p class="rule">Làm bài trên đề giấy, rồi chọn đáp án từng câu ở đây. Chọn đúng <b>mã đề</b> in ở góc trên đề. Mỗi em chỉ nộp <b>một lần</b>; điểm và nhận xét cô sẽ gửi sau.</p>
+</section>
+
+<section class="card" id="main"></section>
+
+<div class="bar" id="bar">
+  <span class="cnt" id="cnt">0/100 câu</span>
+  <span class="msg" id="msg">Bấm lại vào chữ đã chọn để bỏ chọn.</span>
+  <button class="btn" id="sub">Nộp bài</button>
+</div>
+</div>
+
+<script>
+/* Link Apps Script của bảng chấm (Google Sheet của cô) — dán vào đây sau khi triển khai. */
+var NOP_URL = '';
+var MA = ['101','102','103'];
+var SECS = [[1,40,'Phần 1 · Câu 1–40 · Chọn từ / cụm từ điền vào chỗ trống'],[41,60,'Phần 2 · Câu 41–60 · Tìm lỗi sai'],[61,80,'Phần 3 · Câu 61–80 · Câu đồng nghĩa'],[81,90,'Phần 4 · Câu 81–90 · Bài đọc 1'],[91,100,'Phần 5 · Câu 91–100 · Bài đọc 2']];
+var KEY = 'gwe-kt-dgnl-lop12', S = {a:{}, sent:null}, confirmBlank = false;
+function $(i){ return document.getElementById(i); }
+try{ var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if(o) S = o; if(!S.a) S.a = {}; }catch(e){}
+function save(){ try{ S.name = $('sName').value; S.cls = $('sClass').value; S.ma = $('sMa').value; localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+MA.forEach(function(m){ var op = document.createElement('option'); op.value = m; op.textContent = m; $('sMa').appendChild(op); });
+$('sName').value = S.name || ''; $('sClass').value = S.cls || ''; $('sMa').value = S.ma || '';
+['sName','sClass','sMa'].forEach(function(i){ $(i).addEventListener('change', save); $(i).addEventListener('input', save); });
+
+function render(){
+  var h = '';
+  SECS.forEach(function(s){
+    h += '<div class="sec"><h2>' + s[2] + '</h2><div class="grid">';
+    for(var q = s[0]; q <= s[1]; q++){
+      h += '<div class="qr" id="r' + q + '"><span class="n">' + q + '.</span>';
+      'ABCD'.split('').forEach(function(L){ h += '<button class="b' + (S.a[q] === L ? ' on' : '') + '" data-q="' + q + '" data-l="' + L + '" aria-label="Câu ' + q + ' ' + L + '">' + L + '</button>'; });
+      h += '</div>';
+    }
+    h += '</div></div>';
+  });
+  $('main').innerHTML = h; count();
+}
+function count(){ var n = 0; for(var q = 1; q <= 100; q++) if(S.a[q]) n++; $('cnt').textContent = n + '/100 câu'; return n; }
+$('main').addEventListener('click', function(e){
+  var b = e.target.closest('.b'); if(!b || S.sent) return;
+  var q = b.dataset.q, L = b.dataset.l;
+  S.a[q] = (S.a[q] === L) ? '' : L; confirmBlank = false;
+  [].forEach.call(document.querySelectorAll('#r' + q + ' .b'), function(x){ x.classList.toggle('on', S.a[q] === x.dataset.l); });
+  $('r' + q).classList.remove('miss'); count(); save();
+});
+
+function lock(){
+  [].forEach.call(document.querySelectorAll('.b'), function(x){ x.disabled = true; });
+  ['sName','sClass','sMa'].forEach(function(i){ $(i).disabled = true; });
+  $('bar').hidden = true;
+  var d = document.createElement('section'); d.className = 'card done';
+  d.innerHTML = '<div class="big">✅ Em đã nộp bài</div><p>' + esc(S.name) + ' · Lớp ' + esc(S.cls) + ' · Mã đề ' + esc(S.ma) + ' · ' + S.sent + '</p><p>Nhớ nộp lại đề giấy cho cô. Điểm và các phần cần ôn cô sẽ gửi sau nhé.</p>';
+  $('main').parentNode.insertBefore(d, $('main'));
+}
+function esc(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+$('sub').addEventListener('click', function(){
+  var msg = $('msg'), name = $('sName').value.trim(), cls = $('sClass').value.trim(), ma = $('sMa').value;
+  if(!name || !cls || !ma){ msg.className = 'msg warn'; msg.textContent = 'Em nhập họ tên, lớp và chọn mã đề ở trên trước nhé.'; (!name ? $('sName') : !cls ? $('sClass') : $('sMa')).focus(); window.scrollTo({top:0, behavior:'smooth'}); return; }
+  var miss = []; for(var q = 1; q <= 100; q++) if(!S.a[q]){ miss.push(q); $('r' + q).classList.add('miss'); }
+  if(miss.length && !confirmBlank){ confirmBlank = true; msg.className = 'msg warn'; msg.textContent = 'Còn ' + miss.length + ' câu chưa chọn (số đỏ): ' + miss.slice(0, 15).join(', ') + (miss.length > 15 ? '…' : '') + '. Câu bỏ trống tính sai. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.'; return; }
+  if(!NOP_URL){ msg.className = 'msg warn'; msg.textContent = 'Trang chưa nối với bảng điểm của cô. Em báo cô nhé.'; return; }
+  var ans = ''; for(var q = 1; q <= 100; q++) ans += S.a[q] || '-';
+  var now = new Date(), t = now.toLocaleString('vi-VN');
+  var payload = {type:'dgnl', id:Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name:name, cls:cls, ma:ma, ans:ans, t:t};
+  $('sub').disabled = true; msg.className = 'msg'; msg.textContent = 'Đang gửi…';
+  fetch(NOP_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
+    .then(function(){ S.sent = t; save(); lock(); window.scrollTo({top:0, behavior:'smooth'}); })
+    .catch(function(){ $('sub').disabled = false; msg.className = 'msg warn'; msg.textContent = 'Chưa gửi được (mất mạng?). Kiểm tra mạng rồi bấm Nộp bài lại.'; });
+});
+
+render();
+if(S.sent) lock();
+</script>
+</body></html>
