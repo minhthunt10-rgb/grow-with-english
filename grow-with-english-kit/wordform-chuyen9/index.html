@@ -82,6 +82,7 @@ h2{font:700 22px/1.2 var(--f-display);margin:0}
 .part{font:700 18px/1.3 var(--f-display);margin:18px 0 0;padding-top:12px;border-top:2px solid var(--line);color:var(--orange)}
 .vq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .vq .mean{font-weight:600}
+.vq .hint{color:#E8742F;font-weight:600;font-size:.92em;white-space:nowrap}
 /* đề kiểm tra */
 .mlink.kt .num{background:var(--brand);color:var(--brand-ink);font-size:15px}
 .timer{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1.5px solid var(--brand);border-radius:12px;padding:8px 14px;font-weight:600}
@@ -197,9 +198,11 @@ function qHtml(i){
   }
   return h + '</div>';
 }
+/* câu B có nghĩa gần nhau trong cùng phần → gợi ý chữ cái đầu để HS phân biệt (số câu trong kho, 1–300) */
+var BHINT = [42,43, 67,68,69,73,74,77,78, 170,172,173, 197,202,203,205, 211,212,215,232, 247,248,249, 271,275,276,296,297];
 function bHtml(i, n){
   var q = WF[i], got = S.b[i] || '', show = S.done, right = show && isRightB(i, got);
-  var h = '<div class="q"><p class="qs vq"><span class="qn">' + n + '</span><span class="tag">' + esc(q[3]) + '</span><span class="mean">' + esc(q[4]) + ':</span>'
+  var h = '<div class="q"><p class="qs vq"><span class="qn">' + n + '</span><span class="tag">' + esc(q[3]) + '</span><span class="mean">' + esc(q[4]) + (BHINT.indexOf(i + 1) >= 0 ? ' <span class="hint">(chữ đầu: ' + esc(q[1][0].charAt(0)) + ')</span>' : '') + ':</span>'
     + '<input class="blank vb' + (show ? (right ? ' ok' : ' bad') : '') + '" data-b="' + i + '" value="' + esc(got) + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (show ? ' readonly' : '') + ' aria-label="Nghĩa câu ' + n + '"></p>';
   if(show) h += '<div class="ex' + (right ? '' : ' bad') + '"><p class="ans">' + (right ? '✓ Đúng: ' : '✗ Đáp án: ') + '<b>' + esc(q[1].join(' / ')) + '</b> <span class="msg">(câu ' + (i + 1) + ' bài A)</span></p></div>';
   return h + '</div>';
