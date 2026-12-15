@@ -403,8 +403,8 @@ function build(){
   var tAll = shuffle(IT.map(function(_, i){ return i; }), rng(B * 7777)).slice(0, N_TYPE), tVE = [], tEV = [], half = Math.floor(tAll.length / 2);
   tAll.forEach(function(i){ if(typeable(i) && tVE.length < half) tVE.push(i); else tEV.push(i); });
   while(tVE.length < half){ var mv = -1; for(var k = 0; k < tEV.length; k++) if(typeable(tEV[k])){ mv = k; break; } if(mv < 0) break; tVE.push(tEV.splice(mv, 1)[0]); }
-  add({key:'F', kind:'type', name:'Viết từ', icon:'⌨️', skill:'Chính tả', lead:'Câu <b>Anh → Việt</b>: đọc từ tiếng Anh, gõ nghĩa tiếng Việt. Câu <b>Việt → Anh</b>: đọc nghĩa, gõ từ tiếng Anh. Mỗi câu có 2 lần thử.',
-    qs:shuffle(tEV.map(function(i){ return {it:IT[i], idx:i, dir:'ev'}; }).concat(tVE.map(function(i){ return {it:IT[i], idx:i, dir:'ve'}; })), rng(B * 7789))});
+  add({key:'F', kind:'type', name:'Viết từ', icon:'⌨️', skill:'Chính tả', lead:'<b>Lượt 1 · Anh → Việt</b>: đọc từ tiếng Anh, gõ nghĩa tiếng Việt có dấu. Xong lượt 1 tới <b>Lượt 2 · Việt → Anh</b>: đọc nghĩa, gõ từ tiếng Anh. Mỗi câu có 2 lần thử.',
+    qs:tEV.map(function(i){ return {it:IT[i], idx:i, dir:'ev'}; }).concat(tVE.map(function(i){ return {it:IT[i], idx:i, dir:'ve'}; }))});
   var seen = {}, sp = [];
   shuffle(IT.map(function(_, i){ return i; }), rng(B * 104729)).forEach(function(i){ var k = bare(IT[i]); if(!seen[k] && sp.length < N_SPEAK){ seen[k] = 1; sp.push(i); } });
   add({key:'G', kind:'speak', name:'Luyện nói', icon:'🎤', skill:'Phát âm', lead:'Bấm loa nghe mẫu, rồi bấm <b>🎤 Bấm để nói</b> và đọc to. Mỗi từ có 3 lần thử, máy nghe ra đúng là được điểm.',
@@ -575,15 +575,16 @@ function cheerHtml(p, pos){
 /* ----- viết từ ----- */
 function typeQ(q){
   var it = q.it, w = bare(it), st = S.w[q.id] || {t:0}, over = st.ok || st.t >= TYPE_TRY;
+  if(q.dir === 've' && q.part.qs.some(function(x){ return x.dir === 'ev'; })) var lv = '<p class="hint" style="margin:0 0 6px"><b>Lượt 2 · Việt → Anh:</b> đọc nghĩa, gõ từ tiếng Anh.</p>';
   if(q.dir === 'ev'){
-    var g = '<p class="hint" style="margin:4px 0 0"><b>Anh → Việt:</b> gõ nghĩa tiếng Việt của từ này, <b>nhớ gõ có dấu</b>.</p>';
+    var g = '<p class="hint" style="margin:4px 0 0"><b>Lượt 1 · Anh → Việt:</b> gõ nghĩa tiếng Việt của từ này, <b>nhớ gõ có dấu</b>.</p>';
     g = '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(w) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="tag">' + esc(posLabel(it.p)) + '</span> <span class="ipa">' + esc(it.i || '') + '</span></div></div>' + g;
     g += '<div class="typebox"><input id="typeIn" data-tq="' + q.id + '" autocomplete="off" spellcheck="false" placeholder="Gõ nghĩa tiếng Việt có dấu…" value="' + esc(st.v || '') + '"' + (over ? ' disabled class="' + (st.ok ? 'ok' : 'bad') + '"' : '') + '>' + (over ? '' : '<button class="btn" data-check="' + q.id + '">Kiểm tra</button>') + '</div>';
     if(!over && st.t) g += '<p class="msg warn" style="margin-top:8px">Chưa đúng (em gõ “' + esc(st.v) + '”). Gợi ý: nghĩa bắt đầu bằng “' + esc(String(it.vi).split(/[ ,;(]/)[0]) + '…”. Em còn 1 lần thử.</p>';
     if(over) g += '<p class="msg ' + (st.ok ? 'ok' : 'warn') + '" style="margin-top:8px">Nghĩa: <b>' + esc(it.vi) + '</b></p>';
     return g;
   }
-  var h = '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:20px">' + esc(it.vi) + '</span><br><span class="tag">' + esc(posLabel(it.p)) + '</span></div></div>';
+  var h = (lv || '') + '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:20px">' + esc(it.vi) + '</span><br><span class="tag">' + esc(posLabel(it.p)) + '</span></div></div>';
   h += '<div class="letters" aria-label="Số chữ cái">' + esc(pattern(w, st.t >= 1 && !st.ok ? 2 : 1)) + '</div>';
   h += '<p class="hint" style="margin:2px 0 0">' + w.replace(/[^a-zA-Z]/g, '').length + ' chữ cái' + (w.indexOf(' ') >= 0 ? ' · ' + w.split(' ').length + ' từ' : '') + '</p>';
   h += '<div class="typebox"><input id="typeIn" data-tq="' + q.id + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh…" value="' + esc(st.v || '') + '"' + (over ? ' disabled class="' + (st.ok ? 'ok' : 'bad') + '"' : '') + '>' + (over ? '' : '<button class="btn" data-check="' + q.id + '">Kiểm tra</button>') + '</div>';
