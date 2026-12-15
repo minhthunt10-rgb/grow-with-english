@@ -423,7 +423,7 @@ function build(){
       synQs.push({it:it, mode:f, o:o, a:o.indexOf(good)});
     });
   });
-  if(synQs.length) add({key:'H', kind:'syn', name:'Đồng – trái nghĩa', icon:'🔁', skill:'Từ vựng', lead:'Đọc từ, rồi chọn từ <b>đồng nghĩa (=)</b> hoặc <b>trái nghĩa (≠)</b> theo yêu cầu.', qs:shuffle(synQs, r2).slice(0, N_SYN)});
+  if(synQs.length) add({key:'H', kind:'syn', name:'Đồng – trái nghĩa', icon:'🔁', skill:'Từ vựng', lead:'<b>Lượt 1 · Đồng nghĩa (=)</b>: chọn từ cùng nghĩa. Xong lượt 1 tới <b>Lượt 2 · Trái nghĩa (≠)</b>: chọn từ ngược nghĩa.', qs:(function(){ var sy = shuffle(synQs.filter(function(q){ return q.mode === 'sy'; }), r2), an = shuffle(synQs.filter(function(q){ return q.mode === 'an'; }), r2), ns = Math.min(sy.length, Math.max(N_SYN - an.length, Math.ceil(N_SYN / 2))); return sy.slice(0, ns).concat(an.slice(0, N_SYN - Math.min(ns, sy.length))); })()});
   STEPS = [{key:'cards', name:'Thẻ từ', icon:'📚'}].concat(PARTS).concat([{key:'res', name:'Kết quả', icon:'🏆'}]);
 }
 function sim(a, b){ var s = 0; if(a[0] === b[0]) s += 2; if(a.slice(-2) === b.slice(-2)) s += 1; if((a.indexOf(' ') < 0) === (b.indexOf(' ') < 0)) s += 1.5; return s - Math.abs(a.length - b.length) / 3; }
@@ -547,7 +547,7 @@ function qOneHtml(p){
     var v = S.a[q.id], fill = v === undefined ? '&nbsp;' : esc(q.o[v]), cls = 'gap' + (answered ? (right(q) ? ' ok' : ' bad') : '');
     h += '<div class="prompt">' + esc(it.s).replace('___', '<span class="' + cls + '">' + fill + '</span>') + '</div>' + optsHtml(q);
   } else if(p.kind === 'syn'){
-    h += '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(bare(it)) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="tag">' + esc(posLabel(it.p)) + '</span> <span class="hint">' + esc(it.vi) + '</span></div></div><p class="prompt" style="font-size:16px;margin:10px 0 0">Chọn từ <b>' + (q.mode === 'sy' ? 'ĐỒNG NGHĨA (=)' : 'TRÁI NGHĨA (≠)') + '</b> với <b>' + esc(bare(it)) + '</b>:</p>' + optsHtml(q);
+    h += '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(bare(it)) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="tag">' + esc(posLabel(it.p)) + '</span> <span class="hint">' + esc(it.vi) + '</span></div></div><p class="prompt" style="font-size:16px;margin:10px 0 0">' + (q.part.qs.some(function(x){ return x.mode !== q.mode; }) ? '<span class="tag">Lượt ' + (q.mode === 'sy' ? '1' : '2') + '</span> ' : '') + 'Chọn từ <b>' + (q.mode === 'sy' ? 'ĐỒNG NGHĨA (=)' : 'TRÁI NGHĨA (≠)') + '</b> với <b>' + esc(bare(it)) + '</b>:</p>' + optsHtml(q);
   } else if(p.kind === 'type'){
     h += typeQ(q);
   } else if(p.kind === 'speak'){
