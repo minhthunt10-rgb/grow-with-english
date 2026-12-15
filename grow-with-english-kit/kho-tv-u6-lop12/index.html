@@ -354,8 +354,8 @@ function group(p){ var k = p.replace(/\s*\(U\)/, '').split('/')[0].trim(); retur
 function pattern(word, show){
   return word.split('').map(function(c, i){ if(c === ' ') return ' '; if(c === '-' || c === "'") return c; return i < show ? c : '_'; }).join(' ');
 }
-function viNorm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
-function viPre(s){ return s.replace(/^(su|viec|nguoi|mot cach|tinh|duoc|co|cai|nhung|cac|thuoc|mang tinh|bi) /, ''); }
+function viNorm(s){ return String(s || '').toLowerCase().normalize('NFC').replace(/[^0-9a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function viPre(s){ return s.replace(/^(sự|việc|người|một cách|tính|được|có|cái|những|các|thuộc|mang tính|bị) /, ''); }
 function viOk(v, vi){
   var u = viPre(viNorm(v)); if(u.length < 2) return false;
   var raw = String(vi || ''), segs = [raw, raw.replace(/\([^)]*\)/g, ' ')].concat(raw.replace(/\([^)]*\)/g, ' ').split(/[,;\/]/));
@@ -576,9 +576,9 @@ function cheerHtml(p, pos){
 function typeQ(q){
   var it = q.it, w = bare(it), st = S.w[q.id] || {t:0}, over = st.ok || st.t >= TYPE_TRY;
   if(q.dir === 'ev'){
-    var g = '<p class="hint" style="margin:4px 0 0"><b>Anh → Việt:</b> gõ nghĩa tiếng Việt của từ này (có dấu hay không dấu đều được).</p>';
+    var g = '<p class="hint" style="margin:4px 0 0"><b>Anh → Việt:</b> gõ nghĩa tiếng Việt của từ này, <b>nhớ gõ có dấu</b>.</p>';
     g = '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(w) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="tag">' + esc(posLabel(it.p)) + '</span> <span class="ipa">' + esc(it.i || '') + '</span></div></div>' + g;
-    g += '<div class="typebox"><input id="typeIn" data-tq="' + q.id + '" autocomplete="off" spellcheck="false" placeholder="Gõ nghĩa tiếng Việt…" value="' + esc(st.v || '') + '"' + (over ? ' disabled class="' + (st.ok ? 'ok' : 'bad') + '"' : '') + '>' + (over ? '' : '<button class="btn" data-check="' + q.id + '">Kiểm tra</button>') + '</div>';
+    g += '<div class="typebox"><input id="typeIn" data-tq="' + q.id + '" autocomplete="off" spellcheck="false" placeholder="Gõ nghĩa tiếng Việt có dấu…" value="' + esc(st.v || '') + '"' + (over ? ' disabled class="' + (st.ok ? 'ok' : 'bad') + '"' : '') + '>' + (over ? '' : '<button class="btn" data-check="' + q.id + '">Kiểm tra</button>') + '</div>';
     if(!over && st.t) g += '<p class="msg warn" style="margin-top:8px">Chưa đúng (em gõ “' + esc(st.v) + '”). Gợi ý: nghĩa bắt đầu bằng “' + esc(String(it.vi).split(/[ ,;(]/)[0]) + '…”. Em còn 1 lần thử.</p>';
     if(over) g += '<p class="msg ' + (st.ok ? 'ok' : 'warn') + '" style="margin-top:8px">Nghĩa: <b>' + esc(it.vi) + '</b></p>';
     return g;
