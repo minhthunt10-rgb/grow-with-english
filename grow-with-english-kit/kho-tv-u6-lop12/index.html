@@ -213,6 +213,12 @@ html body .banner .brandrow .msm{font-size:19px}
 html body.play .banner .brandrow .msm{font-size:16px}
 html body .banner a.hot:hover{text-decoration:underline}
 @media(max-width:560px){html body.play .brandrow .gwe{display:none}html body .banner a.hot,html body .banner a.hot:not(.back):not(.btn){float:none;display:block;margin:0 0 2px;font-size:12px}}
+html body.play .banner h1{white-space:normal;overflow:visible;line-height:1.3}
+html body .banner .hotbox{float:right;text-align:right;margin:0 0 0 12px}
+html body .banner .hotbox .slg{display:block;font:italic 600 14px/1.3 var(--f-display);color:#fff}
+html body .banner .hotbox a.hot,html body .banner .hotbox a.hot:not(.back):not(.btn){float:none;display:block;margin:1px 0 0;font-size:11.5px;opacity:.88}
+html body.play .banner .hotbox .slg{font-size:12.5px}
+@media(max-width:560px){html body .banner .hotbox{float:none;text-align:left;margin:0 0 3px}html body .banner .hotbox .slg{font-size:12px}html body .banner .hotbox a.hot,html body .banner .hotbox a.hot:not(.back):not(.btn){font-size:11px;text-align:left}}
 </style>
 <script src="../config.js"></script>
 <script src="data.js?v=20261215a"></script>
@@ -220,7 +226,7 @@ html body .banner a.hot:hover{text-decoration:underline}
 </head>
 <body><div class="wrap">
 <header class="banner">
-  <div class="brandrow"><img src="../logo.png" alt="Logo Grow with English"><span class="gwe">Grow with English</span><span class="msm">Tiếng Anh Ms. Minh Thư</span></div><a class="hot" href="https://zalo.me/0966101957" target="_blank" rel="noopener">Test đầu vào &amp; học thử miễn phí · Liên hệ 0966.101.957</a>
+  <div class="brandrow"><img src="../logo.png" alt="Logo Grow with English"><span class="gwe">Grow with English</span><span class="msm">Tiếng Anh Ms. Minh Thư</span></div><div class="hotbox"><span class="slg">Đồng hành cùng các con học tốt tiếng Anh hơn mỗi ngày</span><a class="hot" href="https://zalo.me/0966101957" target="_blank" rel="noopener">Test đầu vào &amp; học thử miễn phí · Liên hệ 0966.101.957</a></div>
   <a class="back" href="../#kho-flashcard" data-gv hidden>← Kho bài tập</a><a class="back" id="toList" href="./" hidden>← Danh sách bài</a>
 <script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
   <h1 id="h1">Bộ flashcard Unit 6 · Lớp 12</h1>
@@ -788,7 +794,8 @@ function resultHtml(){
   h += '<div class="nav"><button class="btn ghost" data-act="redo">Làm lại để ôn</button>' + (B < LESSONS.length && LESSONS[B].items.length ? '<a class="btn" href="?b=' + (B + 1) + '">Sang Bài ' + (B + 1) + ' →</a>' : '') + '</div>';
   return h;
 }
-function title(){ return 'Bài ' + B + ' · ' + LS.t; }
+var KHOI_ = '12';
+function title(){ return 'Lớp ' + KHOI_ + ' · Bài ' + B + ' · ' + (LS.te ? LS.te + ' (' + LS.t + ')' : LS.t); }
 function render(){
   var st = STEPS[S.step], h = '<div class="card"><div class="toprow"><button class="sfx" data-act="sfx" aria-pressed="' + SFX + '">' + (SFX ? '🔔 Âm thanh: Bật' : '🔕 Âm thanh: Tắt') + '</button></div>' + tabsHtml();
   if(st.key === 'cards') h += cardsHtml();
@@ -905,7 +912,7 @@ else {
   if(!(S.step < STEPS.length) || !unlocked(S.step)) S.step = 0;
   $('h1').textContent = title();
   $('sub').textContent = (UNITS[LS.u] || '') + ' · Global Success 12 · ' + LS.sub.replace(/^Unit \d+ · /, '');
-  document.title = title() + ' · Lớp 12';
+  document.title = title();
   render();
 }
 </script>

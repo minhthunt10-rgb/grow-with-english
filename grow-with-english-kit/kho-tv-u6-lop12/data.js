@@ -3,7 +3,7 @@
            x đáp án điền vào ___ (mặc định = w) · o 3 phương án nhiễu · sy đồng nghĩa · an trái nghĩa · nt lưu ý */
 window.KHO_UNITS = {"6":"Unit 6 · Artificial Intelligence"};
 window.KHO_LESSONS = [
-{u:6, t:"AI, máy móc & công nghệ thông minh", sub:"Unit 6 · từ 1–30", items:[
+{u:6, te:"AI, Machines & Smart Technology", t:"AI, máy móc & công nghệ thông minh", sub:"Unit 6 · từ 1–30", items:[
  {"w":"artificial intelligence (AI)","p":"np","i":"/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/","vi":"trí tuệ nhân tạo","e":"🤖","s":"Many hospitals now use ___ to read X-rays faster than doctors.","sv":"Nhiều bệnh viện hiện dùng trí tuệ nhân tạo để đọc phim X-quang nhanh hơn bác sĩ.","x":"artificial intelligence","o":["distance learning","critical thinking","voice command"],"sy":"machine intelligence","an":"human intelligence"},
  {"w":"intelligent","p":"adj","i":"/ɪnˈtelɪdʒənt/","vi":"thông minh","e":"🧠","s":"Dolphins are very ___ animals; they can learn tricks quickly.","sv":"Cá heo là loài vật rất thông minh; chúng học trò nhanh.","o":["obsolete","tedious","repetitive"],"sy":"smart, clever","an":"stupid, unintelligent","nt":"\"artificial intelligence\" không dùng mạo từ \"the\""},
  {"w":"machine learning","p":"np","i":"/məˈʃiːn ˌlɜːnɪŋ/","vi":"học máy","e":"📈","s":"Thanks to ___, the spam filter gets better every time we mark a junk email.","sv":"Nhờ học máy, bộ lọc thư rác tốt hơn mỗi lần ta đánh dấu một thư rác.","o":["voice command","digital portfolio","distance learning"]},
@@ -35,7 +35,7 @@ window.KHO_LESSONS = [
  {"w":"identity","p":"n","i":"/aɪˈdentəti/","vi":"danh tính","e":"🪪","s":"The police are trying to find out the ___ of the thief.","sv":"Cảnh sát đang cố tìm ra danh tính tên trộm.","o":["accuracy","maintenance","feedback"],"sy":"identification"},
  {"w":"security","p":"n","i":"/sɪˈkjʊərəti/","vi":"an ninh, bảo mật","e":"🔐","s":"Use a strong password to improve the ___ of your account.","sv":"Hãy dùng mật khẩu mạnh để tăng tính bảo mật cho tài khoản của bạn.","o":["evolution","milestone","feedback"],"sy":"safety, protection","an":"danger, insecurity"}
 ]},
-{u:6, t:"AI trong học tập & mặt trái của công nghệ", sub:"Unit 6 · từ 31–60", items:[
+{u:6, te:"AI in Learning & the Downsides of Technology", t:"AI trong học tập & mặt trái của công nghệ", sub:"Unit 6 · từ 31–60", items:[
  {"w":"interact","p":"v","i":"/ˌɪntərˈækt/","vi":"tương tác","e":"🤝","s":"Children learn social skills when they ___ with other kids.","sv":"Trẻ học kỹ năng xã hội khi tương tác với các bạn khác.","o":["upgrade","automate","upload"],"sy":"communicate"},
  {"w":"interactive","p":"adj","i":"/ˌɪntərˈæktɪv/","vi":"mang tính tương tác","e":"🖱️","s":"The museum has ___ screens that answer visitors' questions.","sv":"Bảo tàng có màn hình tương tác trả lời câu hỏi của khách.","o":["obsolete","tedious","dependent"],"sy":"two-way","an":"passive"},
  {"w":"capable","p":"adj","i":"/ˈkeɪpəbl/","vi":"có khả năng","e":"💪","s":"This drone is ___ of flying for two hours without recharging.","sv":"Chiếc máy bay không người lái này có khả năng bay hai giờ mà không cần sạc.","o":["able","dependent","obsolete"],"sy":"able","an":"incapable, unable","nt":"capable OF + V-ing, nhưng able TO + V"},
@@ -67,7 +67,7 @@ window.KHO_LESSONS = [
  {"w":"ethical","p":"adj","i":"/ˈeθɪkl/","vi":"(thuộc) đạo đức","e":"⚖️","s":"Is it ___ to use AI to write your essay and say it is your own work?","sv":"Dùng AI viết bài luận rồi nói là của mình có đạo đức không?","o":["robotic","digital","virtual"],"sy":"moral","an":"unethical"},
  {"w":"intervention","p":"n","i":"/ˌɪntəˈvenʃn/","vi":"sự can thiệp","e":"✋","s":"The fight stopped only after the teacher's ___.","sv":"Vụ đánh nhau chỉ dừng lại sau khi thầy giáo can thiệp.","o":["accuracy","automation","identity"],"sy":"involvement, interference"}
 ]},
-{u:6, t:"Cụm từ chủ đề AI", sub:"Unit 6 · 14 cụm từ", items:[
+{u:6, te:"AI Topic Phrases", t:"Cụm từ chủ đề AI", sub:"Unit 6 · 14 cụm từ", items:[
  {"w":"be capable of + V-ing","p":"phr","i":"","vi":"có khả năng làm gì","e":"💡","s":"This robot is capable ___ recognising 50 different faces.","sv":"Rô bốt này có khả năng nhận ra 50 khuôn mặt khác nhau.","x":"of","o":["to","for","at"],"sy":"be able to"},
  {"w":"benefit from sth","p":"phr","i":"","vi":"hưởng lợi từ","e":"🎁","s":"Weak students can benefit ___ personalised lessons.","sv":"Học sinh yếu có thể hưởng lợi từ các bài học cá nhân hóa.","x":"from","o":["of","with","at"],"sy":"gain from"},
  {"w":"take over (sth)","p":"phr","i":"","vi":"tiếp quản, đảm nhận (thay người khác)","e":"🔀","s":"Will robots take ___ the jobs of cashiers in supermarkets?","sv":"Liệu rô bốt có thay thế công việc thu ngân ở siêu thị?","x":"over","o":["off","up","after"],"sy":"take control of"},
@@ -83,7 +83,7 @@ window.KHO_LESSONS = [
  {"w":"free up time for sth","p":"phr","i":"","vi":"dành ra thời gian cho","e":"⏳","s":"A dishwasher can free ___ time for you to relax after dinner.","sv":"Máy rửa bát có thể giúp bạn có thêm thời gian nghỉ ngơi sau bữa tối.","x":"up","o":["off","out","on"]},
  {"w":"at any time of the day","p":"phr","i":"","vi":"vào bất cứ lúc nào trong ngày","e":"🕰️","s":"You can call the hotline at any ___ of the day.","sv":"Bạn có thể gọi đường dây nóng vào bất cứ lúc nào trong ngày.","x":"time","o":["while","clock","period"]}
 ]},
-{u:6, t:"Mở rộng 1 · Họ từ (word form)", sub:"Unit 6 · intelligence → evolve", items:[
+{u:6, te:"Extension 1 · Word Families", t:"Mở rộng 1 · Họ từ (word form)", sub:"Unit 6 · intelligence → evolve", items:[
  {"w":"intelligence","p":"n","i":"/ɪnˈtelɪdʒəns/","vi":"trí thông minh, trí tuệ","e":"🧠","s":"Reading widely can improve your general ___.","sv":"Đọc nhiều có thể nâng cao trí tuệ nói chung của bạn.","o":["intelligent","intelligently","unintelligent"],"sy":"intellect"},
  {"w":"intelligently","p":"adv","i":"/ɪnˈtelɪdʒəntli/","vi":"một cách thông minh","e":"💡","s":"She answered the difficult question very ___.","sv":"Cô ấy trả lời câu hỏi khó rất thông minh.","o":["intelligent","intelligence","unintelligent"]},
  {"w":"active","p":"adj","i":"/ˈæktɪv/","vi":"hoạt động, năng động","e":"🏃","s":"My grandfather is still very ___; he jogs every morning.","sv":"Ông tôi vẫn rất năng động; sáng nào ông cũng chạy bộ.","o":["activate","activity","activation"]},
@@ -115,7 +115,7 @@ window.KHO_LESSONS = [
  {"w":"imitation","p":"n","i":"/ˌɪmɪˈteɪʃn/","vi":"sự bắt chước; đồ giả","e":"👜","s":"That bag isn't real leather; it's a cheap ___.","sv":"Cái túi đó không phải da thật; đó là hàng nhái rẻ tiền.","o":["imitate","imitator","imitating"]},
  {"w":"evolve","p":"v","i":"/iˈvɒlv/","vi":"tiến hóa, phát triển","e":"🐛","s":"Mobile phones have ___ from simple devices into small computers.","sv":"Điện thoại di động đã phát triển từ thiết bị đơn giản thành máy tính nhỏ.","x":"evolved","o":["evolution","evolutionary","revolution"]}
 ]},
-{u:6, t:"Mở rộng 2 · Cụm từ đi kèm (collocation)", sub:"Unit 6 · 30 cụm từ", items:[
+{u:6, te:"Extension 2 · Collocations", t:"Mở rộng 2 · Cụm từ đi kèm (collocation)", sub:"Unit 6 · 30 cụm từ", items:[
  {"w":"emotional intelligence","p":"phr","i":"","vi":"trí tuệ cảm xúc","e":"💗","s":"Good leaders need ___ intelligence to understand their team.","sv":"Người lãnh đạo giỏi cần trí tuệ cảm xúc để hiểu đội ngũ của mình.","x":"emotional","o":["emotion","emotionally","emotive"]},
  {"w":"activate the alarm","p":"phr","i":"","vi":"kích hoạt chuông báo động","e":"🚨","s":"Opening the window at night will ___ the alarm.","sv":"Mở cửa sổ vào ban đêm sẽ kích hoạt chuông báo động.","x":"activate","o":["active","activity","actively"]},
  {"w":"get sth activated","p":"phr","i":"","vi":"cho kích hoạt cái gì","e":"💳","s":"You must get your new bank card ___ before using it.","sv":"Bạn phải cho kích hoạt thẻ ngân hàng mới trước khi dùng.","x":"activated","o":["activate","activating","activation"]},
