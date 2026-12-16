@@ -156,7 +156,7 @@ function key(s,i){return s+'-'+i}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function plain(t){return String(t).replace(/<[^>]+>/g,'')}
 function secById(id){return SECTIONS.filter(function(s){return s.id===id})[0]}
-function norm(t){return String(t||'').toLowerCase().replace(/\s+/g,' ').trim()}
+function norm(t){return String(t||'').toLowerCase().replace(/[‘’`]/g,"'").replace(/\s+([,.!?])/g,"$1").replace(/[.!?]+\s*$/,"").replace(/\s+/g,' ').trim()}
 function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2600)}
 function scored(sec){return sec.qs.filter(function(q){return q.t!=='trans'})}
 function secLabel(s){return s.grp+' - '+s.title}
