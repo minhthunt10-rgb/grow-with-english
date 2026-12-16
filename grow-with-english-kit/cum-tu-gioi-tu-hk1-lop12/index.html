@@ -100,6 +100,7 @@ h3:first-child{margin-top:0}
 .tab{min-width:0;overflow:hidden;font:600 12px var(--f-body);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 8px;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
 .tab b{color:var(--orange)} .tab span{margin-left:auto;flex:0 0 auto;font-weight:500;font-size:12px;color:var(--mute);background:var(--chip);border-radius:999px;padding:0 7px}
 .tab.full span{background:var(--ok-bg);color:var(--ok)}
+.tab.lock{opacity:.55;border-style:dashed}
 .tab.on{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)} .tab.on b{color:var(--brand-ink)} .tab.on span{background:rgba(255,255,255,.25);color:var(--brand-ink)}
 .fb{margin:3px 0;font-size:14px}.fb.err{color:var(--bad);font-weight:600}.fb.miss{color:var(--ink)}.fb.spell{color:var(--mute)}
 .pdfcard{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -215,11 +216,18 @@ function answered(x){ var a = S.a[x.id]; return x.it.t === 'mcq' ? a !== undefin
 function partScore(pi){ var n = 0; P[pi].items.forEach(function(it, i){ if(isRight(X(pi, i))) n++; }); return n; }
 function partDone(pi){ var n = 0; P[pi].items.forEach(function(it, i){ if(answered(X(pi, i))) n++; }); return n; }
 
+/* Phần J (điền cụm từ) + K (nghĩa cụm từ) có đáp án của các phần trước → LÀM CUỐI:
+   khóa đến khi nộp đủ A–I; đã mở phần cuối thì không quay lại A–I cho tới khi nộp xong J, K. */
+var FIN = 9, WARN = '';
+function preDone(){ for(var k = 0; k < FIN; k++) if(S.first[k] === undefined) return false; return true; }
+function allDone(){ for(var k = 0; k < P.length; k++) if(S.first[k] === undefined) return false; return true; }
+function blocked(t){ if(t >= FIN) return !preDone(); return !!S.finOpen && !allDone(); }
 function tabsHtml(){
   var h = '<nav class="tabs" role="tablist">';
   P.forEach(function(p, pi){
     var tot = p.items.length, lab, st = '';
     if(S.first[pi] !== undefined){ lab = '✓ ' + S.first[pi] + '/' + tot; st = ' full'; } else lab = partDone(pi) + '/' + tot;
+    if(blocked(pi) && pi !== S.tab){ lab = '🔒'; st += ' lock'; }
     h += '<button class="tab' + (pi === S.tab ? ' on' : '') + st + '" data-tab="' + pi + '" role="tab"><b>' + LT[pi] + '</b> ' + esc(TAB[pi]) + '<span>' + lab + '</span></button>';
   });
   return h + '</nav>';
@@ -233,9 +241,12 @@ function summary(){
 
 function render(){
   if(S.tab === undefined || S.tab >= P.length) S.tab = 0;
+  if(blocked(S.tab)){ var f0 = 0; while(f0 < P.length - 1 && (blocked(f0) || S.first[f0] !== undefined)) f0++; S.tab = f0; }
   var pi = S.tab, p = P[pi], done = !!S.dn[pi], sm = summary();
   var h = '<p class="lead">Đề có ' + P.length + ' phần, ' + TOTAL + ' câu. Mỗi lần làm <b>một phần</b>, xong bấm <b>Nộp phần</b> ở cuối.'
     + (sm.cnt ? ' Đã nộp ' + sm.cnt + '/' + P.length + ' phần · đúng ' + sm.got + '/' + sm.max + ' câu.' : '') + '</p>';
+  h += '<div class="note">🔒 Phần <b>J – Điền cụm từ</b> và <b>K – Nghĩa cụm từ</b> làm <b>CUỐI CÙNG</b>: chỉ mở được khi đã nộp đủ phần A – I. Đã mở phần J/K thì <b>không quay lại</b> các phần trước được cho đến khi nộp xong cả J và K.</div>';
+  if(WARN){ h += '<p class="msg warn">' + WARN + '</p>'; WARN = ''; }
   h += tabsHtml();
   h += '<h3>' + esc(p.t) + '</h3><p class="lead">' + esc(p.lead) + '</p>';
   if(done){
@@ -277,7 +288,7 @@ function render(){
   if(done && p.dich) h += '<div class="ex"><p class="vi"><b>Dịch bài đọc:</b> ' + esc(p.dich) + '</p></div>';
   h += '<div class="row">';
   if(!done) h += '<button class="btn" data-act="submit">Nộp phần ' + LT[pi] + '</button><span class="msg" id="subMsg"></span>';
-  else h += '<button class="btn ghost" data-act="redo">Làm lại phần này để ôn</button>';
+  else if(pi >= FIN || !S.finOpen || allDone()) h += '<button class="btn ghost" data-act="redo">Làm lại phần này để ôn</button>';
   if(pi < P.length - 1) h += '<button class="btn' + (done ? '' : ' ghost') + '" data-tab="' + (pi + 1) + '">Phần tiếp: ' + esc(TAB[pi + 1]) + ' →</button>';
   h += '</div>';
   $('main').innerHTML = h;
@@ -416,7 +427,15 @@ function makePdf(){
     next();
   });
 }
-function goTab(t){ S.tab = t; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
+function goTab(t){
+  if(t === S.tab) return;
+  if(t >= FIN && !preDone()){ WARN = '🔒 Phần ' + LT[t] + ' làm cuối cùng. Em nộp đủ các phần A – I trước đã nhé.'; render(); return; }
+  if(t < FIN && S.finOpen && !allDone()){ WARN = '🔒 Em đã mở phần cuối nên không quay lại phần trước được. Nộp xong cả phần J và K rồi mới xem lại được nhé.'; render(); return; }
+  if(t >= FIN && !S.finOpen){
+    if(!confirm('Phần J và K làm CUỐI CÙNG. Khi đã mở, em sẽ KHÔNG quay lại xem các phần A – I được cho đến khi nộp xong J và K. Em mở phần cuối nhé?')) return;
+    S.finOpen = true;
+  }
+  S.tab = t; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
 
 document.addEventListener('click', function(e){
   var o = e.target.closest('.opt');
