@@ -119,6 +119,15 @@ h3:first-child{margin-top:0}
 .rp .pq p{margin:1px 0}.rp .ok{color:#17703f}.rp .no{color:#b0391a}.rp .er{color:#b0391a;font-size:12px}.rp .mu{color:#5d6957;font-size:12px}
 .rp .gvnx{border:1.5px solid #e8742f;border-radius:8px;padding:8px 12px;margin-top:12px;min-height:90px}
 @media print{body>*{display:none!important}#pdfBox{display:block!important;position:static}#pdfBox .rp{width:auto;padding:0}}
+.wl summary{cursor:pointer;font:700 17px/1.3 var(--f-display);color:var(--brand)}
+.wl .wln{margin:6px 0 10px;color:var(--muted,#6b6b6b);font-size:14px}
+.wl .fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.wl .fam{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.wl .fam b.root{display:block;color:var(--orange);font-size:15px;margin-bottom:4px}
+.wl .wlr{display:grid;grid-template-columns:42px 1fr;gap:6px;align-items:baseline;font-size:14px;line-height:1.45;margin:2px 0}
+.wl .wlt{text-align:center;white-space:nowrap;font:700 11px/1 var(--f-body);padding:3px 6px;border-radius:6px;background:var(--chip);color:var(--brand)}
+.wl .wlw{font-weight:700} .wl .wlm{color:var(--muted,#6b6b6b)}
+.wl .go{margin-top:12px}
 </style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
 </head>
 <body><div class="wrap">
@@ -127,7 +136,7 @@ h3:first-child{margin-top:0}
   <a class="back" href="../#khoi-10" data-gv hidden>← Kho bài tập · Khối 10</a>
 <script>try{if(localStorage.getItem("gwe-gv")==="1")[].forEach.call(document.querySelectorAll("[data-gv]"),function(a){a.hidden=false})}catch(e){}</script>
   <h1>Ôn tập cuối HKI · Từ loại – Lớp 10</h1>
-  <p>Unit 1–5 · 5 chặng nhỏ, 40 câu</p>
+  <p>Unit 1–5 · Xem bảng từ loại → phân biệt → điền từ · 40 câu</p>
 </header>
 
 
@@ -137,13 +146,25 @@ h3:first-child{margin-top:0}
   <p class="rule" id="rule"></p>
 </section>
 
+<section class="card wl" id="wl" hidden></section>
 <section class="card" id="main"></section>
 <section class="card pdfcard"><h3>📄 Xuất PDF bài làm</h3><p class="lead" id="pdfInfo" style="margin:0;flex:1 1 300px"></p><button class="btn" data-act="pdf">Tải PDF bài làm</button><button class="btn ghost" data-act="print">In / Lưu PDF</button><span class="msg" id="pdfMsg"></span></section>
 <div id="pdfBox"></div>
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script>
+/* Bảng danh sách từ (window.NP.list): HS xem nghĩa trước khi làm bài. */
+(function(){var L=window.NP.list,box=document.getElementById('wl');if(!L||!box)return;
+var T={'n':'Danh từ','v':'Động từ','adj':'Tính từ','adv':'Trạng từ','v / n':'Động từ / Danh từ','n / v':'Danh từ / Động từ'};
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var x='<details open><summary>'+esc(window.NP.cfg.listTitle||'📖 Danh sách từ loại – xem nghĩa trước khi làm bài')+'</summary><p class="wln">'+esc(window.NP.cfg.listNote||'Đọc kỹ bảng này, sau đó làm Chặng 1 (phân biệt) rồi các chặng điền từ. Bấm vào tiêu đề để ẩn / hiện bảng.')+'</p><div class="fams">';
+L.forEach(function(f){x+='<div class="fam"><b class="root">'+esc(f[0])+'</b>';f[1].forEach(function(r){x+='<div class="wlr"><span class="wlt" title="'+esc(T[r[0]]||r[0])+'">'+esc(r[0])+'</span><span><span class="wlw">'+esc(r[1])+'</span> <span class="wlm">– '+esc(r[2])+'</span></span></div>'});x+='</div>'});
+x+='</div><button class="btn go" type="button" id="wlGo">Đã xem xong → Làm bài</button></details>';
+box.innerHTML=x;box.hidden=false;
+document.getElementById('wlGo').onclick=function(){box.querySelector('details').open=false;document.getElementById('main').scrollIntoView({behavior:'smooth'})};})();
+</script>
 <script src="../on-tap-u5-lop7/cham.js?v=1"></script>
 <script>
 /* 5 chặng = 5 tab: mỗi lần chỉ hiện 1 phần, nộp riêng từng phần (lần nộp đầu của mỗi phần gửi cô). */
