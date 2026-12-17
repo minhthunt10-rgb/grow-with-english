@@ -128,6 +128,12 @@ h3:first-child{margin-top:0}
 .wl .wlt{text-align:center;white-space:nowrap;font:700 11px/1 var(--f-body);padding:3px 6px;border-radius:6px;background:var(--chip);color:var(--brand)}
 .wl .wlw{font-weight:700} .wl .wlm{color:var(--muted,#6b6b6b)}
 .wl .go{margin-top:12px}
+.prog{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font:600 13px var(--f-body);color:var(--muted,#6b6b6b)}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:var(--chip);overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--orange);border-radius:99px}
+.one .q{border:0;padding:0}.one .qs{font-size:17px;line-height:1.7}.one input.blank{font-size:16px;min-width:150px}
+.one .chk{margin-top:10px}
+.nav1{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;position:sticky;bottom:0;z-index:6;background:var(--card);margin:14px -16px -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 -8px 14px -10px rgba(0,0,0,.18)}
+.nav1 .sp{flex:1}
 </style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
 </head>
 <body><div class="wrap">
@@ -153,7 +159,7 @@ h3:first-child{margin-top:0}
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 /* Bảng danh sách từ (window.NP.list): HS xem nghĩa trước khi làm bài. */
 (function(){var L=window.NP.list,box=document.getElementById('wl');if(!L||!box)return;
@@ -172,14 +178,14 @@ var SHEET_URL = window.GWE_SHEET_URL || '';
 var CF = window.NP.cfg, UNIT = CF.unit;
 var D = window.NP, P = D.parts, L = 'ABCD', LT = 'ABCDEFGH', KEY = CF.key;
 var TAB = CF.tab;
-var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
+var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}, ck:{}, cur:{}};
 var START = [], c0 = 0; P.forEach(function(p){ START.push(c0); c0 += p.items.length; });
 var TOTAL = c0;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function load(){ try{ var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if(o && o.a){ S = o; ['dn','first','sent','rev'].forEach(function(k){ S[k] = S[k] || {}; }); } }catch(e){} }
+function load(){ try{ var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if(o && o.a){ S = o; ['dn','first','sent','rev','ck','cur'].forEach(function(k){ S[k] = S[k] || {}; }); } }catch(e){} }
 function saveWho(){ try{ localStorage.setItem('gwe-who', JSON.stringify({n:$('sName').value, c:$('sClass').value})); }catch(e){} }
 function loadWho(){ try{ var o = JSON.parse(localStorage.getItem('gwe-who') || 'null'); if(o){ $('sName').value = o.n || ''; $('sClass').value = o.c || ''; } }catch(e){} }
 
@@ -257,6 +263,7 @@ function summary(){
 function render(){
   if(S.tab === undefined || S.tab >= P.length) S.tab = 0;
   var pi = S.tab, p = P[pi], done = !!S.dn[pi], sm = summary();
+  if(!done){ renderOne(pi); return; }
   var h = '<p class="lead">Đề có ' + P.length + ' phần, ' + TOTAL + ' câu. Mỗi lần làm <b>một phần</b>, xong bấm <b>Nộp phần</b> ở cuối.'
     + (sm.cnt ? ' Đã nộp ' + sm.cnt + '/' + P.length + ' phần · đúng ' + sm.got + '/' + sm.max + ' câu.' : '') + '</p>';
   h += tabsHtml();
@@ -306,6 +313,67 @@ function render(){
   var smm = summary(); $('pdfInfo').textContent = smm.cnt ? 'Đã nộp ' + smm.cnt + '/' + P.length + ' phần. File PDF ghi điểm, bài làm lần đầu của em, lỗi sai và cách sửa (gửi cô hoặc phụ huynh).' : 'Nộp xong các phần rồi bấm nút này để tải file PDF bài làm (có điểm, lỗi sai và cách sửa).';
   [].forEach.call(document.querySelectorAll('textarea[data-id]'), grow);
 }
+/* ---------- Làm từng câu một (như Kho flashcard): trả lời xong là khoá câu, hiện đúng/sai + giải thích; ← Câu trước chỉ để xem lại ---------- */
+function exHtml(it, ok){
+  var ans = it.t === 'mcq' ? [].concat(it.k).map(function(k){ return L[k] + '. ' + it.o[k].replace(/[\[\]]/g, ''); }).join(' / ') : it.a[0];
+  return '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (ok ? '✓ Đúng: ' : '✗ Đáp án: ') + esc(ans) + '</p>'
+    + (it.t !== 'mcq' && it.a.length > 1 ? '<p class="msg">Cũng đúng: ' + it.a.slice(1).map(esc).join(' · ') + '</p>' : '')
+    + '<p>' + esc(it.e) + '</p>' + (it.v ? '<p class="vi">Dịch: ' + esc(it.v) + '</p>' : '') + '</div>';
+}
+function curIdx(pi){
+  var n = P[pi].items.length, c = S.cur[pi];
+  if(c === undefined){ c = 0; while(c < n - 1 && S.ck[pi + '-' + c]) c++; }
+  return Math.max(0, Math.min(n - 1, c));
+}
+function renderOne(pi){
+  var p = P[pi], n = p.items.length, i = curIdx(pi), x = X(pi, i), it = x.it, id = x.id, ck = !!S.ck[id], a = S.a[id], num = START[pi] + i + 1, ok = ck ? isRight(x) : null;
+  var nck = 0; p.items.forEach(function(q, j){ if(S.ck[pi + '-' + j]) nck++; });
+  var h = '<p class="lead">Đề có ' + P.length + ' chặng, ' + TOTAL + ' câu. Mỗi lần hiện <b>một câu</b>: trả lời xong em xem ngay đúng / sai và giải thích rồi bấm <b>Câu tiếp</b>.</p>';
+  h += tabsHtml();
+  h += '<h3>' + esc(p.t) + '</h3><p class="lead">' + esc(p.lead) + '</p>';
+  h += '<div class="prog"><span>Câu ' + (i + 1) + '/' + n + '</span><span class="bar"><i style="width:' + Math.round(nck / n * 100) + '%"></i></span><span>' + nck + '/' + n + ' đã làm</span></div>';
+  h += '<div class="one"><div class="q">';
+  if(it.t === 'fill'){
+    var inp = '<input class="blank' + (ck ? (ok ? ' ok' : ' bad') : '') + '" data-id="' + id + '" value="' + esc(a || '') + '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (ck ? ' readonly' : '') + ' aria-label="Câu ' + num + '">';
+    h += '<p class="qs"><span class="qn">' + num + '</span>' + esc(it.q).replace('___', inp) + '</p>';
+    if(!ck) h += '<button class="btn chk" data-act="check">Kiểm tra</button>';
+  } else {
+    h += '<p class="qs"><span class="qn">' + num + '</span>' + esc(it.q).replace(/___/g, '_______').replace(/\[(.+?)\]/g, '<u>$1</u>') + '</p><div class="opts' + (it.o.length === 3 ? ' three' : '') + '">';
+    it.o.forEach(function(o, j){
+      var cls = 'opt';
+      if(ck){ if(Array.isArray(it.k) ? it.k.indexOf(j) >= 0 : j === it.k) cls += ' right'; else if(a === j) cls += ' wrong'; }
+      h += '<button class="' + cls + '" data-id="' + id + '" data-j="' + j + '" data-one="1"' + (ck ? ' disabled' : '') + '><b>' + L[j] + '.</b>' + esc(o).replace(/\[(.+?)\]/g, '<u>$1</u>') + '</button>';
+    });
+    h += '</div>';
+  }
+  h += '<p class="msg" id="oneMsg"></p>';
+  if(ck) h += exHtml(it, ok);
+  h += '</div></div>';
+  h += '<div class="nav1">' + (i > 0 ? '<button class="btn ghost" data-act="prev">← Câu trước</button>' : '<span></span>') + '<span class="sp"></span>';
+  if(ck){
+    if(i < n - 1) h += '<button class="btn" data-act="next">Câu tiếp →</button>';
+    else if(nck === n) h += '<button class="btn" data-act="submit">Xem kết quả chặng ' + (pi + 1) + ' →</button>';
+    else h += '<button class="btn" data-act="gofirst">Còn câu chưa làm →</button>';
+  }
+  h += '<span class="msg" id="subMsg"></span></div>';
+  $('main').innerHTML = h;
+  var smm = summary(); $('pdfInfo').textContent = smm.cnt ? 'Đã nộp ' + smm.cnt + '/' + P.length + ' chặng. File PDF ghi điểm, bài làm lần đầu của em và đáp án (gửi cô hoặc phụ huynh).' : 'Làm xong các chặng rồi bấm Tải PDF bài làm.';
+  if(!ck && it.t === 'fill'){ var ip = document.querySelector('#main input.blank'); if(ip && document.activeElement !== $('sName') && document.activeElement !== $('sClass')) try{ ip.focus({preventScroll:true}); }catch(e){} }
+}
+function needWho(){
+  if($('sName').value.trim() && $('sClass').value.trim()) return false;
+  var m = $('oneMsg'); if(m){ m.className = 'msg warn'; m.textContent = 'Em nhập họ tên và lớp ở trên trước nhé.'; }
+  $('sName').scrollIntoView({behavior:'smooth', block:'center'}); (!$('sName').value.trim() ? $('sName') : $('sClass')).focus();
+  return true;
+}
+function checkOne(){
+  var pi = S.tab, i = curIdx(pi), id = pi + '-' + i, it = P[pi].items[i];
+  if(S.ck[id] || needWho()) return;
+  if(it.t !== 'mcq'){ var ip = document.querySelector('#main input.blank'); if(ip) S.a[id] = ip.value; if(!norm(S.a[id])){ var m = $('oneMsg'); m.className = 'msg warn'; m.textContent = 'Em gõ đáp án vào chỗ trống rồi bấm Kiểm tra nhé.'; if(ip) ip.focus(); return; } }
+  S.ck[id] = true; S.cur[pi] = i; save(); renderOne(pi);
+  var ex = document.querySelector('#main .ex'); if(ex) ex.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function moveOne(d){ var pi = S.tab; S.cur[pi] = curIdx(pi) + d; save(); renderOne(pi); var q = document.querySelector('#main h3'); if(q) q.scrollIntoView({behavior:'smooth', block:'start'}); }
 function tblHtml(t){ return '<div class="tw"><table class="tb">' + t.map(function(r, ri){ return '<tr>' + r.map(function(c){ return ri ? '<td>' + esc(c) + '</td>' : '<th>' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }
 function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
@@ -442,11 +510,16 @@ function goTab(t){ S.tab = t; save(); render(); window.scrollTo({top:$('main').o
 
 document.addEventListener('click', function(e){
   var o = e.target.closest('.opt');
+  if(o && !o.disabled && o.dataset.one){ if(needWho()) return; S.a[o.dataset.id] = +o.dataset.j; checkOne(); updTabs(); return; }
   if(o && !o.disabled){ S.a[o.dataset.id] = +o.dataset.j; save(); [].forEach.call(document.querySelectorAll('.opt[data-id="' + o.dataset.id + '"]'), function(b){ b.classList.toggle('sel', b === o); }); updTabs(); return; }
   var tb = e.target.closest('[data-tab]'); if(tb){ goTab(+tb.dataset.tab); return; }
   var b = e.target.closest('[data-act]'); if(!b) return;
   if(b.dataset.act === 'submit') submit();
-  else if(b.dataset.act === 'redo'){ var pi = S.tab; P[pi].items.forEach(function(it, i){ delete S.a[pi + '-' + i]; }); S.dn[pi] = false; S.rev[pi] = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
+  else if(b.dataset.act === 'check') checkOne();
+  else if(b.dataset.act === 'prev') moveOne(-1);
+  else if(b.dataset.act === 'next') moveOne(1);
+  else if(b.dataset.act === 'gofirst'){ var pq = S.tab, j = 0; while(S.ck[pq + '-' + j]) j++; S.cur[pq] = j; save(); renderOne(pq); }
+  else if(b.dataset.act === 'redo'){ var pi = S.tab; P[pi].items.forEach(function(it, i){ delete S.a[pi + '-' + i]; delete S.ck[pi + '-' + i]; }); S.cur[pi] = 0; S.dn[pi] = false; S.rev[pi] = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
   else if(b.dataset.act === 'resend') send(S.tab);
   else if(b.dataset.act === 'pdf') makePdf();
   else if(b.dataset.act === 'print') printPdf();
@@ -458,6 +531,7 @@ document.addEventListener('input', function(e){
 });
 document.addEventListener('keydown', function(e){
   var t = e.target;
+  if(e.key === 'Enter' && t.dataset && t.dataset.id && document.querySelector('#main .one')){ e.preventDefault(); if(!S.ck[t.dataset.id]) checkOne(); else { var nb = document.querySelector('#main [data-act=next],#main [data-act=submit]'); if(nb) nb.click(); } return; }
   if(e.key === 'Enter' && t.dataset && t.dataset.id){
     e.preventDefault();
     var all = [].slice.call(document.querySelectorAll('input[data-id],textarea[data-id]')), nx = all[all.indexOf(t) + 1];
@@ -465,7 +539,7 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-$('rule').innerHTML = 'Đề chia ' + P.length + ' phần. Làm đủ các câu của một phần mới nộp được phần đó. Lần nộp đầu của mỗi phần được gửi cho cô; sau đó em có thể bấm <b>Làm lại phần này để ôn</b>.';
+$('rule').innerHTML = 'Đề chia ' + P.length + ' chặng, mỗi lần làm một câu. Làm hết các câu của một chặng là xem được kết quả chặng đó. Lần nộp đầu của mỗi phần được gửi cho cô; sau đó em có thể bấm <b>Làm lại phần này để ôn</b>.';
 load(); loadWho(); render();
 P.forEach(function(p, pi){ if(S.first[pi] !== undefined && !S.sent[pi] && !S.rev[pi] && $('sName').value.trim()) send(pi); });
 </script>
