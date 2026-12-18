@@ -8,21 +8,23 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a5219 0%,#1e3d14 55%,#17300f 100%);color:#f6f1e4;padding:22px 16px 30px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#4f8f35 0%,#3d7a29 50%,#33692a 100%);color:#f6f1e4;padding:16px 16px 20px}
 .hero:after{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(232,190,120,.25);box-shadow:0 0 0 28px rgba(232,190,120,.05),0 0 0 70px rgba(232,190,120,.04)}
 .hero-in,.wrap{max-width:980px;margin:0 auto;position:relative;z-index:1}
 .brandrow{display:flex;align-items:center;gap:12px}
-.brandrow img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:#fffdf8;padding:3px;box-shadow:0 0 0 2px rgba(232,190,120,.55)}
+.brandrow img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:#fffdf8;padding:3px;box-shadow:0 0 0 2px rgba(232,190,120,.55)}
 .brandrow .bn{font:italic 600 17px/1.2 "Playfair Display",Georgia,serif;color:#f6f1e4}
 .brandrow .bs{display:block;font:500 11px/1.3 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e3c48c;margin-top:3px}
-.hero h1{font:700 clamp(28px,5vw,44px)/1.15 "Playfair Display",Georgia,serif;margin:28px 0 8px;letter-spacing:-.01em;text-wrap:balance}
-.hero h1 em{font-style:italic;color:#f1b27f}
-.hero p{margin:0;color:#cfd8c4;max-width:560px}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px}
-.stats div{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bfc9b3}
-.stats b{display:block;font:700 26px/1.1 "Playfair Display",serif;color:#fff;letter-spacing:0;text-transform:none}
+.hero h1{font:700 clamp(24px,3.4vw,32px)/1.15 "Playfair Display",Georgia,serif;margin:16px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:italic;color:#ffd0a3}
+.hero p{margin:0;color:#e6eedc;max-width:560px;font-size:14px}
+.hrow{display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;margin-top:14px}
+.hrow .stats{margin:0}.hrow .search{margin:0;flex:1 1 300px;max-width:440px}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.stats div{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#dbe6d0;display:flex;align-items:baseline;gap:6px}
+.stats b{display:inline;font:700 20px/1.1 "Playfair Display",serif;color:#fff;letter-spacing:0;text-transform:none}
 .search{margin-top:22px;position:relative;max-width:520px}
-.search input{width:100%;font:inherit;font-size:15px;padding:13px 16px 13px 44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;outline:none}
+.search input{width:100%;font:inherit;font-size:14px;padding:10px 14px 10px 40px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.16);color:#fff;outline:none}
 .search input::placeholder{color:#b9c4ad}
 .search input:focus{background:rgba(255,255,255,.16);border-color:rgba(232,190,120,.7)}
 .search svg{fill:none;stroke-width:2;position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#d9c59b}
@@ -301,9 +303,9 @@ function total(){ return GROUPS.reduce(function(s, g){ return s + g.items.length
 function sec(title, tag, body, cls){ return '<section class="sec"><div class="sec-h"><h2>' + title + '</h2><span>' + tag + '</span></div><div class="grid ' + (cls || '') + '">' + body + '</div></section>'; }
 function home(){
   document.getElementById('hero').innerHTML = '<h1>Kho bài tập <em>Grow with English</em></h1>'
-    + '<p>Bài tập số hoá theo khối, đề ôn tập và thẻ từ có phát âm — chọn mục để mở link gửi học sinh.</p>'
-    + '<div class="stats"><div><b>' + GROUPS.length + '</b>mục</div><div><b>' + total() + '</b>bài tập</div><div><b>4–12</b>khối lớp</div></div>'
-    + '<label class="search">' + svg('search') + '<input id="q" type="search" placeholder="Tìm bài: unit, khối, chủ đề…" aria-label="Tìm bài"></label>';
+    + '<p>Bài tập số hoá theo khối, đề ôn tập và thẻ từ có phát âm.</p>'
+    + '<div class="hrow"><div class="stats"><div><b>' + GROUPS.length + '</b>mục</div><div><b>' + total() + '</b>bài tập</div><div><b>4–12</b>khối lớp</div></div>'
+    + '<label class="search">' + svg('search') + '<input id="q" type="search" placeholder="Tìm bài: unit, khối, chủ đề…" aria-label="Tìm bài"></label></div>';
   var feat = '', grades = '', adv = '';
   GROUPS.forEach(function(g){
     if(FEAT.indexOf(g.id) >= 0) feat += card(g);
