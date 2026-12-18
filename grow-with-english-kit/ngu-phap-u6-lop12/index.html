@@ -97,6 +97,16 @@ h3:first-child{margin-top:0}
 .score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .score .big{font:700 34px/1 var(--f-display);color:var(--brand)}
 .th h2{margin:0 0 4px}.th h3{margin:14px 0 4px;font-size:16px}.th p{margin:6px 0}.th .box{background:var(--chip);border-radius:12px;padding:10px 14px;margin:8px 0}.th .f{font-weight:700;color:var(--brand)}.tw{overflow-x:auto}.tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.tb th,.tb td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tb th{font-size:12px;color:var(--mute);font-weight:600;background:var(--chip)}.tb td b,.th .box b{color:var(--orange)}.note{border-left:4px solid var(--orange);background:var(--hi);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px;margin:8px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px;position:sticky;top:0;z-index:5;background:var(--card);padding:8px 0;border-bottom:1px solid var(--line)}
+.tab{font:600 13px var(--f-body);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.tab.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.tab.full:not(.on){border-color:var(--green)}
+.tab .c{font-weight:500;opacity:.85;margin-left:4px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px}
+details.thd>summary{cursor:pointer;list-style:none}
+details.thd>summary::-webkit-details-marker{display:none}
+details.thd>summary h2{display:inline}
+details.thd>summary .hint{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 </style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
 </head>
 <body><div class="wrap">
@@ -108,8 +118,7 @@ h3:first-child{margin-top:0}
   <p>Lớp 12 · Thể sai khiến chủ động và bị động (have / get) · 40 câu, có giải thích chi tiết.</p>
 </header>
 
-<section class="card th">
-  <h2>Lý thuyết cô đọng: Thể sai khiến (Causatives)</h2>
+<section class="card th"><details class="thd"><summary><h2>📘 Lý thuyết cô đọng: Thể sai khiến (Causatives)</h2><span class="hint">Bấm để xem / ẩn lý thuyết</span></summary>
   <p>Dùng khi <b>người khác làm việc gì đó cho mình</b> vì mình yêu cầu, nhờ hoặc trả tiền.</p>
   <h3>1. Chủ động: nhờ / bảo người khác làm gì</h3>
   <div class="tw"><table class="tb">
@@ -124,7 +133,7 @@ h3:first-child{margin-top:0}
   </div>
   <div class="note">• Chia <b>have / get</b> theo thì: had sth done, will have sth done, is having sth done, has had sth done.<br>• Chuyện không may xảy ra với mình: He <b>had his phone stolen</b>. (Anh ấy bị mất trộm điện thoại.)<br>• Mẹo: sau have/get là <b>người</b> → have + Vo / get + to-V; là <b>vật</b> → V3/ed.</div>
   <div class="note">Sai: I had him <s>to repair</s> my phone → Đúng: I had him <b>repair</b> my phone.<br>Sai: I got him <s>repair</s> my phone → Đúng: I got him <b>to repair</b> my phone.<br>Sai: I had my phone <s>repair</s> → Đúng: I had my phone <b>repaired</b>.</div>
-</section>
+</details></section>
 
 
 <section class="card info">
@@ -174,15 +183,18 @@ function answered(x){ var a = S.a[x.id]; return x.it.t === 'mcq' ? a !== undefin
 function score(){ var n = 0; ALL.forEach(function(x){ if(isRight(x)) n++; }); return n; }
 
 function render(){
-  var h = '<h2>Bài tập</h2><p class="lead">' + ALL.length + ' câu. Làm xong tất cả rồi bấm <b>Nộp bài</b> ở cuối trang.</p>';
+  var h = '<h2>Bài tập</h2><p class="lead">' + ALL.length + ' câu, chia ' + P.length + ' phần. Làm lần lượt từng phần (bấm tên phần để chuyển), xong Phần ' + L[P.length - 1] + ' thì bấm <b>Nộp bài</b>.</p>';
   if(S.done){
     var sc = score();
     h += '<div class="score"><span class="big">' + sc + '/' + ALL.length + '</span><span class="msg">' + (S.review ? 'Lần ôn lại' : 'Lần nộp chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first + '/' + ALL.length : '') + '</span></div>';
     h += '<p class="msg' + (S.sent ? ' ok' : '') + '" id="sendMsg">' + (S.sent ? '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.' : (S.review ? '' : '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')) + '</p>';
     h += '<div class="row" style="margin-top:4px"><button class="btn ghost" data-act="redo">Làm lại để ôn</button></div>';
   }
+  var CUR = S.cur || 0; if(CUR >= P.length) CUR = 0;
+  h += '<div class="tabs">' + P.map(function(p, pi){ var tot = p.items.length, c = 0; p.items.forEach(function(it, i){ var x = {p:pi, i:i, it:it, id:pi + '-' + i}; if(S.done ? isRight(x) : answered(x)) c++; }); return '<button class="tab' + (pi === CUR ? ' on' : '') + (!S.done && c === tot ? ' full' : '') + '" data-act="tab" data-p="' + pi + '">Phần ' + L[pi] + '<span class="c">' + c + '/' + tot + (S.done ? ' đúng' : '') + '</span></button>'; }).join('') + '</div>';
   var n = 0;
   P.forEach(function(p, pi){
+    if(pi !== CUR){ n += p.items.length; return; }
     h += '<h3>' + esc(p.t) + '</h3><p class="lead">' + esc(p.lead) + '</p>';
     if(p.bank) h += '<div class="bank">' + p.bank.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
     if(p.pass) h += '<div class="pass">' + p.pass.split('\n\n').map(function(t){ return '<p>' + esc(t).replace(/\((\d)\) ___/g, '<span class="gap">($1) ______</span>') + '</p>'; }).join('') + '</div>';
@@ -213,7 +225,9 @@ function render(){
       h += '</div>';
     });
   });
-  if(!S.done) h += '<div class="row"><button class="btn" data-act="submit">Nộp bài</button><span class="msg" id="subMsg"></span></div>';
+  h += '<div class="nav">' + (CUR > 0 ? '<button class="btn ghost" data-act="prev">← Phần ' + L[CUR - 1] + '</button>' : '<span></span>')
+    + (CUR < P.length - 1 ? '<button class="btn" data-act="next">Làm tiếp Phần ' + L[CUR + 1] + ' →</button>' : (S.done ? '' : '<button class="btn" data-act="submit">Nộp bài</button>')) + '</div>'
+    + '<p class="msg" id="subMsg"></p>';
   $('main').innerHTML = h;
   [].forEach.call(document.querySelectorAll('textarea[data-id]'), grow);
 }
@@ -240,8 +254,8 @@ function submit(){
   var msg = $('subMsg'), miss = [];
   if(!$('sName').value.trim() || !$('sClass').value.trim()){ msg.className = 'msg warn'; msg.textContent = 'Em nhập họ tên và lớp ở trên trước nhé.'; $('sName').focus(); return; }
   ALL.forEach(function(x, k){ if(!answered(x)) miss.push(k + 1); });
-  if(miss.length){ msg.className = 'msg warn'; msg.textContent = 'Còn ' + miss.length + ' câu chưa làm: ' + miss.join(', '); return; }
-  S.done = true;
+  if(miss.length){ var fx = ALL[miss[0] - 1]; var byP = {}; miss.forEach(function(k){ var pp = ALL[k - 1].p; (byP[pp] = byP[pp] || []).push(k); }); var txt = 'Còn ' + miss.length + ' câu chưa làm – ' + Object.keys(byP).map(function(pp){ return 'Phần ' + L[pp] + ': ' + (byP[pp].length > 6 ? byP[pp].length + ' câu' : 'câu ' + byP[pp].join(', ')); }).join(' · ') + '. Em làm nốt rồi nộp nhé.'; if(fx.p !== (S.cur || 0)){ S.cur = fx.p; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); } msg = $('subMsg'); msg.className = 'msg warn'; msg.textContent = txt; return; }
+  S.done = true; S.cur = 0;
   var firstTime = S.first === undefined;
   if(firstTime){ S.first = score(); S.firstOk = {}; ALL.forEach(function(x){ if(isRight(x)) S.firstOk[x.id] = 1; }); S.review = false; }
   save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'});
@@ -252,8 +266,9 @@ document.addEventListener('click', function(e){
   var o = e.target.closest('.opt');
   if(o && !o.disabled){ S.a[o.dataset.id] = +o.dataset.j; save(); render(); return; }
   var b = e.target.closest('[data-act]'); if(!b) return;
+  if(b.dataset.act === 'tab' || b.dataset.act === 'next' || b.dataset.act === 'prev'){ var c0 = S.cur || 0; S.cur = b.dataset.act === 'tab' ? +b.dataset.p : c0 + (b.dataset.act === 'next' ? 1 : -1); save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); return; }
   if(b.dataset.act === 'submit') submit();
-  else if(b.dataset.act === 'redo'){ S.a = {}; S.done = false; S.review = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
+  else if(b.dataset.act === 'redo'){ S.a = {}; S.done = false; S.review = true; S.cur = 0; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
   else if(b.dataset.act === 'resend') send();
 });
 document.addEventListener('input', function(e){
