@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đấu nhóm tổng ôn K12 U3</title>
+<meta name="claude:search" content="Trò chơi chia nhóm trên lớp để ôn giới từ đi kèm, cụm động từ, collocation và từ vựng lớp 12 Unit 3 Green living (sống xanh). Giáo viên chiếu lên màn hình, các nhóm lần lượt trả lời, có phần đoán từ bị viết đảo ngược, đồng hồ đếm giờ với điểm thưởng trả lời nhanh và nút cộng thêm giây, câu ngôi sao nhân đôi, cướp điểm và bảng xếp hạng. Giống một game show đố vui theo đội.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ec,#13231a);--card:light-dark(#ffffff,#1c3226);--ink:light-dark(#1d2b22,#f3efe3);--mute:light-dark(#5d6b61,#b5c2b8);
+--green:#1f8a4c;--green2:light-dark(#e3f3e8,#22412f);--orange:#f07c1b;--orange2:light-dark(#ffe9d4,#4a3119);--red:#d64545;--line:light-dark(#e8dcc6,#2f4a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.big{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.top{background:var(--green);color:#fff}
+.top .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:12px}
+.top h1{font-size:26px;flex:1}
+.top small{opacity:.85}
+.pri{background:var(--orange);color:#fff;font-weight:700}
+.sec{background:var(--green2);color:var(--ink);font-weight:600}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor;font-weight:600}
+.hide{display:none!important}
+
+/* setup */
+#setup .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px 0}
+#setup .hero h2{font-size:clamp(34px,5vw,52px);color:var(--green)}
+#setup .hero h2 span{color:var(--orange)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.panel h3{font-size:22px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pick button{background:var(--green2);color:var(--ink);font-weight:700;min-width:52px}
+.pick button.on{background:var(--green);color:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.rounds{display:grid;gap:8px}
+.rounds label{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--green2);cursor:pointer}
+.rounds input{width:22px;height:22px;accent-color:var(--green)}
+.rounds b{flex:1}
+.rounds em{font-style:normal;flex-basis:100%;padding-left:32px;color:var(--mute);font-size:14px}
+.rules{margin:0;padding-left:20px;color:var(--mute)}
+.rules li{margin:4px 0}
+.mascot{width:100%;max-height:320px}
+
+/* game */
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.team{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:10px 12px;position:relative;transition:transform .2s}
+.team.turn{border-color:var(--orange);transform:translateY(-3px);box-shadow:0 6px 0 var(--orange2)}
+.team .nm{font-weight:700;display:flex;gap:6px;align-items:center}
+.team .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.team .pt{font-family:"Baloo 2",sans-serif;font-size:36px;font-weight:800;line-height:1}
+.team .adj{display:flex;gap:4px;position:absolute;right:8px;bottom:8px}
+.team .adj button{min-height:30px;padding:2px 9px;border-radius:8px;background:var(--green2);color:var(--ink);font-weight:700}
+.team.steal{cursor:pointer;border-style:dashed;border-color:var(--green)}
+.team .tag{position:absolute;right:8px;top:6px;font-size:12px;font-weight:700;color:var(--orange)}
+.stage{background:var(--card);border-radius:24px;border:3px solid var(--line);overflow:hidden}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:var(--green2)}
+.qhead .cat{font-weight:700}
+.qhead .cnt{margin-left:auto;color:var(--mute)}
+.star{background:var(--orange);color:#fff;font-weight:800;border-radius:999px;padding:2px 12px}
+.timer{height:10px;background:var(--line)}
+.timer i{display:block;height:100%;background:var(--green);width:100%;transition:width .25s linear}
+.timer.low i{background:var(--red)}
+.qbody{padding:clamp(18px,4vw,40px);text-align:center}
+.who{color:var(--orange);font-weight:700;font-size:20px}
+.prompt{font-size:clamp(28px,5vw,54px);font-family:"Baloo 2",sans-serif;font-weight:700;margin:8px 0 6px;line-height:1.15}
+.prompt .gap{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--orange);color:var(--orange)}
+.hint{color:var(--mute);font-size:18px}
+.rv{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.rv i{font-style:normal;background:var(--orange);color:#fff;border-radius:10px;min-width:1.1em;padding:0 .18em;box-shadow:0 4px 0 #b85a10}
+.rv i.sp{background:transparent;box-shadow:none;min-width:.6em}
+.ctrl button:disabled{opacity:.5;cursor:default}
+.sec-left{font-family:"Baloo 2",sans-serif;font-size:42px;font-weight:800;color:var(--green)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px auto 0;max-width:900px}
+.opts button{background:var(--bg);color:var(--ink);border:3px solid var(--line);font-size:clamp(18px,2.6vw,26px);font-weight:600;padding:14px;text-align:left;display:flex;gap:12px;align-items:center}
+.opts button b{background:var(--green);color:#fff;border-radius:10px;width:38px;height:38px;flex:none;display:grid;place-items:center}
+.opts button.ok{border-color:var(--green);background:var(--green2)}
+.opts button.bad{border-color:var(--red);opacity:.75}
+.ans{margin:20px auto 0;max-width:900px;padding:16px;border-radius:16px;background:var(--green2);font-size:clamp(22px,3.4vw,36px);font-weight:700;color:var(--green)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.ctrl .ok{background:var(--green);color:#fff;font-weight:700}
+.ctrl .no{background:var(--red);color:#fff;font-weight:700}
+.msg{min-height:30px;margin-top:14px;font-weight:700;font-size:20px}
+.msg.good{color:var(--green)}.msg.bad{color:var(--red)}
+.foot{color:var(--mute);font-size:14px;text-align:center;margin-top:12px}
+
+/* end */
+#end h2{font-size:clamp(36px,6vw,56px);color:var(--green);text-align:center;margin:20px 0 6px}
+.podium{display:grid;gap:10px;max-width:820px;margin:20px auto}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bar .rk{font-family:"Baloo 2";font-size:30px;font-weight:800;color:var(--orange);text-align:center}
+.bar .tr{background:var(--green2);border-radius:12px;height:48px;overflow:hidden}
+.bar .tr i{display:flex;align-items:center;height:100%;padding-left:12px;color:#fff;font-weight:700;border-radius:12px;white-space:nowrap}
+.bar .p{font-family:"Baloo 2";font-size:28px;font-weight:800}
+.review{max-width:820px;margin:0 auto}
+.review li{margin:4px 0}
+@media(max-width:600px){.teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.team{padding:8px}.team .pt{font-size:26px}.team .adj button{padding:2px 7px}.top h1{font-size:20px}}
+@media(max-width:700px){#setup .hero{grid-template-columns:1fr}.mascot{display:none}.opts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s ease-out}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Đấu nhóm tổng ôn · Lớp 12 Unit 3 Green living</h1>
+  <small>Grow with English – Tiếng Anh Ms. Minh Thư</small>
+  <button class="ghost hide" id="btnFull" type="button">Toàn màn hình</button>
+  <button class="ghost hide" id="btnStop" type="button">Kết thúc</button>
+</div></header>
+
+<main class="wrap">
+<!-- SETUP -->
+<section id="setup">
+  <div class="hero">
+    <div>
+      <h2>Giới từ · Cụm từ · <span>Từ vựng</span></h2>
+      <p class="hint">Chiếu lên bảng, chia lớp thành nhóm. Mỗi lượt một nhóm trả lời; sai thì nhóm khác được cướp điểm.</p>
+      <ol class="rules">
+        <li>Trả lời đúng: <b>+10 điểm</b>, trả lời càng nhanh thưởng thêm tới <b>+5</b>. Câu ⭐ ngôi sao: <b>×2</b>.</li>
+        <li>Phần <b>Từ đảo ngược</b>: chữ bị viết ngược, nhóm đoán từ. Mở gợi ý nghĩa thì <b>−3</b>.</li>
+        <li>Sai hoặc hết giờ: nhóm khác giơ tay, cô bấm vào thẻ nhóm đó để cướp <b>+5</b>.</li>
+        <li>Phím tắt: <b>Space</b> hiện đáp án · <b>Enter</b> câu tiếp · <b>1–4</b> chọn A–D.</li>
+      </ol>
+    </div>
+    <svg class="mascot" viewBox="0 0 420 300" role="img" aria-label="Cây xanh, thùng tái chế và mặt trời – chủ đề Unit 3 Green living">
+      <rect x="0" y="250" width="420" height="50" rx="10" fill="#1f8a4c"/>
+      <circle cx="360" cy="70" r="34" fill="#f07c1b"/>
+      <g stroke="#f07c1b" stroke-width="5" stroke-linecap="round"><path d="M360 18v10M360 112v10M308 70h10M402 70h10M323 33l7 7M390 100l7 7M397 33l-7 7M330 100l-7 7"/></g>
+      <rect x="54" y="170" width="16" height="80" rx="4" fill="#8a5a2b"/>
+      <circle cx="62" cy="150" r="42" fill="#1f8a4c"/><circle cx="36" cy="172" r="26" fill="#1f8a4c" opacity=".85"/><circle cx="90" cy="172" r="26" fill="#1f8a4c" opacity=".85"/>
+      <g transform="translate(300 160)">
+        <rect x="0" y="14" width="80" height="76" rx="10" fill="#1f8a4c"/><rect x="-6" y="2" width="92" height="16" rx="6" fill="#f07c1b"/>
+        <text x="40" y="74" text-anchor="middle" font-size="48" fill="#fff8ec">♻</text>
+      </g>
+      <g transform="translate(160 120)">
+        <rect x="0" y="40" width="80" height="90" rx="14" fill="#1f8a4c"/>
+        <circle cx="40" cy="26" r="24" fill="#ffd9b0"/>
+        <path d="M16 20q24-28 48 0q-4-26-24-26t-24 26z" fill="#3b2a1e"/>
+        <circle cx="32" cy="28" r="3" fill="#1d2b22"/><circle cx="48" cy="28" r="3" fill="#1d2b22"/>
+        <path d="M32 38q8 6 16 0" stroke="#1d2b22" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M70 66q24-6 32 14q-26 8-32-14z" fill="#f07c1b"/><path d="M72 68l26 10" stroke="#fff" stroke-width="2"/>
+      </g>
+      <g font-family="Baloo 2, sans-serif" font-weight="800" font-size="22">
+        <rect x="150" y="20" width="120" height="40" rx="20" fill="#fff" stroke="#f07c1b" stroke-width="3"/><text x="210" y="47" text-anchor="middle" fill="#f07c1b">go green</text>
+        <rect x="10" y="40" width="110" height="38" rx="19" fill="#fff" stroke="#1f8a4c" stroke-width="3"/><text x="65" y="66" text-anchor="middle" fill="#1f8a4c">adapt to</text>
+        <rect x="174" y="72" width="146" height="38" rx="19" fill="#fff" stroke="#1f8a4c" stroke-width="3"/><text x="247" y="98" text-anchor="middle" fill="#1f8a4c">throw away</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="row" style="align-items:stretch;gap:16px">
+    <div class="panel" style="flex:1 1 340px">
+      <h3>1. Số nhóm</h3>
+      <div class="row pick" id="pickN"></div>
+      <div class="names" id="names"></div>
+    </div>
+    <div class="panel" style="flex:1 1 340px">
+      <h3>2. Phần thi</h3>
+      <div class="rounds" id="rounds"></div>
+    </div>
+    <div class="panel" style="flex:1 1 260px">
+      <h3>3. Luật chơi</h3>
+      <p style="margin:0 0 6px">Thời gian mỗi câu</p>
+      <div class="row pick" id="pickT"></div>
+      <p style="margin:14px 0 6px">Số câu mỗi phần</p>
+      <div class="row pick" id="pickQ"></div>
+      <p style="margin:14px 0 6px">Thưởng trả lời nhanh <span class="hint" style="font-size:14px">(còn nhiều giờ → cộng thêm tới +5)</span></p>
+      <div class="row pick" id="pickF"></div>
+      <p class="hint" id="sum" style="margin-top:14px;font-size:15px"></p>
+      <button class="pri" id="btnStart" type="button" style="width:100%;font-size:20px;margin-top:8px">Bắt đầu chơi</button>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="hide">
+  <div class="teams" id="teams"></div>
+  <div class="stage">
+    <div class="qhead"><span class="cat" id="qCat"></span><span class="star hide" id="qStar">⭐ Ngôi sao ×2</span><span class="cnt" id="qCnt"></span></div>
+    <div class="timer" id="timer"><i id="timerBar"></i></div>
+    <div class="qbody">
+      <div class="row" style="justify-content:space-between"><span class="who" id="qWho"></span><span class="sec-left" id="qSec"></span></div>
+      <div class="prompt" id="qPrompt"></div>
+      <div class="hint" id="qHint"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="ans hide" id="qAns"></div>
+      <div class="msg" id="qMsg"></div>
+      <div class="ctrl" id="qCtrl"></div>
+    </div>
+  </div>
+  <p class="foot">Space: hiện đáp án · Enter: câu tiếp · 1–4: chọn A–D · nút +/− trên thẻ nhóm để cô chỉnh điểm</p>
+</section>
+
+<!-- END -->
+<section id="end" class="hide">
+  <h2>Bảng xếp hạng</h2>
+  <p class="hint" style="text-align:center" id="endSub"></p>
+  <div class="podium" id="podium"></div>
+  <div class="panel review">
+    <h3>Các câu cả lớp trả lời sai – ôn lại</h3>
+    <ul id="review"></ul>
+  </div>
+  <div class="ctrl"><button class="pri" id="btnAgain" type="button">Chơi ván mới</button><button class="sec" id="btnSame" type="button">Chơi lại cùng nhóm</button></div>
+</section>
+</main>
+
+<script>
+{
+/* ===== DỮ LIỆU: Phần IV checklist – tổng ôn cuối HKI K12 U3 Green living ===== */
+const PREP=[["adapt","to","thích nghi với"],["depend","on","phụ thuộc vào"],["result","in","dẫn đến"],["result","from","bắt nguồn từ"],["refrain","from","kìm lại, không làm"],["object","to","phản đối"],["look forward","to","mong đợi"],["recover","from","hồi phục sau"],["apologise","for","xin lỗi vì"],["stand","for","là viết tắt của"],["approve","of","tán thành"],["specialise","in","chuyên về"],["insist","on","khăng khăng"],["complain","about","phàn nàn về"],["be aware","of","nhận thức được"],["be harmful","to","có hại cho"],["a ban","on","lệnh cấm"],["dependence","on","sự phụ thuộc vào"],["a reduction","in","sự giảm về"],["be rich","in","giàu (chất)"]];
+const PHV=[["vứt bỏ","throw away"],["loại bỏ","get rid of"],["dọn dẹp","clean up"],["tráng sạch (chai, hộp)","rinse out"],["tắt (đèn, quạt)","turn off"],["cắt giảm","cut down on"],["dùng hết","use up"],["cuối cùng rơi vào (bãi rác)","end up (in)"],["tiếp tục làm","keep on / go on"],["chăm sóc","take care of"],["tham gia","take part in"],["biến … thành …","turn … into …"],["phân loại … vào …","sort … into …"],["thay A bằng B","replace A with B"],["ngăn ai làm gì","prevent sb from"],["sống xanh","go green"]];
+const COL=[["nâng cao nhận thức về","raise awareness of"],["giảm lượng khí thải các-bon","reduce carbon footprint"],["phát động chiến dịch","launch a campaign"],["đi phương tiện công cộng","take public transport"],["tiết kiệm năng lượng","save energy"],["ủ phân hữu cơ","make compost"],["phân loại rác","sort rubbish"],["túi dùng nhiều lần","a reusable bag"],["nhựa dùng một lần","single-use plastic"],["nguồn năng lượng tái tạo","renewable energy sources"],["rác thải sinh hoạt","household waste"],["có tác động tích cực lên","have a positive impact on"],["bảo vệ môi trường sống tự nhiên","protect natural habitats"],["hại nhiều hơn lợi","do more harm than good"],["về lâu dài","in the long run"],["sự lãng phí điện","a waste of electricity"]];
+const EV=[["awareness","sự nhận thức"],["carbon footprint","lượng khí thải các-bon"],["decompose","phân hủy"],["biodegradable","phân hủy sinh học được"],["contaminated","bị nhiễm bẩn"],["landfill","bãi chôn lấp rác"],["sustainable","bền vững"],["ecotourism","du lịch sinh thái"],["habitat","môi trường sống"],["biodiversity","đa dạng sinh học"],["fossil fuel","nhiên liệu hóa thạch"],["pollutant","chất gây ô nhiễm"],["initiative","sáng kiến"],["preservation","sự bảo tồn"],["consumption","sự tiêu thụ"],["leftovers","thức ăn thừa"],["packaging","bao bì"],["release","thải ra"]];
+const VE=[["tái sử dụng","reuse","r"],["có thể tái chế","recyclable","r"],["dùng một lần","single-use","s"],["thân thiện môi trường","eco-friendly","e"],["phân hữu cơ","compost","c"],["hệ sinh thái","ecosystem","e"],["có thể tái tạo","renewable","r"],["tấm pin mặt trời","solar panel","s"],["khí nhà kính","greenhouse gas","g"],["thuốc trừ sâu","pesticide","p"],["bìa các-tông","cardboard","c"],["vỏ hoa quả","fruit peel","f"],["độc hại","toxic","t"],["nhà môi trường học","environmentalist","e"],["sự phá hủy","destruction","d"],["tiết kiệm năng lượng (tính từ)","energy-efficient","e"],["không bền vững","unsustainable","u"],["vô hại","harmless","h"]];
+const PREPS=["to","in","for","with","of","at","from","on","about","by"];
+const REV=[...EV.map(([w,m])=>[w,m]),...VE.map(([m,a])=>[a,m])];
+
+const ROUNDS=[
+ {id:"prep",name:"Giới từ đi kèm",note:"chọn A–D",n:PREP.length,mc:true},
+ {id:"phv",name:"Cụm động từ",note:"nói to cụm tiếng Anh",n:PHV.length,mc:false},
+ {id:"col",name:"Collocation",note:"nói to cụm tiếng Anh",n:COL.length,mc:false},
+ {id:"ev",name:"Từ vựng: Anh → Việt",note:"chọn A–D",n:EV.length,mc:true},
+ {id:"ve",name:"Từ vựng: Việt → Anh",note:"nói / viết bảng",n:VE.length,mc:false},
+ {id:"rev",name:"Từ đảo ngược",note:"chữ bị quay ngược, nhóm đoán từ",n:REV.length,mc:false}];
+const COLORS=["#1f8a4c","#f07c1b","#2a7fb8","#c2416b","#7a5cc7","#b8860b"];
+
+const $=i=>document.getElementById(i);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function build(id,i){
+ if(id==="prep"){const [w,a,m]=PREP[i];let opts;
+  if(a.includes("…"))opts=[a,"to … from","in … to","from … at"];
+  else opts=[a,...shuf(PREPS.filter(p=>p!==a)).slice(0,3)];
+  return {cat:"Giới từ đi kèm",prompt:`${esc(w)} <span class="gap">___</span>`,hint:m,opts:shuf(opts),ans:a,show:`${w} ${a}`}}
+ if(id==="ev"){const [w,m]=EV[i];const opts=[m,...shuf(EV.filter(x=>x[0]!==w)).slice(0,3).map(x=>x[1])];
+  return {cat:"Từ vựng: Anh → Việt",prompt:esc(w),hint:"Từ này nghĩa là gì?",opts:shuf(opts),ans:m,show:`${w} = ${m}`}}
+ if(id==="phv"){const [m,a]=PHV[i];return {cat:"Cụm động từ",prompt:esc(m),hint:`Cụm động từ tiếng Anh? (bắt đầu bằng “${a.split(" ")[0]} …”)`,ans:a,show:a}}
+ if(id==="col"){const [m,a]=COL[i];return {cat:"Collocation",prompt:esc(m),hint:`Cụm tiếng Anh có ${a.split(/[ -]/).length} từ`,ans:a,show:a}}
+ if(id==="rev"){const [w,m]=REV[i];const r=[...w].reverse().join("");
+  return {cat:"Từ đảo ngược",rev:true,prompt:`<span class="rv">${[...r].map(c=>c===" "?'<i class="sp"></i>':`<i>${esc(c)}</i>`).join("")}</span>`,hint:"Đọc ngược từ phải sang trái để tìm từ!",meaning:m,ans:w,show:`${w} = ${m}`}}
+ const [m,a,f]=VE[i];return {cat:"Từ vựng: Việt → Anh",prompt:esc(m),hint:`Bắt đầu bằng chữ “${f}” · ${a.split(" ").length>1?a.split(" ").length+" từ, ":""}${a.replace(/[ -]/g,"").length} chữ cái`,ans:a,show:a};
+}
+
+/* ===== TRẠNG THÁI ===== */
+let S={screen:"setup",n:4,names:["Nhóm 1","Nhóm 2","Nhóm 3","Nhóm 4","Nhóm 5","Nhóm 6"],t:20,q:8,fast:true,rounds:["prep","phv","col","ev","ve","rev"],
+ score:[],list:[],k:0,turn:0,phase:"ask",picked:null,stealable:false,wrong:[],hint:false,used:0};
+let tick=null,left=0;
+
+/* ===== ÂM THANH ===== */
+let AC=null;
+function beep(freqs,dur=.12,type="sine"){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;for(const f of freqs){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur);t+=dur*.9}}catch(e){}}
+const sGood=()=>beep([523,659,784,1047],.11,"triangle"),sBad=()=>beep([300,200],.22,"sawtooth"),sTick=()=>beep([880],.05,"square");
+
+/* ===== SETUP ===== */
+function drawSetup(){
+ $("pickN").innerHTML=[2,3,4,5,6].map(n=>`<button type="button" data-n="${n}" class="${n===S.n?"on":""}">${n}</button>`).join("");
+ $("names").innerHTML=S.names.slice(0,S.n).map((v,i)=>`<input id="nm${i}" value="${esc(v)}" aria-label="Tên nhóm ${i+1}" style="border-color:${COLORS[i]}">`).join("");
+ $("rounds").innerHTML=ROUNDS.map(r=>`<label><input type="checkbox" id="rd-${r.id}" ${S.rounds.includes(r.id)?"checked":""}><b>${r.name}</b><em>${r.n} câu · ${r.note}</em></label>`).join("");
+ $("pickT").innerHTML=[15,20,30,45].map(n=>`<button type="button" data-t="${n}" class="${n===S.t?"on":""}">${n}s</button>`).join("");
+ $("pickQ").innerHTML=[5,8,10,"Hết"].map(n=>{const v=n==="Hết"?99:n;return `<button type="button" data-q="${v}" class="${v===S.q?"on":""}">${n}</button>`}).join("");
+ $("pickF").innerHTML=[["Bật",1],["Tắt",0]].map(([l,v])=>`<button type="button" data-f="${v}" class="${+S.fast===v?"on":""}">${l}</button>`).join("");
+ const tot=ROUNDS.filter(r=>S.rounds.includes(r.id)).reduce((s,r)=>s+Math.min(r.n,S.q),0);
+ $("sum").textContent=`Tổng ${tot} câu · khoảng ${Math.round(tot*(S.t+15)/60)} phút.`;
+ $("btnStart").disabled=!tot;
+}
+$("setup").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.n){saveNames();S.n=+b.dataset.n;drawSetup()}
+ if(b.dataset.t){S.t=+b.dataset.t;drawSetup()}
+ if(b.dataset.q){S.q=+b.dataset.q;drawSetup()}
+ if(b.dataset.f){S.fast=b.dataset.f==="1";drawSetup()}});
+$("setup").addEventListener("change",e=>{if(e.target.id.startsWith("rd-")){S.rounds=ROUNDS.filter(r=>$("rd-"+r.id).checked).map(r=>r.id);drawSetup()}});
+$("setup").addEventListener("input",e=>{if(e.target.id.startsWith("nm"))saveNames()});
+function saveNames(){for(let i=0;i<S.n;i++){const e=$("nm"+i);if(e)S.names[i]=e.value.trim()||`Nhóm ${i+1}`}}
+
+function start(keepScores){
+ saveNames();
+ const list=[];
+ for(const r of ROUNDS)if(S.rounds.includes(r.id)){
+  const idx=shuf([...Array(r.n).keys()]).slice(0,Math.min(r.n,S.q));
+  idx.forEach(i=>list.push({r:r.id,i,star:false}));
+ }
+ const stars=shuf([...list.keys()]).slice(0,Math.max(1,Math.round(list.length/6)));
+ stars.forEach(k=>list[k].star=true);
+ S.list=list;S.k=0;S.turn=0;S.wrong=[];
+ if(!keepScores)S.score=Array(S.n).fill(0);else S.score=Array(S.n).fill(0);
+ S.screen="game";show();ask();
+}
+$("btnStart").onclick=()=>start(false);
+
+/* ===== GAME ===== */
+function show(){for(const s of["setup","game","end"])$(s).classList.toggle("hide",S.screen!==s);
+ $("btnStop").classList.toggle("hide",S.screen!=="game");$("btnFull").classList.toggle("hide",S.screen==="setup");snap()}
+function drawTeams(){
+ $("teams").innerHTML=S.score.slice(0,S.n).map((p,i)=>`<div class="team ${i===S.turn&&S.phase==="ask"?"turn":""} ${S.stealable&&i!==S.turn?"steal":""}" data-team="${i}">
+  ${S.stealable&&i!==S.turn?'<span class="tag">Cướp +5</span>':i===S.turn&&S.phase==="ask"?'<span class="tag">Đang trả lời</span>':""}
+  <div class="nm"><span class="dot" style="background:${COLORS[i]}"></span>${esc(S.names[i])}</div>
+  <div class="pt">${p}</div>
+  <div class="adj"><button type="button" data-adj="-5" data-i="${i}" aria-label="Trừ 5 điểm">−</button><button type="button" data-adj="5" data-i="${i}" aria-label="Cộng 5 điểm">+</button></div></div>`).join("");
+}
+function cur(){const it=S.list[S.k];if(!it.q)it.q=build(it.r,it.i);return {...it.q,star:it.star}}
+function ask(){
+ S.phase="ask";S.picked=null;S.stealable=false;
+ const q=cur();
+ $("qCat").textContent=q.cat;$("qStar").classList.toggle("hide",!q.star);
+ $("qCnt").textContent=`Câu ${S.k+1}/${S.list.length}`;
+ $("qWho").innerHTML=`Lượt: <span style="color:${COLORS[S.turn]}">${esc(S.names[S.turn])}</span>`;
+ $("qPrompt").innerHTML=q.prompt;$("qPrompt").classList.remove("pop");void $("qPrompt").offsetWidth;$("qPrompt").classList.add("pop");
+ $("qHint").textContent=q.hint;
+ $("qOpts").innerHTML=q.opts?q.opts.map((o,j)=>`<button type="button" data-o="${j}"><b>${"ABCD"[j]}</b><span>${esc(o)}</span></button>`).join(""):"";
+ $("qAns").classList.add("hide");$("qMsg").textContent="";$("qMsg").className="msg";
+ S.hint=false;S.used=0;
+ $("qCtrl").innerHTML=(q.opts?`<button class="sec" type="button" data-act="reveal">Hết giờ / Bỏ qua</button>`:`<button class="pri" type="button" data-act="reveal">Hiện đáp án (Space)</button>`)
+  +(q.rev?`<button class="sec" type="button" data-act="hint" id="btnHint">Gợi ý nghĩa (−3)</button>`:"")
+  +`<button class="sec" type="button" data-act="more">+10 giây</button>`;
+ drawTeams();startTimer();snap();
+}
+function startTimer(){clearInterval(tick);left=S.t;S.total=S.t;drawTimer();
+ tick=setInterval(()=>{left--;S.used++;drawTimer();if(left<=5&&left>0)sTick();if(left<=0){clearInterval(tick);if(S.phase==="ask"){const q=cur();if(q.opts)judge(false,null);else reveal()}}},1000)}
+function drawTimer(){$("timerBar").style.width=Math.max(0,Math.min(100,left/(S.total||S.t)*100))+"%";$("timer").classList.toggle("low",left<=5);$("qSec").textContent=S.phase==="ask"?Math.max(0,left):""}
+function reveal(){
+ clearInterval(tick);const q=cur();S.phase="judge";drawTimer();
+ $("qAns").textContent=q.show;$("qAns").classList.remove("hide");
+ $("qCtrl").innerHTML=`<button class="ok" type="button" data-act="right">✓ ${esc(S.names[S.turn])} đúng</button><button class="no" type="button" data-act="wrong">✗ Sai</button>`;
+ drawTeams();snap();
+}
+function bonus(){return S.fast&&left>0?Math.ceil(Math.min(1,left/S.t)*5):0}
+function pts(){const base=(cur().star?20:10)-(S.hint?3:0);return base+bonus()}
+function ptsText(){const b=bonus();return `+${pts()}`+(b?` (thưởng nhanh +${b})`:"")+(S.hint?" (đã dùng gợi ý −3)":"")+` · trả lời trong ${S.used} giây`}
+function more(){if(S.phase!=="ask")return;left+=10;S.total=Math.max(S.total,left);drawTimer();snap()}
+function hint(){if(S.phase!=="ask"||S.hint)return;S.hint=true;$("qHint").textContent="Gợi ý nghĩa: "+cur().meaning;const b=$("btnHint");if(b)b.disabled=true;snap()}
+function judge(ok,optIdx){
+ clearInterval(tick);const q=cur();S.phase="done";
+ if(q.opts){[...$("qOpts").children].forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.ans)b.classList.add("ok");else if(j===optIdx)b.classList.add("bad")});
+  $("qAns").textContent=q.show;$("qAns").classList.remove("hide")}
+ if(ok){S.score[S.turn]+=pts();sGood();$("qMsg").textContent=`Chính xác! ${S.names[S.turn]} ${ptsText()}`;$("qMsg").className="msg good";S.stealable=false}
+ else{sBad();S.stealable=S.n>1;$("qMsg").textContent=S.n>1?"Chưa đúng! Nhóm nào trả lời được? Cô bấm vào thẻ nhóm đó để cướp +5.":"Chưa đúng!";$("qMsg").className="msg bad";
+  const w=S.wrong;if(!w.includes(q.show))w.push(q.show)}
+ drawTimer();
+ $("qCtrl").innerHTML=`<button class="pri" type="button" data-act="next">${S.k+1<S.list.length?"Câu tiếp (Enter)":"Xem kết quả"}</button>`;
+ drawTeams();snap();
+}
+function steal(i){if(!S.stealable||i===S.turn)return;S.score[i]+=5;S.stealable=false;sGood();
+ $("qMsg").textContent=`${S.names[i]} cướp điểm thành công! +5`;$("qMsg").className="msg good";
+ const q=cur();S.wrong=S.wrong.filter(x=>x!==q.show);drawTeams();snap()}
+function next(){S.k++;S.turn=(S.turn+1)%S.n;if(S.k>=S.list.length)end();else ask()}
+
+$("game").addEventListener("click",e=>{
+ const adj=e.target.closest("[data-adj]");if(adj){S.score[+adj.dataset.i]+=+adj.dataset.adj;drawTeams();snap();return}
+ const tm=e.target.closest("[data-team]");if(tm&&S.stealable){steal(+tm.dataset.team);return}
+ const o=e.target.closest("[data-o]");if(o&&S.phase==="ask"){const q=cur(),j=+o.dataset.o;judge(q.opts[j]===q.ans,j);return}
+ const a=e.target.closest("[data-act]");if(!a)return;
+ ({reveal:()=>{const q=cur();q.opts?judge(false,null):reveal()},right:()=>judge(true),wrong:()=>judge(false),next,more,hint})[a.dataset.act]();
+});
+addEventListener("keydown",e=>{if(S.screen!=="game"||e.target.tagName==="INPUT")return;
+ const q=cur();
+ if(e.code==="Space"){e.preventDefault();if(S.phase==="ask"&&!q.opts)reveal()}
+ else if(e.key==="Enter"){e.preventDefault();if(S.phase==="done")next()}
+ else if(/^[1-4]$/.test(e.key)&&q.opts&&S.phase==="ask"){const j=+e.key-1;judge(q.opts[j]===q.ans,j)}});
+
+/* ===== KẾT THÚC ===== */
+function end(){clearInterval(tick);S.screen="end";
+ const rank=S.score.slice(0,S.n).map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p),max=Math.max(1,...rank.map(r=>r.p));
+ $("endSub").textContent=`${S.list.length} câu · Vô địch: ${S.names[rank[0].i]} 🏆`;
+ $("podium").innerHTML=rank.map((r,k)=>`<div class="bar"><span class="rk">${k+1}</span><div class="tr"><i style="width:${Math.max(45,r.p/max*100)}%;background:${COLORS[r.i]}">${esc(S.names[r.i])}</i></div><span class="p">${r.p}</span></div>`).join("");
+ $("review").innerHTML=S.wrong.length?S.wrong.map(w=>`<li>${esc(w)}</li>`).join(""):"<li>Cả lớp không sai câu nào – tuyệt vời!</li>";
+ show();beep([523,659,784,1047,1319],.14,"triangle");
+}
+$("btnStop").onclick=()=>{if(S.screen==="game")end()};
+$("btnAgain").onclick=()=>{S.screen="setup";show();drawSetup()};
+$("btnSame").onclick=()=>start(false);
+$("btnFull").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+
+/* ===== LƯU TRẠNG THÁI KHI TRANG TẢI LẠI ===== */
+function snap(){}
+function boot(d){
+ if(d&&d.screen){S={...S,...d}}
+ drawSetup();show();
+ if(S.screen==="game"){S.phase==="ask"?ask():(S.phase==="judge"?(ask(),reveal()):(drawTeams(),ask()))}
+ if(S.screen==="end")end();
+}
+const H=window.claude?.hot;
+if(H){H.snapshot(()=>JSON.parse(JSON.stringify(S)))}
+H?.ready?H.ready(boot):boot(H?.data??{});
+}
+</script>
+</body>
+</html>
