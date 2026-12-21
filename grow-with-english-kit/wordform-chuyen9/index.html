@@ -123,6 +123,16 @@ h2{font:700 22px/1.2 var(--f-display);margin:0}
 <script src="data-03.js"></script>
 <script src="data-04.js"></script>
 <script src="data-05.js"></script>
+<script src="data-06.js"></script>
+<script src="data-07.js"></script>
+<script src="data-08.js"></script>
+<script src="data-09.js"></script>
+<script src="data-10.js"></script>
+<script src="data-11.js"></script>
+<script src="data-12.js"></script>
+<script src="data-13.js"></script>
+<script src="data-14.js"></script>
+<script src="data-15.js"></script>
 <script src="kiem-tra-data.js"></script>
 <script>
 var SHEET_URL = window.GWE_SHEET_URL || '';
@@ -198,8 +208,11 @@ function qHtml(i){
   }
   return h + '</div>';
 }
-/* câu B có nghĩa gần nhau trong cùng phần → gợi ý chữ cái đầu để HS phân biệt (số câu trong kho, 1–300) */
-var BHINT = [42,43, 67,68,69,73,74,77,78, 170,172,173, 197,202,203,205, 211,212,215,232, 247,248,249, 271,275,276,296,297];
+/* câu B có nghĩa gần nhau trong cùng phần → gợi ý chữ cái đầu để HS phân biệt (số câu trong kho, 1–900) */
+var BHINT = [42,43, 67,68,69,73,74,77,78, 170,172,173, 197,202,203,205, 211,212,215,232, 247,248,249, 271,275,276,296,297,
+  302,303,307,309,310,311,312, 338,339,348, 396,407,413,414,416, 423,424,427, 452,458,467,474,475,476, 483,484,492,496, 538,539, 545,548, 581,582,
+  691,692,694,695,697,701,702,715,716,718, 722,725,738,739,744,747, 777,780, 784,785,786,788,802,804,806,807,808,
+  816,823,828,829,830,831,832, 850,852,865,866, 873,877,878,879,882,885,886,889,892];
 function bHtml(i, n){
   var q = WF[i], got = S.b[i] || '', show = S.done, right = show && isRightB(i, got);
   var h = '<div class="q"><p class="qs vq"><span class="qn">' + n + '</span><span class="tag">' + esc(q[3]) + '</span><span class="mean">' + esc(q[4]) + (BHINT.indexOf(i + 1) >= 0 ? ' <span class="hint">(chữ đầu: ' + esc(q[1][0].charAt(0)) + ')</span>' : '') + ':</span>'
