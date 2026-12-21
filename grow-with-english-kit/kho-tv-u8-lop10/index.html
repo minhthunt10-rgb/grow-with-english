@@ -360,12 +360,33 @@ function group(p){ var k = p.replace(/\s*\(U\)/, '').split('/')[0].trim(); retur
 function pattern(word, show){
   return word.split('').map(function(c, i){ if(c === ' ') return ' '; if(c === '-' || c === "'") return c; return i < show ? c : '_'; }).join(' ');
 }
-function viNorm(s){ return String(s || '').toLowerCase().normalize('NFC').replace(/[^0-9a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ ]/g, ' ').replace(/\s+/g, ' ').trim(); }
-function viPre(s){ return s.replace(/^(sự|việc|người|một cách|tính|được|có|cái|những|các|thuộc|mang tính|bị) /, ''); }
+var VI_TONE = {'\u0300':1, '\u0301':2, '\u0303':3, '\u0309':4, '\u0323':5};
+function viNorm(s){ return String(s || '').normalize('NFC').toLowerCase().replace(/[^0-9a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+function viKey(w){ var t = 0, b = w.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g, function(m){ t = VI_TONE[m]; return ''; }).normalize('NFC'); b = b.replace(/^([bcdđghklmnpqrstvx]*)y$/, '$1i'); return b + (t || ''); }
+var VI_FILL = /^(sự|việc|người|một cách|tính|được|có|cái|con|chiếc|những|các|thuộc|mang tính|bị|làm cho) /;
+function viWords(s){ var n = viNorm(s); for(var k = 0; k < 2; k++) n = n.replace(VI_FILL, ''); return n ? n.split(' ').map(viKey) : []; }
+function viPre(s){ return s.replace(VI_FILL, ''); }
+function viSegs(vi){
+  var raw = String(vi || ''), np = raw.replace(/\([^)]*\)/g, ' '), out = [raw, np, raw.replace(/[()]/g, ' ')];
+  np.split(/[,;]/).forEach(function(p){
+    out.push(p);
+    var m = p.match(/(\S+)\s*\/\s*(\S+)/);
+    if(m){ out.push(p.replace(m[0], m[1])); out.push(p.replace(m[0], m[2])); }
+    p.split('/').forEach(function(x){ out.push(x); });
+  });
+  return out;
+}
 function viOk(v, vi){
-  var u = viPre(viNorm(v)); if(u.length < 2) return false;
-  var raw = String(vi || ''), segs = [raw, raw.replace(/\([^)]*\)/g, ' ')].concat(raw.replace(/\([^)]*\)/g, ' ').split(/[,;\/]/));
-  return segs.map(function(s){ return viPre(viNorm(s)); }).filter(Boolean).some(function(s){ return u === s || (u.length >= 3 && s.indexOf(u) >= 0 && u.length >= 0.6 * s.length) || (s.length >= 3 && u.indexOf(s) >= 0); });
+  var u = viWords(v); if(!u.length || u.join('').length < 2) return false;
+  var us = ' ' + u.join(' ') + ' ';
+  return viSegs(vi).some(function(seg){
+    var s = viWords(seg); if(!s.length) return false;
+    var ss = ' ' + s.join(' ') + ' ';
+    if(us === ss) return true;
+    if(ss.indexOf(us) >= 0 && u.length >= 0.5 * s.length && (u.length >= 2 || s.length === 1)) return true;
+    if(us.indexOf(ss) >= 0 && (s.length >= 2 || u.length <= 3)) return true;
+    return false;
+  });
 }
 function typeNorm(s){ return norm(s).replace(/-/g, ' ').replace(/\s+/g, ' '); }
 
@@ -479,7 +500,7 @@ function scoreNow(){
     p.qs.forEach(function(q){
       if(right(q)) return;
       var got = p.kind === 'match' ? 'ghép sai lần đầu' : p.kind === 'speak' ? 'máy nghe: ' + ((S.sp[q.idx] || {}).h || '—') : p.kind === 'type' ? ((S.w[q.id] || {}).v || '—') : q.o[S.a[q.id]];
-      wrong.push({n:q.id, root:bare(q.it), got:got, ans:(p.kind === 'pos' || p.kind === 'syn') ? q.o[q.a] : p.kind === 'gap' ? ans(q.it) : bare(q.it), type:p.key + '. ' + p.name, mean:q.it.vi});
+      wrong.push({n:q.id, root:bare(q.it), got:got, ans:(p.kind === 'pos' || p.kind === 'syn') ? q.o[q.a] : p.kind === 'gap' ? ans(q.it) : (p.kind === 'type' && q.dir === 'ev') ? q.it.vi : bare(q.it), type:p.key + '. ' + p.name, mean:q.it.vi});
     });
     by.push(p.key + ': ' + ps[0] + '/' + ps[1]); sc += ps[0]; max += ps[1];
   });
@@ -510,8 +531,8 @@ function mapHtml(title){
 }
 function exHtml(q){
   var it = q.it, ok = right(q), h = '<div class="ex' + (ok ? '' : ' bad') + '">';
-  var kk = q.part.kind, ansTxt = (kk === 'pos' || kk === 'syn') ? q.o[q.a] : bare(it);
-  h += '<p>' + (ok ? '✓ Đúng rồi! ' : '✗ Đáp án: ') + '<b>' + esc(ansTxt) + '</b>' + (kk === 'pos' ? '' : ' ' + sayBtn(kk === 'syn' ? ansTxt : spoken(it))) + '</p>';
+  var kk = q.part.kind, ansTxt = (kk === 'pos' || kk === 'syn') ? q.o[q.a] : (kk === 'type' && q.dir === 'ev') ? it.vi : bare(it);
+  h += '<p>' + (ok ? '✓ Đúng rồi! ' : '✗ Đáp án: ') + '<b>' + esc(ansTxt) + '</b>' + (kk === 'pos' || (kk === 'type' && q.dir === 'ev') ? '' : ' ' + sayBtn(kk === 'syn' ? ansTxt : spoken(it))) + '</p>';
   h += '<p><b>' + esc(bare(it)) + '</b> <span class="tag">' + esc(posLabel(it.p)) + '</span> ' + (it.i ? '<span class="ipa">' + esc(it.i) + '</span> ' : '') + '= ' + esc(it.vi) + '</p>';
   h += '<p>' + filled(it, true) + '</p><p class="vi">' + esc(it.sv) + '</p>' + relHtml(it);
   return h + '</div>';
@@ -585,7 +606,7 @@ function typeQ(q){
   if(q.dir === 'ev'){
     var g = '<p class="hint" style="margin:4px 0 0"><b>Lượt 1 · Anh → Việt:</b> gõ nghĩa tiếng Việt của từ này, <b>nhớ gõ có dấu</b>.</p>';
     g = '<div class="pic"><span class="em" aria-hidden="true">' + it.e + '</span><div><span class="prompt" style="font-size:22px">' + esc(w) + '</span> ' + sayBtn(spoken(it)) + '<br><span class="tag">' + esc(posLabel(it.p)) + '</span> <span class="ipa">' + esc(it.i || '') + '</span></div></div>' + g;
-    g += '<div class="typebox"><input id="typeIn" data-tq="' + q.id + '" autocomplete="off" spellcheck="false" placeholder="Gõ nghĩa tiếng Việt có dấu…" value="' + esc(st.v || '') + '"' + (over ? ' disabled class="' + (st.ok ? 'ok' : 'bad') + '"' : '') + '>' + (over ? '' : '<button class="btn" data-check="' + q.id + '">Kiểm tra</button>') + '</div>';
+    g += '<div class="typebox"><input id="typeIn" data-tq="' + q.id + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ nghĩa tiếng Việt có dấu…" value="' + esc(st.v || '') + '"' + (over ? ' disabled class="' + (st.ok ? 'ok' : 'bad') + '"' : '') + '>' + (over ? '' : '<button class="btn" data-check="' + q.id + '">Kiểm tra</button>') + '</div>';
     if(!over && st.t) g += '<p class="msg warn" style="margin-top:8px">Chưa đúng (em gõ “' + esc(st.v) + '”). Gợi ý: nghĩa bắt đầu bằng “' + esc(String(it.vi).split(/[ ,;(]/)[0]) + '…”. Em còn 1 lần thử.</p>';
     if(over) g += '<p class="msg ' + (st.ok ? 'ok' : 'warn') + '" style="margin-top:8px">Nghĩa: <b>' + esc(it.vi) + '</b></p>';
     return g;
