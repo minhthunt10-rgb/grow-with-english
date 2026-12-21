@@ -1,4 +1,4 @@
-/* Ôn tập cuối HKI – Lớp 11 – LINK 2: 50% câu gốc đề cương (42) + 50% câu luyện thêm ★ (42), 84 câu, 8 phần. Sinh bằng scratchpad ck1-k11/ghep.js từ data.js của link 1 + moi.js (2026-12-21). */
+/* Ôn tập cuối HKI – Lớp 11 – LINK 2: 50% câu gốc đề cương (42) + 50% câu luyện thêm ★ (42), 124 câu, 9 phần (Part I trắc nghiệm 20 gốc + 20★ thêm 2026-12-21). Sinh bằng scratchpad ck1-k11/ghep.js từ data.js của link 1 + moi.js (2026-12-21). */
 window.NP = {
 parts:[
  {
@@ -965,6 +965,533 @@ parts:[
    }
   ],
   "pass": "Global warming is one of the most serious problems (80) ___ the world today. As temperatures rise, ice in the polar regions melts, (81) ___ sea levels to rise. Many low-lying coastal cities may be flooded in the future.\n\nIn addition, extreme weather events such as heatwaves and storms are becoming more (82) ___. To limit these effects, we need to cut down on fossil fuels and switch to (83) ___ energy sources like solar and wind power. Each of us can also help by (84) ___ public transport and saving electricity at home."
+ },
+ {
+  "t": "Part I · Trắc nghiệm từ vựng – ngữ pháp (85 – 124)",
+  "k": "tv",
+  "lead": "Choose the letter A, B, C or D to indicate the correct answer to each of the following questions. Câu có ★ là câu luyện thêm cùng dạng (50% câu gốc, 50% câu thêm).",
+  "items": [
+   {
+    "t": "mcq",
+    "q": "Choose the word whose main stress is placed differently from the others.",
+    "o": [
+     "listen",
+     "remind",
+     "release",
+     "produce"
+    ],
+    "k": 0,
+    "e": "listen /ˈlɪsn/ nhấn âm 1; remind /rɪˈmaɪnd/, release /rɪˈliːs/, produce (động từ) /prəˈdjuːs/ nhấn âm 2.",
+    "v": "Chọn từ có trọng âm khác."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the word whose main stress is placed differently from the others.",
+    "o": [
+     "examine",
+     "experience",
+     "interact",
+     "develop"
+    ],
+    "k": 2,
+    "e": "interact /ˌɪntərˈækt/ nhấn âm 3; examine /ɪɡˈzæmɪn/, experience /ɪkˈspɪəriəns/, develop /dɪˈveləp/ nhấn âm 2.",
+    "v": "Chọn từ có trọng âm khác."
+   },
+   {
+    "t": "mcq",
+    "q": "Taking part in the youth volunteer event was a(n) ___ experience.",
+    "o": [
+     "contribution",
+     "current issues",
+     "community",
+     "eye-opening"
+    ],
+    "k": 3,
+    "e": "Trước danh từ experience cần TÍNH TỪ → eye-opening (mở mang tầm mắt). Các phương án khác là danh từ.",
+    "v": "Tham gia sự kiện tình nguyện thanh niên là một trải nghiệm mở mang tầm mắt."
+   },
+   {
+    "t": "mcq",
+    "q": "Greenhouse gas ___ from factories and vehicles can result in global warming.",
+    "o": [
+     "activities",
+     "emissions",
+     "effects",
+     "causes"
+    ],
+    "k": 1,
+    "e": "greenhouse gas emissions = khí thải nhà kính (collocation). effects: tác động; causes: nguyên nhân.",
+    "v": "Khí thải nhà kính từ nhà máy và xe cộ có thể dẫn đến sự nóng lên toàn cầu."
+   },
+   {
+    "t": "mcq",
+    "q": "___ air makes people unpleasant to breathe.",
+    "o": [
+     "Pollute",
+     "Pollution",
+     "Polluted",
+     "Polluting"
+    ],
+    "k": 2,
+    "e": "Trước danh từ air cần TÍNH TỪ mang nghĩa bị động → Polluted air (không khí bị ô nhiễm).",
+    "v": "Không khí bị ô nhiễm khiến người ta khó chịu khi thở."
+   },
+   {
+    "t": "mcq",
+    "q": "She thanked me for ___ her a lot when she was in trouble.",
+    "o": [
+     "helped",
+     "helping",
+     "to help",
+     "help"
+    ],
+    "k": 1,
+    "e": "thank sb for + V-ing (sau giới từ for dùng V-ing) → helping.",
+    "v": "Cô ấy cảm ơn tôi vì đã giúp đỡ cô rất nhiều khi cô gặp khó khăn."
+   },
+   {
+    "t": "mcq",
+    "q": "Listen, please! You ___ talk during the exam.",
+    "o": [
+     "mustn't",
+     "have to",
+     "must",
+     "should"
+    ],
+    "k": 0,
+    "e": "mustn't = không được phép (cấm). Không được nói chuyện trong giờ thi.",
+    "v": "Hãy nghe này! Các em không được nói chuyện trong giờ thi."
+   },
+   {
+    "t": "mcq",
+    "q": "Tom sounded ___ when I spoke to him on the phone.",
+    "o": [
+     "angry",
+     "angrily",
+     "to be angry",
+     "to be angrily"
+    ],
+    "k": 0,
+    "e": "sound là động từ nối → + TÍNH TỪ: sounded angry (không dùng trạng từ angrily).",
+    "v": "Giọng Tom nghe có vẻ tức giận khi tôi nói chuyện điện thoại với anh ấy."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the word CLOSEST in meaning to the underlined word: Many people are afraid that the victory of US President-elect Donald Trump might affect [stability] in Asia, more specifically in the ASEAN region.",
+    "o": [
+     "failure",
+     "security",
+     "poverty",
+     "weakness"
+    ],
+    "k": 1,
+    "e": "stability (sự ổn định) ≈ security (sự an ninh, ổn định). failure: thất bại; poverty: nghèo đói; weakness: điểm yếu.",
+    "v": "Nhiều người lo rằng chiến thắng của Tổng thống đắc cử Mỹ Donald Trump có thể ảnh hưởng đến sự ổn định ở châu Á, cụ thể là khu vực ASEAN."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the word OPPOSITE in meaning to the underlined word: Viet Nam is [famous] for World Heritage Sites like Ha Long Bay and Hoi An Ancient Town.",
+    "o": [
+     "honoured",
+     "popular",
+     "well-known",
+     "unknown"
+    ],
+    "k": 3,
+    "e": "famous (nổi tiếng) ≠ unknown (không ai biết). popular, well-known là từ đồng nghĩa.",
+    "v": "Việt Nam nổi tiếng với các Di sản Thế giới như Vịnh Hạ Long và Phố cổ Hội An."
+   },
+   {
+    "t": "mcq",
+    "q": "Their children ___ lots of new friends since they ___ to that town.",
+    "o": [
+     "have made – moved",
+     "were making – have moved",
+     "made – are moving",
+     "made – have been moving"
+    ],
+    "k": 0,
+    "e": "S + have/has V3 + since + S + V2 (quá khứ đơn): have made … since they moved.",
+    "v": "Con của họ đã kết được nhiều bạn mới kể từ khi chuyển đến thị trấn đó."
+   },
+   {
+    "t": "mcq",
+    "q": "The little boy looks ___ because he gets good grades in the exam.",
+    "o": [
+     "happy",
+     "unhappy",
+     "happily",
+     "unhappily"
+    ],
+    "k": 0,
+    "e": "look (trông có vẻ) + TÍNH TỪ; được điểm tốt → happy.",
+    "v": "Cậu bé trông vui vẻ vì được điểm tốt trong kỳ thi."
+   },
+   {
+    "t": "mcq",
+    "q": "If you want to have a long, healthy life, you need to exercise to have a good level of ___.",
+    "o": [
+     "intelligence",
+     "activities",
+     "weight",
+     "fitness"
+    ],
+    "k": 3,
+    "e": "a good level of fitness = thể lực tốt (nhờ tập thể dục).",
+    "v": "Nếu muốn sống lâu và khỏe mạnh, bạn cần tập thể dục để có thể lực tốt."
+   },
+   {
+    "t": "mcq",
+    "q": "Your children are very sensitive during their teenage years, therefore, you ___ be rude to them.",
+    "o": [
+     "should",
+     "shouldn't",
+     "must",
+     "mustn't"
+    ],
+    "k": 1,
+    "e": "Lời khuyên → shouldn't (không nên) thô lỗ với con.",
+    "v": "Con bạn rất nhạy cảm ở tuổi thiếu niên, vì vậy bạn không nên thô lỗ với chúng."
+   },
+   {
+    "t": "mcq",
+    "q": "We need to be ___ speakers because every company appreciates the ability to present ideas in front of an audience.",
+    "o": [
+     "confide",
+     "confidence",
+     "confident",
+     "confidently"
+    ],
+    "k": 2,
+    "e": "Trước danh từ speakers cần TÍNH TỪ → confident (tự tin).",
+    "v": "Chúng ta cần là những người nói tự tin vì công ty nào cũng đánh giá cao khả năng trình bày trước đám đông."
+   },
+   {
+    "t": "mcq",
+    "q": "Singapore has made a huge ___ to scholarships for ASEAN's students.",
+    "o": [
+     "decision",
+     "effort",
+     "contribution",
+     "arrangement"
+    ],
+    "k": 2,
+    "e": "make a contribution to = đóng góp vào. (make an effort to V: nỗ lực làm gì – không đi với to + N.)",
+    "v": "Singapore đã có đóng góp to lớn cho học bổng dành cho sinh viên ASEAN."
+   },
+   {
+    "t": "mcq",
+    "q": "Ann: “I heard that in the future people will build cities on the ocean. Do you think that will be possible?” – David: “___”",
+    "o": [
+     "I'm not really sure about it.",
+     "I have no doubt about it. With the help of modern technologies, we can build cities on water.",
+     "It's very unlikely.",
+     "I don't believe it's true."
+    ],
+    "k": 1,
+    "e": "Chỉ phương án B vừa trả lời vừa có lí do hợp lí (nhờ công nghệ hiện đại).",
+    "v": "– Tôi hoàn toàn tin điều đó. Nhờ công nghệ hiện đại, chúng ta có thể xây thành phố trên mặt nước."
+   },
+   {
+    "t": "mcq",
+    "q": "Peter regrets ___ Mary's birthday party last night.",
+    "o": [
+     "not to attend",
+     "not attending",
+     "not to be attending",
+     "not to be attended"
+    ],
+    "k": 1,
+    "e": "regret + V-ing = hối tiếc đã (không) làm gì trong quá khứ → not attending.",
+    "v": "Peter hối tiếc vì đã không dự tiệc sinh nhật của Mary tối qua."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the word CLOSEST in meaning to the underlined word: Coal burning [releases] a large amount of carbon dioxide into the atmosphere.",
+    "o": [
+     "discourages",
+     "reduces",
+     "relaxes",
+     "discharges"
+    ],
+    "k": 3,
+    "e": "release (thải ra) ≈ discharge (thải ra). reduce: giảm; relax: thư giãn; discourage: làm nản lòng.",
+    "v": "Việc đốt than thải ra một lượng lớn khí CO2 vào khí quyển."
+   },
+   {
+    "t": "mcq",
+    "q": "Choose the word OPPOSITE in meaning to the underlined word: My family totally [supported] me during my fight against obesity.",
+    "o": [
+     "aided",
+     "discouraged",
+     "assisted",
+     "promoted"
+    ],
+    "k": 1,
+    "e": "support (ủng hộ) ≠ discourage (làm nản lòng). aided, assisted là đồng nghĩa.",
+    "v": "Gia đình hoàn toàn ủng hộ tôi trong cuộc chiến chống béo phì."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Choose the word whose main stress is placed differently from the others.",
+    "o": [
+     "global",
+     "respect",
+     "connect",
+     "design"
+    ],
+    "k": 0,
+    "e": "global /ˈɡləʊbl/ nhấn âm 1; respect /rɪˈspekt/, connect /kəˈnekt/, design /dɪˈzaɪn/ nhấn âm 2.",
+    "v": "Chọn từ có trọng âm khác."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Choose the word whose main stress is placed differently from the others.",
+    "o": [
+     "generation",
+     "environment",
+     "community",
+     "responsible"
+    ],
+    "k": 0,
+    "e": "generation /ˌdʒenəˈreɪʃn/ nhấn âm 3; environment /ɪnˈvaɪrənmənt/, community /kəˈmjuːnəti/, responsible /rɪˈspɒnsəbl/ nhấn âm 2.",
+    "v": "Chọn từ có trọng âm khác."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Living with grandparents helps children learn traditional ___.",
+    "o": [
+     "values",
+     "prices",
+     "costs",
+     "rates"
+    ],
+    "k": 0,
+    "e": "traditional values = các giá trị truyền thống. prices/costs/rates: giá cả, chi phí, tỉ lệ.",
+    "v": "Sống cùng ông bà giúp trẻ học được các giá trị truyền thống."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Cars and factories ___ a lot of harmful gases into the air.",
+    "o": [
+     "reduce",
+     "release",
+     "remove",
+     "recycle"
+    ],
+    "k": 1,
+    "e": "release sth into the air = thải cái gì vào không khí.",
+    "v": "Xe cộ và nhà máy thải nhiều khí độc hại vào không khí."
+   },
+   {
+    "t": "mcq",
+    "q": "★ In the cities of the future, people will travel by ___ cars that can drive themselves.",
+    "o": [
+     "driverless",
+     "drive",
+     "driver",
+     "driving"
+    ],
+    "k": 0,
+    "e": "Trước danh từ cars cần tính từ; xe tự lái → driverless (không người lái).",
+    "v": "Ở thành phố tương lai, người ta sẽ đi lại bằng xe không người lái tự vận hành."
+   },
+   {
+    "t": "mcq",
+    "q": "★ My parents always encourage me ___ my dreams.",
+    "o": [
+     "follow",
+     "following",
+     "to follow",
+     "followed"
+    ],
+    "k": 2,
+    "e": "encourage sb to V → to follow.",
+    "v": "Bố mẹ luôn khuyến khích tôi theo đuổi ước mơ."
+   },
+   {
+    "t": "mcq",
+    "q": "★ We ___ wear a uniform at school; it's a rule.",
+    "o": [
+     "have to",
+     "mustn't",
+     "shouldn't",
+     "don't have to"
+    ],
+    "k": 0,
+    "e": "Bắt buộc theo quy định → have to.",
+    "v": "Chúng tôi phải mặc đồng phục ở trường; đó là quy định."
+   },
+   {
+    "t": "mcq",
+    "q": "★ The soup smells ___. Can I have some?",
+    "o": [
+     "deliciously",
+     "delicious",
+     "delight",
+     "deliciousness"
+    ],
+    "k": 1,
+    "e": "smell là động từ nối → + TÍNH TỪ: smells delicious.",
+    "v": "Món súp có mùi thơm ngon quá. Cho mình ăn một ít nhé?"
+   },
+   {
+    "t": "mcq",
+    "q": "★ Lan ___ English for five years, so she speaks it quite well.",
+    "o": [
+     "learns",
+     "learned",
+     "has learned",
+     "is learning"
+    ],
+    "k": 2,
+    "e": "for + khoảng thời gian, việc kéo dài đến hiện tại → hiện tại hoàn thành has learned.",
+    "v": "Lan đã học tiếng Anh được năm năm nên bạn ấy nói khá tốt."
+   },
+   {
+    "t": "mcq",
+    "q": "★ She avoided ___ about the problem with her parents.",
+    "o": [
+     "talk",
+     "to talk",
+     "talking",
+     "talked"
+    ],
+    "k": 2,
+    "e": "avoid + V-ing → talking.",
+    "v": "Cô ấy tránh nói về vấn đề đó với bố mẹ."
+   },
+   {
+    "t": "mcq",
+    "q": "★ ASEAN member states work together to ___ peace and stability in the region.",
+    "o": [
+     "promote",
+     "prevent",
+     "pretend",
+     "protest"
+    ],
+    "k": 0,
+    "e": "promote peace = thúc đẩy hòa bình. prevent: ngăn chặn; pretend: giả vờ; protest: phản đối.",
+    "v": "Các nước thành viên ASEAN cùng nhau thúc đẩy hòa bình và ổn định trong khu vực."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Ms Hoa is a very ___ teacher. She always explains things clearly to her students.",
+    "o": [
+     "patient",
+     "patience",
+     "patiently",
+     "impatience"
+    ],
+    "k": 0,
+    "e": "Trước danh từ teacher cần TÍNH TỪ → patient (kiên nhẫn).",
+    "v": "Cô Hoa là một giáo viên rất kiên nhẫn. Cô luôn giải thích rõ ràng cho học sinh."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Mai: “I think we should ban plastic bags in supermarkets.” – Nam: “___”",
+    "o": [
+     "I couldn't agree more. It would reduce a lot of waste.",
+     "You're welcome.",
+     "Never mind.",
+     "That's a pity."
+    ],
+    "k": 0,
+    "e": "Đáp lại một ý kiến → đồng ý kèm lí do: I couldn't agree more (Mình hoàn toàn đồng ý).",
+    "v": "– Mình hoàn toàn đồng ý. Việc đó sẽ giảm được rất nhiều rác thải."
+   },
+   {
+    "t": "mcq",
+    "q": "★ I remember ___ this film before. I know the ending.",
+    "o": [
+     "to see",
+     "seeing",
+     "see",
+     "to seeing"
+    ],
+    "k": 1,
+    "e": "remember + V-ing = nhớ đã làm gì (việc trong quá khứ) → seeing.",
+    "v": "Tôi nhớ là đã xem bộ phim này rồi. Tôi biết đoạn kết."
+   },
+   {
+    "t": "mcq",
+    "q": "★ The government should take ___ to protect forests from being cut down.",
+    "o": [
+     "action",
+     "activity",
+     "active",
+     "actively"
+    ],
+    "k": 0,
+    "e": "take action (to V) = hành động (để làm gì) – collocation.",
+    "v": "Chính phủ nên hành động để bảo vệ rừng khỏi bị chặt phá."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Viet Nam joined ASEAN ___ 1995.",
+    "o": [
+     "on",
+     "at",
+     "in",
+     "for"
+    ],
+    "k": 2,
+    "e": "in + năm → in 1995.",
+    "v": "Việt Nam gia nhập ASEAN năm 1995."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Choose the word CLOSEST in meaning to the underlined word: Global warming is a [serious] problem for the whole world.",
+    "o": [
+     "small",
+     "funny",
+     "severe",
+     "easy"
+    ],
+    "k": 2,
+    "e": "serious (nghiêm trọng) ≈ severe.",
+    "v": "Nóng lên toàn cầu là vấn đề nghiêm trọng đối với cả thế giới."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Choose the word(s) CLOSEST in meaning to the underlined word(s): Young people should [take part in] community activities.",
+    "o": [
+     "participate in",
+     "look after",
+     "give up",
+     "put off"
+    ],
+    "k": 0,
+    "e": "take part in ≈ participate in (tham gia). look after: chăm sóc; give up: từ bỏ; put off: hoãn.",
+    "v": "Người trẻ nên tham gia các hoạt động cộng đồng."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Choose the word OPPOSITE in meaning to the underlined word: The number of electric cars is [increasing] quickly.",
+    "o": [
+     "rising",
+     "growing",
+     "decreasing",
+     "improving"
+    ],
+    "k": 2,
+    "e": "increase (tăng) ≠ decrease (giảm). rising, growing là đồng nghĩa.",
+    "v": "Số lượng xe điện đang tăng nhanh."
+   },
+   {
+    "t": "mcq",
+    "q": "★ Choose the word OPPOSITE in meaning to the underlined word: Many teenagers feel [independent] when they start living away from home.",
+    "o": [
+     "confident",
+     "dependent",
+     "free",
+     "mature"
+    ],
+    "k": 1,
+    "e": "independent (tự lập) ≠ dependent (phụ thuộc).",
+    "v": "Nhiều thanh thiếu niên cảm thấy tự lập khi bắt đầu sống xa nhà."
+   }
+  ]
  }
 ]
 };
