@@ -155,6 +155,8 @@ var TAB = P.map(function(p){ return p.t; });
 var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
 var START = [], c0 = 0; P.forEach(function(p){ START.push(c0); c0 += p.items.length; });
 var TOTAL = c0;
+/* ?p=N (1..15): link riêng từng phần – chỉ hiện phần đó, ẩn thanh tab */
+var ONE = (function(){ var m = /[?&]p=(\d+)/.exec(location.search); var n = m ? +m[1] - 1 : -1; return n >= 0 && n < P.length ? n : -1; })();
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -234,11 +236,13 @@ function summary(){
 }
 
 function render(){
+  if(ONE >= 0) S.tab = ONE;
   if(S.tab === undefined || S.tab >= P.length) S.tab = 0;
   var pi = S.tab, p = P[pi], done = !!S.dn[pi], sm = summary();
   var h = '<p class="lead">Đề có ' + P.length + ' phần, ' + TOTAL + ' câu. Mỗi lần làm <b>một phần</b>, xong bấm <b>Nộp phần</b> ở cuối.'
     + (sm.cnt ? ' Đã nộp ' + sm.cnt + '/' + P.length + ' phần · đúng ' + sm.got + '/' + sm.max + ' câu.' : '') + '</p>';
-  h += tabsHtml();
+  if(ONE >= 0) h = '<p class="lead">Phần ' + (ONE + 1) + '/' + P.length + ' · ' + p.items.length + ' câu. Làm đủ các câu rồi bấm <b>Nộp phần</b> ở cuối.</p>';
+  else h += tabsHtml();
   h += '<h3>' + esc(p.t) + '</h3><p class="lead">' + esc(p.lead) + '</p>';
   if(done){
     h += '<div class="score"><span class="big">' + partScore(pi) + '/' + p.items.length + '</span><span class="msg">' + (S.rev[pi] ? 'Lần ôn lại' : 'Lần nộp chính')
@@ -282,7 +286,7 @@ function render(){
   h += '<div class="row">';
   if(!done) h += '<button class="btn" data-act="submit">Nộp phần ' + LT[pi] + '</button><span class="msg" id="subMsg"></span>';
   else h += '<button class="btn ghost" data-act="redo">Làm lại phần này để ôn</button>';
-  if(pi < P.length - 1) h += '<button class="btn' + (done ? '' : ' ghost') + '" data-tab="' + (pi + 1) + '">Phần tiếp: ' + esc(TAB[pi + 1]) + ' →</button>';
+  if(ONE < 0 && pi < P.length - 1) h += '<button class="btn' + (done ? '' : ' ghost') + '" data-tab="' + (pi + 1) + '">Phần tiếp: ' + esc(TAB[pi + 1]) + ' →</button>';
   h += '</div>';
   $('main').innerHTML = h;
   var smm = summary(); $('pdfInfo').textContent = smm.cnt ? 'Đã nộp ' + smm.cnt + '/' + P.length + ' phần. File PDF ghi điểm, bài làm lần đầu của em, lỗi sai và cách sửa (gửi cô hoặc phụ huynh).' : 'Nộp xong các phần rồi bấm nút này để tải file PDF bài làm (có điểm, lỗi sai và cách sửa).';
@@ -447,7 +451,7 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-$('rule').innerHTML = 'Đề chia ' + P.length + ' phần. Làm đủ các câu của một phần mới nộp được phần đó. Lần nộp đầu của mỗi phần được gửi cho cô; sau đó em có thể bấm <b>Làm lại phần này để ôn</b>.';
+$('rule').innerHTML = ONE >= 0 ? 'Làm đủ các câu của phần này mới nộp được. Lần nộp đầu được gửi cho cô; sau đó em có thể bấm <b>Làm lại phần này để ôn</b>.' : 'Đề chia ' + P.length + ' phần. Làm đủ các câu của một phần mới nộp được phần đó. Lần nộp đầu của mỗi phần được gửi cho cô; sau đó em có thể bấm <b>Làm lại phần này để ôn</b>.';
 load(); loadWho(); render();
 P.forEach(function(p, pi){ if(S.first[pi] !== undefined && !S.sent[pi] && !S.rev[pi] && $('sName').value.trim()) send(pi); });
 </script>
