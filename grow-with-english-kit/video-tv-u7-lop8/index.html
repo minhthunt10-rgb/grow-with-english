@@ -3,7 +3,7 @@
 <title>Bài tập theo video · Từ vựng Unit 7 · Lớp 8</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
-/* Bài tập đi kèm video quay: 10 câu trong video + 10 câu luyện thêm; dữ liệu sinh bằng cong-cu/gen-video-tv.js + data-video-tv-u7-lop8-p1.js */
+/* Link chia sẻ cộng đồng: KHÔNG gửi điểm, không hỏi tên lớp. Bài tập đi kèm video quay: 10 câu trong video + 10 câu luyện thêm; dữ liệu sinh bằng cong-cu/gen-video-tv.js + data-video-tv-u7-lop8-p1.js */
 :root{
   --bg:#f7f6f0; --card:#ffffff; --ink:#22301c; --mute:#5d6957; --line:#e2e4d8;
   --brand:#3f6e2a; --brand-ink:#ffffff; --hi:#fde5d3; --hi-line:#e8a274; --green:#5a923f; --orange:#e8742f;
@@ -110,12 +110,6 @@ h3:first-child{margin-top:0}
   <p id="sub"></p>
 </header>
 
-<section class="card info">
-  <label>Họ và tên học sinh *<input id="sName" autocomplete="name" placeholder="VD: Nguyễn Minh Anh"></label>
-  <label>Lớp *<input id="sClass" placeholder="VD: 8A1"></label>
-  <p class="rule" id="rule"></p>
-</section>
-
 <details class="card on"><summary>📖 Xem lại 10 từ trong video (nhớ đóng lại trước khi làm bài)</summary><img id="hinh" alt="Hình minh họa 10 từ vựng của bài"></details>
 
 <section class="card" id="main"></section>
@@ -124,10 +118,8 @@ h3:first-child{margin-top:0}
 <script src="../config.js"></script>
 <script src="data.js"></script>
 <script>
-var SHEET_URL = window.GWE_SHEET_URL || '';
 var U = (location.search.match(/[?&]p=(\d)/) || [])[1]; if(!window.GT[U]) U = "1";
 var D = window.GT[U], P = D.parts, L = "ABCDE", KEY = "gwe-video-tv-u7-lop8-p" + U;
-var UNIT = "Khoi 8 - Bai tap video Tu vung Unit 7 - Phan " + U;
 var S = {a:{}, done:false};
 var ALL = []; P.forEach(function(p, pi){ p.items.forEach(function(it, i){ ALL.push({p:pi, i:i, it:it, id:pi + '-' + i}); }); });
 
@@ -135,8 +127,6 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function load(){ try{ var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if(o && o.a) S = o; }catch(e){} }
-function saveWho(){ try{ localStorage.setItem('gwe-who', JSON.stringify({n:$('sName').value, c:$('sClass').value})); }catch(e){} }
-function loadWho(){ try{ var o = JSON.parse(localStorage.getItem('gwe-who') || 'null'); if(o){ $('sName').value = o.n || ''; $('sClass').value = o.c || ''; } }catch(e){} }
 
 function norm(s){
   s = ' ' + String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/é/g, 'e') + ' ';
@@ -163,8 +153,8 @@ function render(){
   var h = '<h2>Bài tập</h2><p class="lead">' + ALL.length + ' câu. Làm xong tất cả rồi bấm <b>Nộp bài</b> ở cuối trang.</p>';
   if(S.done){
     var sc = score();
-    h += '<div class="score"><span class="big">' + sc + '/' + ALL.length + '</span><span class="msg">' + (S.review ? 'Lần ôn lại' : 'Lần nộp chính') + (S.first ? ' · Điểm lần đầu gửi cô: ' + S.first + '/' + ALL.length : '') + '</span></div>';
-    h += '<p class="msg' + (S.sent ? ' ok' : '') + '" id="sendMsg">' + (S.sent ? '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.' : (S.review ? '' : '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')) + '</p>';
+    h += '<div class="score"><span class="big">' + sc + '/' + ALL.length + '</span><span class="msg">' + (S.review ? 'Lần ôn lại' + (S.first !== undefined ? ' · Lần đầu: ' + S.first + '/' + ALL.length : '') : 'Lần làm đầu tiên') + '</span></div>';
+    h += '<p class="msg ok">🎉 Giỏi lắm, em đã hoàn thành bài! Xem lại giải thích các câu sai rồi bấm Làm lại để ôn nhé.</p>';
     h += '<div class="row" style="margin-top:4px"><button class="btn ghost" data-act="redo">Làm lại để ôn</button></div>';
   }
   var n = 0;
@@ -205,33 +195,14 @@ function render(){
 }
 function grow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
 
-function skills(){
-  var m = {}, out = [];
-  P.forEach(function(p, pi){ var s = m[p.k] || (m[p.k] = {k:p.k, got:0, max:0}); if(!s.n){ s.n = 1; out.push(s); }
-    p.items.forEach(function(it, i){ s.max++; if(S.firstOk && S.firstOk[pi + '-' + i]) s.got++; }); });
-  return out.map(function(s){ return {k:s.k, got:s.got, max:s.max}; });
-}
-function send(){
-  if(!SHEET_URL) return;
-  var sc = S.first, max = ALL.length, pct = Math.round(sc / max * 100), secs = [];
-  P.forEach(function(p, pi){ var g = 0; p.items.forEach(function(it, i){ if(S.firstOk && S.firstOk[pi + '-' + i]) g++; }); secs.push({id:'p' + pi, title:p.t, score:g, max:p.items.length}); });
-  var payload = {name:$('sName').value.trim(), cls:$('sClass').value.trim(), unit:UNIT, latest:'all', sections:secs,
-    total:sc, max:max, pct:pct, skills:skills(),
-    comment:"Từ vựng Unit 7 (video) phần " + U + " " + pct + "%: " + (pct >= 80 ? "làm tốt." : pct >= 50 ? "cần xem lại giải thích các câu sai." : "cần xem lại video, học 10 từ rồi làm lại.")};
-  fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
-    .then(function(){ S.sent = true; save(); var m = $('sendMsg'); if(m){ m.className = 'msg ok'; m.textContent = '🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.'; } })
-    .catch(function(){ var m = $('sendMsg'); if(m){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
-}
 function submit(){
   var msg = $('subMsg'), miss = [];
-  if(!$('sName').value.trim() || !$('sClass').value.trim()){ msg.className = 'msg warn'; msg.textContent = 'Em nhập họ tên và lớp ở trên trước nhé.'; $('sName').focus(); return; }
   ALL.forEach(function(x, k){ if(!answered(x)) miss.push(k + 1); });
   if(miss.length){ msg.className = 'msg warn'; msg.textContent = 'Còn ' + miss.length + ' câu chưa làm: ' + miss.join(', '); return; }
   S.done = true;
   var firstTime = S.first === undefined;
   if(firstTime){ S.first = score(); S.firstOk = {}; ALL.forEach(function(x){ if(isRight(x)) S.firstOk[x.id] = 1; }); S.review = false; }
   save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'});
-  if(firstTime) send();
 }
 
 document.addEventListener('click', function(e){
@@ -240,12 +211,10 @@ document.addEventListener('click', function(e){
   var b = e.target.closest('[data-act]'); if(!b) return;
   if(b.dataset.act === 'submit') submit();
   else if(b.dataset.act === 'redo'){ S.a = {}; S.done = false; S.review = true; save(); render(); window.scrollTo({top:$('main').offsetTop - 10, behavior:'smooth'}); }
-  else if(b.dataset.act === 'resend') send();
 });
 document.addEventListener('input', function(e){
   var t = e.target;
   if(t.dataset && t.dataset.id && !S.done){ S.a[t.dataset.id] = t.value.replace(/\n/g, ' '); save(); if(t.tagName === 'TEXTAREA') grow(t); }
-  if(t.id === 'sName' || t.id === 'sClass') saveWho();
 });
 document.addEventListener('keydown', function(e){
   var t = e.target;
@@ -256,12 +225,10 @@ document.addEventListener('keydown', function(e){
   }
 });
 
-$('rule').innerHTML = 'Làm đủ ' + ALL.length + ' câu mới nộp được. Lần nộp đầu tiên được gửi cho cô; sau đó em có thể bấm <b>Làm lại để ôn</b>.';
 document.title = "Bài tập theo video · Unit 7 · " + D.name + " · Lớp 8";
 $("ttl").textContent = "Từ vựng Unit 7 – " + D.name;
 $("sub").textContent = "Lớp 8 · Unit 7 Environmental Protection · " + ALL.length + " câu đi kèm video · có giải thích và mẹo sau khi nộp.";
 $("hinh").src = D.hinh;
-load(); loadWho(); render();
-if(S.first !== undefined && !S.sent && !S.review && $('sName').value.trim()) send();
+load(); render();
 </script>
 </body></html>
