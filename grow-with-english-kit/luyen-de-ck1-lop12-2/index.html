@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style><style>
+/* Tiêu đề cố định của mọi link: câu slogan + test đầu vào */
+html body .banner .hotbox{float:right;text-align:right;margin:0 0 0 12px}
+html body .banner .hotbox .slg{display:block;font:italic 600 14px/1.3 var(--f-display,"Baloo 2","Be Vietnam Pro",sans-serif);color:#fff}
+html body .banner .hotbox a.hot,html body .banner .hotbox a.hot:not(.back):not(.btn){float:none;display:block;margin:1px 0 0;font:500 11.5px/1.3 var(--f-display,"Baloo 2","Be Vietnam Pro",sans-serif);color:#fff;text-decoration:none;text-align:right;opacity:.88}
+html body .banner .hotbox a.hot:hover{text-decoration:underline}
+@media(max-width:560px){html body .banner .hotbox{float:none;text-align:left;margin:0 0 3px}html body .banner .hotbox .slg{font-size:12px}html body .banner .hotbox a.hot,html body .banner .hotbox a.hot:not(.back):not(.btn){font-size:11px;text-align:left}}
+@media print{.hotbox{display:none}}
+</style>
+</head><body>
+<title>Luyện đề kiểm tra cuối HKI số 2 · Lớp 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+/* Layout: một cột hẹp như tờ bài tập; hàng nhóm bài và hàng bài con cuộn ngang; mỗi bài nộp một lần rồi khóa */
+:root{
+  --bg:#f7f6f0; --card:#ffffff; --ink:#22301c; --mute:#5d6957; --line:#e2e4d8;
+  --brand:#3f6e2a; --brand-ink:#ffffff; --hi:#fde5d3; --hi-line:#e8a274; --green:#5a923f; --orange:#e8742f;
+  --ok:#17703f; --ok-bg:#e3f1dc; --bad:#b0391a; --bad-bg:#fde8e3; --chip:#eef4e8;
+  --f-display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a11; --card:#1b2418; --ink:#e7eee2; --mute:#a3b09b; --line:#2e3a29;
+  --brand:#8cc56b; --brand-ink:#0f1f08; --hi:#3e2b1d; --hi-line:#a8643a; --green:#8cc56b; --orange:#f0965c;
+  --ok:#8fd99b; --ok-bg:#1b3a22; --bad:#ffa593; --bad-bg:#3d1f1a; --chip:#232f1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131a11; --card:#1b2418; --ink:#e7eee2; --mute:#a3b09b; --line:#2e3a29;
+  --brand:#8cc56b; --brand-ink:#0f1f08; --hi:#3e2b1d; --hi-line:#a8643a; --green:#8cc56b; --orange:#f0965c;
+  --ok:#8fd99b; --ok-bg:#1b3a22; --bad:#ffa593; --bad-bg:#3d1f1a; --chip:#232f1f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.banner{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px 18px}
+.brandrow{display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:10px;border-bottom:3px solid var(--orange);font:italic 700 15px/1.2 "Times New Roman",Georgia,serif}
+.brandrow img{width:40px;height:40px;object-fit:contain;border-radius:8px;flex:0 0 auto}
+.brandrow .gwe{color:var(--green)} .brandrow .msm{color:var(--orange);margin-left:auto;text-align:right}
+
+.banner h1{color:var(--brand);font:700 26px/1.2 var(--f-display);margin:4px 0 2px;text-wrap:balance}
+.banner p{margin:0;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.info{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.info label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.info input{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-width:0}
+.rule{grid-column:1/-1;margin:2px 0 0;color:var(--mute);font-size:13px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:560px){.info{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tab{flex:0 0 auto;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;min-width:112px}
+.tab b{display:block;font-size:13px}
+.tab span{font-size:12px;color:var(--mute)}
+.tab.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.tab.done span{color:var(--ok);font-weight:600}
+.tabs.sub .tab{min-width:96px;padding:6px 10px;border-radius:10px;background:var(--chip)}
+.tabs.sub .tab.on{background:var(--card)}
+.sechead h2{font:700 22px/1.2 var(--f-display);margin:0}
+.sechead p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.instr{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.tip{background:var(--hi);border:1px solid var(--hi-line);border-radius:12px;padding:10px 14px;font-size:14px;overflow-x:auto}
+.tip b{display:block;margin-bottom:2px}
+.theory p{margin:6px 0}
+.theory table{margin:6px 0;min-width:420px}
+.theory th,.theory td{border:1px solid var(--hi-line);padding:5px 8px;font-size:13px;vertical-align:top}
+.q{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.q:first-of-type{margin-top:0}
+.q.miss{border:1.5px solid var(--bad);border-radius:10px;padding:10px;background:var(--bad-bg)}
+.warn{color:var(--bad);font-weight:600;font-size:13px;margin-top:6px}
+.qn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:var(--hi);font-weight:700;font-size:13px;margin-right:8px;padding:0 4px;color:var(--ink)}
+.qt{margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;text-align:left;min-width:0;max-width:100%}
+.opt b{color:var(--brand);margin-right:4px}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.sel{border-color:var(--brand);background:var(--chip)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);text-decoration:line-through}
+.opt:disabled{cursor:default}
+u{text-underline-offset:3px}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)} .fb.no{background:var(--bad-bg);color:var(--bad)} .fb.neu{background:var(--chip);color:var(--ink)}
+.fb div{color:var(--ink)} .fb strong{font-size:14px}
+.fb .vn{color:var(--mute);font-style:italic}
+.gl{margin-top:4px;padding-top:6px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:13px}
+.gl span{color:var(--mute)} .gl .c{color:var(--ok);font-weight:600}
+.passage{background:var(--chip);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.passage h3{font:700 16px var(--f-display);margin:0 0 4px}
+.passage p{margin:6px 0}
+.passage .pvi{color:var(--mute);font-style:italic;font-size:14px;border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+.blank{display:inline-block;min-width:44px;text-align:center;border-bottom:2px solid var(--brand);color:var(--brand);font-weight:700;margin:0 2px}
+.txt{font:inherit;width:100%;max-width:340px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea.txt{max-width:none;min-height:64px;resize:vertical}
+select.txt{max-width:260px}
+.txt:disabled{opacity:1;color:var(--ink)}
+.txt.right{border-color:var(--ok);background:var(--ok-bg)} .txt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.btn{font:600 15px var(--f-body);background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.note{color:var(--mute);font-size:13px}
+.score{font:700 20px var(--f-display);color:var(--brand)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.scroll{overflow-x:auto}
+.sk{padding:10px 0;border-top:1px dashed var(--line)}
+.skh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.skh b{flex:1 1 90px}
+.pill{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.mid{background:var(--hi);color:var(--ink)} .pill.no{background:var(--bad-bg);color:var(--bad)}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.bar.ok i{background:var(--ok)} .bar.mid i{background:var(--hi-line)} .bar.no i{background:var(--bad)}
+.sum{background:var(--chip);border-radius:10px;padding:10px 12px;margin:10px 0 4px;font-size:14px}
+.sk p{margin:6px 0 0}
+.vrow.rev td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.vrow td{font-size:14px}
+.vsearch{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);margin:8px 0}
+textarea.rep{width:100%;min-height:200px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;z-index:20}
+</style>
+<link rel="stylesheet" href="../kho-giao-dien.css?v=1">
+
+<div class="wrap">
+  <header class="banner">
+    <div class="brandrow"><img src="../logo.png" alt="Logo Grow with English"><span class="gwe">Grow with English</span><span class="msm">Tiếng Anh Ms. Minh Thư</span></div><div class="hotbox"><span class="slg">Đồng hành cùng các con học tốt tiếng Anh hơn mỗi ngày</span><a class="hot" href="https://zalo.me/0966101957" target="_blank" rel="noopener">Test đầu vào &amp; học thử miễn phí · Liên hệ 0966.101.957</a></div>
+    <h1>Luyện đề kiểm tra cuối HKI số 2 · Lớp 12</h1>
+    <p>Đề kiểm tra cuối HKI · Unit 3 – 4 · 40 câu, 6 phần. Nộp từng phần để xem đáp án, giải thích, nghĩa từng phương án và bản dịch.</p>
+  </header>
+
+  <section class="card info">
+    <label for="sName">Họ và tên học sinh *<input id="sName" placeholder="VD: Nguyễn Minh Anh" autocomplete="off"></label>
+    <label for="sClass">Lớp *<input id="sClass" placeholder="VD: 12A1" autocomplete="off"></label>
+    <p class="rule">Phải <b>làm đủ tất cả các câu</b> của bài thì mới bấm được <b>Nộp bài này</b>. Mỗi bài chỉ nộp được 1 lần và không sửa lại được. Điểm và nhận xét sẽ tự gửi về cô sau mỗi lần nộp.</p>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Nhóm bài"></nav>
+  <nav class="tabs sub" id="subtabs" aria-label="Các bài trong nhóm"></nav>
+  <main id="main" class="wrap" style="gap:14px"></main>
+</div>
+<div id="toast" hidden></div>
+
+<script src="../config.js"></script>
+<script>
+var DATA = {"secs":[{"id":"ck2-1","grp":"Đề luyện","title":"Phần 1","sub":"Câu 1–5 · Sắp xếp câu","instr":"Chọn cách sắp xếp đúng để tạo thành bức thư, đoạn hội thoại hoặc đoạn văn có nghĩa.","sk":"wr","selfcheck":false,"qs":[{"t":"mcq","n":1,"p":"a. I wanted to chat with you about the disadvantages of urbanisation.<br>b. Besides, affordable housing becomes scarce, contributing to homelessness and inequality.<br>c. Dear Peter, I hope you're doing well!<br>d. First, cities often become crowded, leading to congestion and limited space.<br>e. Finally, unemployment rates can rise due to increased competition for jobs.<br>f. Also, urban areas may suffer from poor sanitation, posing health risks to residents.<br>g. Let's catch up soon!<br>h. All in all, while urbanisation brings opportunities, it also brings challenges like overcrowding, housing issues, inequality, sanitation problems, and unemployment.","o":["c – a – d – f – e – b – h – g","c – a – d – e – b – f – h – g","c – a – d – b – f – e – h – g","c – a – d – b – f – e – g – h"],"g":["","","",""],"a":2,"sk":"wr","tp":"Sắp xếp thư","ex":"c (chào hỏi) → a (mục đích viết thư) → d (First) → b (Besides) → f (Also) → e (Finally) → h (All in all: tổng kết) → g (lời kết thư). \"Finally\" phải là ý cuối cùng nên loại A, B; lời hẹn \"Let's catch up soon!\" đứng sau câu tổng kết nên loại D. Câu h cũng nhắc lại các ý đúng thứ tự: overcrowding → housing → sanitation → unemployment.","vi":"Peter thân mến, hi vọng cậu vẫn khoẻ! Tớ muốn trò chuyện với cậu về những mặt trái của đô thị hoá. Đầu tiên, các thành phố thường trở nên đông đúc, dẫn tới ùn tắc và thiếu không gian. Bên cạnh đó, nhà ở giá phải chăng trở nên khan hiếm, góp phần gây ra tình trạng vô gia cư và bất bình đẳng. Ngoài ra, các khu đô thị có thể có điều kiện vệ sinh kém, gây rủi ro sức khoẻ cho cư dân. Cuối cùng, tỉ lệ thất nghiệp có thể tăng do cạnh tranh việc làm nhiều hơn. Tóm lại, dù đô thị hoá mang lại cơ hội, nó cũng mang tới những thách thức như quá tải dân số, vấn đề nhà ở, bất bình đẳng, vệ sinh và thất nghiệp. Sớm gặp lại nhé!"},{"t":"mcq","n":2,"p":"a. In recent years, many places in Vietnam – especially the central region – have suffered severe floods that damaged houses, farmland, and essential infrastructure.<br>b. Many communities are now improving early-warning systems, strengthening flood-resistant infrastructure, and restoring natural areas to reduce future danger.<br>c. These efforts help protect both the environment and local livelihoods, allowing communities to recover faster and become more resilient over time.<br>d. Because of these rising risks, more organizations and local authorities are paying greater attention to disaster preparedness and sustainable development.<br>e. As weather patterns become more unpredictable, such flooding has occurred more frequently and affected people's daily lives more seriously.","o":["a – e – d – b – c","a – b – d – e – c","a – d – b – e – c","a – e – b – d – c"],"g":["","","",""],"a":0,"sk":"wr","tp":"Sắp xếp đoạn văn","ex":"a (nêu vấn đề: lũ lụt) → e (\"such flooding\" nhắc lại \"severe floods\") → d (\"these rising risks\" nhắc lại việc lũ xảy ra nhiều và nặng hơn) → b (các việc làm cụ thể) → c (\"These efforts\" nhắc lại các việc làm ở b). D sai vì \"these rising risks\" phải đứng ngay sau e và \"These efforts\" phải đứng ngay sau b.","vi":"Những năm gần đây, nhiều nơi ở Việt Nam, đặc biệt là miền Trung, đã hứng chịu những trận lũ nghiêm trọng làm hư hại nhà cửa, đất nông nghiệp và cơ sở hạ tầng thiết yếu. Khi thời tiết ngày càng khó đoán, lũ lụt như vậy xảy ra thường xuyên hơn và ảnh hưởng nặng nề hơn tới đời sống hằng ngày. Vì những rủi ro gia tăng này, ngày càng nhiều tổ chức và chính quyền địa phương chú ý hơn tới việc phòng chống thiên tai và phát triển bền vững. Nhiều cộng đồng hiện đang cải thiện hệ thống cảnh báo sớm, củng cố hạ tầng chống lũ và khôi phục các khu vực tự nhiên để giảm nguy hiểm về sau. Những nỗ lực này giúp bảo vệ cả môi trường lẫn sinh kế địa phương, giúp cộng đồng phục hồi nhanh hơn và ngày càng vững vàng hơn."},{"t":"mcq","n":3,"p":"a. Sarah: Hey, Mia. Are you OK? You don't look so great.<br>b. Sarah: Don't let it get to you. We all have disagreements from time to time.<br>c. Mia: Actually, no. I've just had an argument with Jackie, so I don't feel good now.","o":["c – b – a","b – c – a","a – c – b","a – b – c"],"g":["","","",""],"a":2,"sk":"wr","tp":"Sắp xếp hội thoại","ex":"a (Sarah hỏi thăm: Are you OK?) → c (Mia trả lời: Actually, no…) → b (Sarah an ủi; \"disagreements\" nhắc lại \"argument\").","vi":"Sarah: Này Mia. Cậu ổn không? Trông cậu không được khoẻ lắm. – Mia: Thật ra là không. Tớ vừa cãi nhau với Jackie nên giờ tớ thấy không vui. – Sarah: Đừng để chuyện đó làm cậu buồn. Ai cũng có lúc bất đồng mà."},{"t":"mcq","n":4,"p":"a. First, individuals should replace single-use plastic bottles with durable, reusable water containers.<br>b. Adopting a green lifestyle is one of the most effective ways to protect our environment from pollution.<br>c. In addition, sorting household waste properly ensures that recyclable materials do not end up in landfills.<br>d. By making these simple daily adjustments, we can significantly reduce our overall carbon footprint.<br>e. Ultimately, these small collective habits will help build a cleaner, healthier planet for future generations.","o":["b – c – a – d – e","d – b – a – c – e","a – b – c – d – e","b – a – c – d – e"],"g":["","","",""],"a":3,"sk":"wr","tp":"Sắp xếp đoạn văn","ex":"b (câu chủ đề: lối sống xanh) → a (First) → c (In addition) → d (\"these simple daily adjustments\" nhắc lại hai việc ở a và c) → e (Ultimately: câu kết).","vi":"Sống xanh là một trong những cách hiệu quả nhất để bảo vệ môi trường khỏi ô nhiễm. Đầu tiên, mỗi người nên thay chai nhựa dùng một lần bằng bình nước bền, dùng lại được. Thêm vào đó, phân loại rác sinh hoạt đúng cách giúp các vật liệu tái chế được không bị đưa ra bãi rác. Bằng những thay đổi đơn giản hằng ngày này, chúng ta có thể giảm đáng kể tổng lượng khí thải carbon. Cuối cùng, những thói quen nhỏ của cả cộng đồng sẽ giúp xây dựng một hành tinh sạch hơn, lành mạnh hơn cho các thế hệ sau."},{"t":"mcq","n":5,"p":"a. Alex: Why online classes?<br>b. Sue: I'm going to try online classes.<br>c. Alex: How are you going to improve your English?<br>d. Alex: I think online classes are too expensive. I don't think I'll try them.<br>e. Sue: They improve our communication skills, and they have flexible schedules.","o":["c – e – d – b – a","c – b – a – e – d","d – b – a – e – c","d – e – a – b – c"],"g":["","","",""],"a":1,"sk":"wr","tp":"Sắp xếp hội thoại","ex":"c (hỏi cách cải thiện tiếng Anh) → b (trả lời: học trực tuyến) → a (hỏi lý do: Why online classes?) → e (nêu lý do) → d (Alex nêu ý kiến riêng).","vi":"Alex: Cậu định cải thiện tiếng Anh bằng cách nào? – Sue: Tớ sẽ thử học trực tuyến. – Alex: Sao lại học trực tuyến? – Sue: Các lớp đó giúp cải thiện kỹ năng giao tiếp và có lịch học linh hoạt. – Alex: Tớ thấy học trực tuyến đắt quá. Chắc tớ sẽ không thử đâu."}],"groups":[]},{"id":"ck2-2","grp":"Đề luyện","title":"Phần 2","sub":"Câu 6–11 · Đọc điền: Earth Hour","instr":"Đọc bài, chọn từ đúng cho mỗi chỗ trống.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":6,"p":"Câu 6 – chỗ trống (6):","o":["on","place","part","over"],"g":["take on: đảm nhận","take place: diễn ra","take part (in): tham gia","take over: tiếp quản"],"a":1,"sk":"tv","tp":"Cụm với take","ex":"The event takes place annually: sự kiện diễn ra hằng năm. \"take part\" cần chủ ngữ là người và đi với \"in\".","gi":0},{"t":"mcq","n":7,"p":"Câu 7 – chỗ trống (7):","o":["off","down","up","on"],"g":["turn off: tắt","turn down: vặn nhỏ; từ chối","turn up: vặn to; xuất hiện","turn on: bật"],"a":0,"sk":"gt","tp":"Cụm động từ với turn","ex":"Giờ Trái Đất kêu gọi mọi người TẮT đèn không cần thiết trong một giờ → turn off.","gi":0},{"t":"mcq","n":8,"p":"Câu 8 – chỗ trống (8):","o":["Despite","In addition to","Besides","Due to"],"g":["mặc dù","ngoài … ra","bên cạnh","nhờ, do, bởi vì"],"a":3,"sk":"np","tp":"Từ nối chỉ nguyên nhân","ex":"Các sự kiện thành công là NGUYÊN NHÂN để ban tổ chức quyết định làm hằng năm → Due to + cụm danh từ (the success of these events).","gi":0},{"t":"mcq","n":9,"p":"Câu 9 – chỗ trống (9):","o":["recycled","increased","reduced","reused"],"g":["tái chế","làm tăng","làm giảm","dùng lại"],"a":2,"sk":"tv","tp":"Từ vựng – sống xanh","ex":"Tắt đèn thì lượng điện tiêu thụ GIẢM: reduced electricity consumption by an average of 4% (giảm trung bình 4%).","gi":0},{"t":"mcq","n":10,"p":"Câu 10 – chỗ trống (10):","o":["thoughts","belief","awareness","actions"],"g":["suy nghĩ","niềm tin","nhận thức","hành động"],"a":2,"sk":"tv","tp":"Collocation","ex":"raise awareness of sth: nâng cao nhận thức về điều gì.","gi":0},{"t":"mcq","n":11,"p":"Câu 11 – chỗ trống (11):","o":["ideas","goals","desires","activities"],"g":["ý tưởng","mục tiêu","khao khát","hoạt động"],"a":1,"sk":"tv","tp":"Collocation","ex":"set long-term goals: đặt ra mục tiêu dài hạn.","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"ttl\">Earth Hour<\/p>\n<p>Earth Hour is a movement organised by the World Wildlife Fund (WWF). The event takes <span class=\"blank\">(6) ______<\/span> annually around the world. It encourages everyone to turn <span class=\"blank\">(7) ______<\/span> non-essential electric lights, for one hour, from 8:30 to 9:30 p.m. on the last Saturday of March. The initiative was proposed in 2004 in Australia, but the idea of a worldwide movement was developed in 2006 under the name 'The Big Flick'. In 2007, the first Earth Hour was held on 31 March in Sydney, Australia at 7:30 p.m., local time. Later in October 2007, a similar event called 'Lights Out' was held in San Francisco. <span class=\"blank\">(8) ______<\/span> the success of these events, the organisers decided to hold Earth Hour annually around the world since then. A study in 2014 claimed that the event <span class=\"blank\">(9) ______<\/span> electricity consumption by an average of 4%. More importantly, it has helped raise <span class=\"blank\">(10) ______<\/span> of climate change and has become a symbol of our commitment to protecting our planet. Although one hour can't change the world, it encourages governments and people to set long-term <span class=\"blank\">(11) ______<\/span> for sustainable development around the world.<\/p>","vi":"Giờ Trái Đất là một phong trào do Quỹ Bảo vệ Động vật Hoang dã Thế giới (WWF) tổ chức. Sự kiện diễn ra hằng năm trên khắp thế giới. Nó khuyến khích mọi người tắt các đèn điện không cần thiết trong một giờ, từ 8 giờ 30 đến 9 giờ 30 tối ngày thứ Bảy cuối cùng của tháng Ba. Sáng kiến được đề xuất năm 2004 ở Úc, nhưng ý tưởng về một phong trào toàn cầu được phát triển năm 2006 với tên gọi \"The Big Flick\". Năm 2007, Giờ Trái Đất đầu tiên được tổ chức vào ngày 31 tháng 3 ở Sydney, Úc, lúc 7 giờ 30 tối giờ địa phương. Sau đó, vào tháng 10 năm 2007, một sự kiện tương tự tên là \"Lights Out\" được tổ chức ở San Francisco. Nhờ thành công của những sự kiện này, ban tổ chức quyết định tổ chức Giờ Trái Đất hằng năm trên toàn thế giới từ đó. Một nghiên cứu năm 2014 cho rằng sự kiện đã làm giảm lượng điện tiêu thụ trung bình 4%. Quan trọng hơn, nó giúp nâng cao nhận thức về biến đổi khí hậu và trở thành biểu tượng cho cam kết bảo vệ hành tinh của chúng ta. Dù một giờ không thể thay đổi thế giới, nó khuyến khích các chính phủ và người dân đặt ra những mục tiêu dài hạn cho phát triển bền vững trên toàn cầu.","qs":[0,1,2,3,4,5]}]},{"id":"ck2-3","grp":"Đề luyện","title":"Phần 3","sub":"Câu 12–17 · Đọc điền: Singapore's urbanisation","instr":"Đọc bài, chọn từ đúng cho mỗi chỗ trống.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":12,"p":"Câu 12 – chỗ trống (12):","o":["modernised","urbanised","realised","revised"],"g":["được hiện đại hoá","được đô thị hoá","được nhận ra","được chỉnh sửa"],"a":1,"sk":"tv","tp":"Từ vựng – đô thị hoá","ex":"Dấu hiệu ngay sau chỗ trống: \"100 per cent of its population is defined as 'urban'\" → completely urbanised: đô thị hoá hoàn toàn.","gi":0},{"t":"mcq","n":13,"p":"Câu 13 – chỗ trống (13):","o":["peace","changes","news","advantages"],"g":["hoà bình","thay đổi","tin tức","lợi ích, mặt lợi"],"a":3,"sk":"tv","tp":"Cặp từ trái nghĩa","ex":"both … and disadvantages → cần từ trái nghĩa: advantages and disadvantages. Phía sau có \"On the one hand … On the other hand\".","gi":0},{"t":"mcq","n":14,"p":"Câu 14 – chỗ trống (14):","o":["denied","attracted","caught","changed"],"g":["từ chối","thu hút","bắt","thay đổi"],"a":1,"sk":"tv","tp":"Collocation","ex":"attract skilled workers: thu hút lao động có tay nghề.","gi":0},{"t":"mcq","n":15,"p":"Câu 15 – chỗ trống (15):","o":["culturally","locally","globally","verbally"],"g":["về mặt văn hoá","ở địa phương","trên toàn cầu","bằng lời nói"],"a":0,"sk":"tv","tp":"Collocation","ex":"Người nhập cư đến từ nhiều nước → culturally diverse society: xã hội đa dạng về văn hoá.","gi":0},{"t":"mcq","n":16,"p":"Câu 16 – chỗ trống (16):","o":["others","the other","other","another"],"g":["những cái khác (đại từ)","cái còn lại (trong hai)","khác (+ danh từ số nhiều / không đếm được)","một cái khác"],"a":1,"sk":"np","tp":"On the one hand … On the other hand","ex":"Cụm cố định: On the one hand … On the other hand (một mặt … mặt khác). Phải có \"the\".","gi":0},{"t":"mcq","n":17,"p":"Câu 17 – chỗ trống (17):","o":["difficult","serious","easy","dangerous"],"g":["khó","nghiêm trọng","dễ","nguy hiểm"],"a":1,"sk":"tv","tp":"Collocation","ex":"serious problems: những vấn đề nghiêm trọng (phá rừng, quá tải dân số, xử lý rác thải).","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"ttl\">SINGAPORE'S URBANISATION<\/p>\n<p>In 2018, the United Nations announced that Singapore was completely <span class=\"blank\">(12) ______<\/span>, as 100 per cent of its population is defined as 'urban'. Urbanisation has brought both <span class=\"blank\">(13) ______<\/span> and disadvantages to the small city-state. On the one hand, Singapore has <span class=\"blank\">(14) ______<\/span> a lot of skilled workers from many other countries to ensure the economy continues to grow. Migrants have also helped create a more <span class=\"blank\">(15) ______<\/span> diverse society in Singapore. On <span class=\"blank\">(16) ______<\/span> hand, urbanisation has caused some <span class=\"blank\">(17) ______<\/span> problems such as deforestation, overpopulation, and waste management.<\/p>","vi":"Năm 2018, Liên Hợp Quốc công bố rằng Singapore đã đô thị hoá hoàn toàn, vì 100% dân số được xác định là \"dân thành thị\". Đô thị hoá mang lại cả lợi ích lẫn bất lợi cho thành bang nhỏ bé này. Một mặt, Singapore đã thu hút nhiều lao động có tay nghề từ nhiều nước khác để bảo đảm nền kinh tế tiếp tục phát triển. Người nhập cư cũng giúp tạo nên một xã hội đa dạng hơn về văn hoá. Mặt khác, đô thị hoá đã gây ra một số vấn đề nghiêm trọng như phá rừng, quá tải dân số và xử lý rác thải.","qs":[0,1,2,3,4,5]}]},{"id":"ck2-4","grp":"Đề luyện","title":"Phần 4","sub":"Câu 18–27 · Đọc hiểu: Urban life","instr":"Đọc bài và trả lời câu hỏi.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":18,"p":"Which of the following can be inferred from the passage?","o":["Measures aimed at reducing crime are likely to succeed unless individuals alter their defensive behaviours and increase social interaction.","Expanding economic activity beyond city centres would likely reduce inequality and improve social conditions for disadvantaged urban populations.","Efforts to strengthen social cohesion in cities may be limited in effectiveness only if underlying structural and environmental issues remain unaddressed.","Preserving aspects of traditional urban environments could play a role in mitigating certain social and psychological problems in cities."],"g":["Biện pháp giảm tội phạm dễ thành công TRỪ KHI người dân thay đổi hành vi phòng vệ và giao tiếp nhiều hơn (ngược logic)","Mở rộng hoạt động kinh tế ra ngoài trung tâm sẽ giảm bất bình đẳng (trái đoạn 3)","Nỗ lực gắn kết xã hội CHỈ kém hiệu quả NẾU các vấn đề cấu trúc và môi trường chưa được giải quyết (quá tuyệt đối)","Giữ lại một số nét của môi trường đô thị truyền thống có thể giúp giảm bớt một số vấn đề xã hội và tâm lý"],"a":3,"sk":"rd","tp":"Câu suy luận (inferred)","ex":"Dẫn chứng đoạn 4: kiến trúc hiện đại làm các vấn đề con người trầm trọng hơn, vì vậy \"every effort should be made to conserve the human scale of the environment, and to retain familiar landmarks\" → D. A có bẫy \"unless\" (trừ khi) làm ý bị ngược. B trái đoạn 3: hoạt động kinh tế dời ra ngoại ô khiến người nghèo bị kẹt lại. C có \"only if\" quá tuyệt đối, bài không nói vậy.","gi":0},{"t":"mcq","n":19,"p":"The word <b>\"drab\"<\/b> in paragraph 4 is OPPOSITE in meaning to ______.","o":["monotonous","bright","modern","dull"],"g":["đơn điệu (gần nghĩa)","tươi sáng, rực rỡ","hiện đại","buồn tẻ, xám xịt (đồng nghĩa)"],"a":1,"sk":"rd","tp":"Từ trái nghĩa","ex":"drab: xám xịt, buồn tẻ ≠ bright: tươi sáng. Đề hỏi OPPOSITE (trái nghĩa) nên monotonous và dull là bẫy vì gần nghĩa với drab.","gi":0},{"t":"mcq","n":20,"p":"According to paragraph 2, which of the following is NOT mentioned as a defensive strategy used by city dwellers?","o":["Keeping telephone numbers unlisted","Keeping doors locked","Moving away to rural communities","Making journeys outside the home hurried"],"g":["không công khai số điện thoại","luôn khoá cửa","chuyển về sống ở vùng nông thôn","đi lại bên ngoài một cách vội vã"],"a":2,"sk":"rd","tp":"Câu hỏi NOT mentioned","ex":"Đoạn 2 có: \"telephone numbers may be ex-directory\" (A), \"doors are kept locked\" (B), \"journeys outside the home are usually hurried\" (D). Không nhắc tới việc chuyển về nông thôn → C.","gi":0},{"t":"mcq","n":21,"p":"The word <b>\"flourished\"<\/b> in paragraph 1 is CLOSEST in meaning to ______.","o":["changed","emerged","grew","declined"],"g":["thay đổi","xuất hiện","phát triển, gia tăng","suy giảm (trái nghĩa)"],"a":2,"sk":"rd","tp":"Từ đồng nghĩa","ex":"flourish: phát triển mạnh → grew. \"emerged\" chỉ là xuất hiện; \"declined\" trái nghĩa.","gi":0},{"t":"mcq","n":22,"p":"Which of the following best paraphrases the underlined sentence in paragraph 2?<br><b><u>Lack of informal social contact and indifference to the misfortunes of others, if they are not personally known to oneself, are amongst the major causes of urban crime.<\/u><\/b>","o":["People who do not have personal acquaintances in the city are more likely to become victims of crime and misfortune.","Urban crime is primarily driven by the fact that city dwellers do not know how to help strangers who are in trouble.","A significant factor in city crime is the absence of casual social interaction and a lack of concern for strangers' problems.","The main cause of crime in urban areas is that residents are too busy to establish formal social contacts with their neighbors."],"g":["Người không có người quen ở thành phố dễ thành nạn nhân hơn (đổi ý)","Tội phạm chủ yếu do người dân không BIẾT CÁCH giúp người lạ (sai: là thờ ơ)","Một yếu tố đáng kể gây tội phạm là thiếu giao tiếp thân mật và thiếu quan tâm tới khó khăn của người lạ","Nguyên nhân CHÍNH là cư dân quá bận để tạo quan hệ TRANG TRỌNG (sai: informal)"],"a":2,"sk":"rd","tp":"Câu diễn đạt lại (paraphrase)","ex":"Đối chiếu từng vế: \"lack of informal social contact\" = \"the absence of casual social interaction\"; \"indifference to the misfortunes of others, if they are not personally known\" = \"a lack of concern for strangers' problems\"; \"amongst the major causes\" = \"a significant factor\". A nói về nạn nhân, câu gốc nói về NGUYÊN NHÂN. B sai ở \"do not know how to help\". D sai ở \"too busy\" và \"formal\".","vi":"Việc thiếu giao tiếp xã hội thân mật và sự thờ ơ trước bất hạnh của người khác, nếu đó là người mình không quen biết, nằm trong số những nguyên nhân chính gây ra tội phạm đô thị.","gi":0},{"t":"mcq","n":23,"p":"According to paragraph 1, controlling urban crime has become more challenging than ever due to ______.","o":["the shrinking population in major cities","modern people's ease of movement","the lack of modern public transportation","the disappearance of lucrative opportunities"],"g":["dân số giảm ở các thành phố lớn","việc đi lại dễ dàng của con người hiện đại","thiếu giao thông công cộng hiện đại","các cơ hội kiếm tiền biến mất"],"a":1,"sk":"rd","tp":"Câu tìm chi tiết","ex":"Dẫn chứng đoạn 1: \"today's ease of movement makes its control more difficult than ever\" → B. A trái bài: đoạn 1 nói thành phố lớn có số dân khổng lồ (huge numbers of people).","gi":0},{"t":"mcq","n":24,"p":"Where in paragraph 4 does the following sentence best fit?<br><b>Such modern urban rehousing schemes often destroy the social fabric that once held communities together.<\/b>","o":["[IV]","[II]","[III]","[I]"],"g":["","","",""],"a":2,"sk":"rd","tp":"Câu chèn vào đoạn","ex":"\"Such modern urban rehousing schemes\" (những dự án tái định cư như vậy) nhắc lại câu ngay trước: \"People have been forced to leave their familiar homes, usually to be rehoused in tower blocks…\" → vị trí [III]. Câu sau \"Instead, every effort should be made…\" nối tiếp hợp lý.","vi":"Những dự án tái định cư đô thị hiện đại như vậy thường phá vỡ mối gắn kết xã hội từng giữ cộng đồng lại với nhau.","gi":0},{"t":"mcq","n":25,"p":"The word <b>they<\/b> in paragraph 2 refers to ______.","o":["defensive forms of behaviour","public services","city dwellers","drugs or alcohol"],"g":["các kiểu hành vi phòng vệ","dịch vụ công","người dân thành phố","ma tuý hoặc rượu"],"a":0,"sk":"rd","tp":"Câu quy chiếu","ex":"\"all these defensive forms of behaviour are harmful to society in general; they cause widespread loneliness…\" → they = defensive forms of behaviour.","gi":0},{"t":"mcq","n":26,"p":"Which of the following best summarises paragraph 2?","o":["Substance abuse is the single most effective response to the pressures of modern city life.","Defensive coping mechanisms used by city dwellers ultimately harm individuals and weaken social bonds.","Short interactions with neighbours are essential for creating a safe and friendly city environment.","Urban residents actively build strong communities to protect themselves against rising crime rates."],"g":["Lạm dụng chất kích thích là cách ứng phó hiệu quả nhất (trái bài)","Các cách phòng vệ của người dân thành phố rốt cuộc gây hại cho cá nhân và làm yếu gắn kết xã hội","Giao tiếp ngắn với hàng xóm là thiết yếu để tạo môi trường an toàn (trái bài)","Cư dân tích cực xây dựng cộng đồng vững mạnh (trái bài)"],"a":1,"sk":"rd","tp":"Tóm tắt đoạn","ex":"Đoạn 2 kể các cách phòng vệ (tiếp xúc ngắn, khoá cửa, đi vội, dùng chất kích thích), rồi nói chúng \"harmful to the individual\", \"harmful to society\", \"cause widespread loneliness and destroy the community's concern\" → B.","gi":0},{"t":"mcq","n":27,"p":"According to paragraph 3, why are less successful individuals and minority groups geographically trapped in inner city areas?","o":["Because economic activity has largely relocated to the suburbs and beyond.","Because public transport to outer regions has been completely discontinued.","Because inner areas offer more funding and resources than suburban locations.","Because they are legally prohibited from purchasing property outside inner cities."],"g":["Vì hoạt động kinh tế phần lớn đã dời ra ngoại ô và xa hơn","Vì giao thông công cộng ra vùng ngoài đã ngừng hẳn","Vì khu trung tâm có nhiều vốn và nguồn lực hơn ngoại ô","Vì họ bị luật cấm mua nhà ngoài trung tâm"],"a":0,"sk":"rd","tp":"Câu tìm chi tiết","ex":"Dẫn chứng đoạn 3: \"because so much economic activity has migrated to the suburbs and beyond\" → migrated = relocated. B, C, D không có trong bài.","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"para\">Urban life has always involved a balancing of opportunities and rewards against dangers and stress; its motivating force is, in the broadest sense, money. Opportunities to make money mean competition and competition is stressful; it is often at its most intense in the largest cities, where opportunities are greatest. The presence of huge numbers of people inevitably involves more conflict, more travelling, the overloading of public services and exposure to those deviants and criminals who are drawn to the rich pickings of great cities. Crime has always <b>flourished<\/b> in urban communities, where people often have little contact with one another, but today's ease of movement makes its control more difficult than ever; there is much evidence that its extent has a direct relationship to the size of communities. City dwellers may become trapped in their homes by the fear of crime around them.<\/p>\n<p class=\"para\">As a defence against these developments, city dwellers tend to use various strategies to try and reduce the pressures upon themselves: contacts with other people are generally made brief and impersonal; doors are kept locked; telephone numbers may be ex-directory; journeys outside the home are usually hurried, rather than a source of pleasure. There are other strategies too which are positively harmful to the individual; for example, reducing awareness through drugs or alcohol. Furthermore, all these defensive forms of behaviour are harmful to society in general; <b>they<\/b> cause widespread loneliness and destroy the community's concern for its members. <b><u>Lack of informal social contact and indifference to the misfortunes of others, if they are not personally known to oneself, are amongst the major causes of urban crime.<\/u><\/b><\/p>\n<p class=\"para\">Inner areas of cities tend to be abandoned by the more successful and left to those who have done badly in the competitive struggle or who belong to minority groups; these people are then geographically trapped because so much economic activity has migrated to the suburbs and beyond.<\/p>\n<p class=\"para\">Present-day architecture and planning have enormously worsened the human problems of urban life. <b>[I]<\/b> Old-established neighbourhoods have been ruthlessly swept away, by both public and private organisations, usually to be replaced by huge, ugly, impersonal structures. <b>[II]<\/b> People have been forced to leave their familiar homes, usually to be rehoused in tower blocks which are <b>drab<\/b>, inconvenient, and fail to provide any setting for human interaction or support. <b>[III]<\/b> Instead, every effort should be made to conserve the human scale of the environment, and to retain familiar landmarks. <b>[IV]<\/b><\/p>","vi":"Đoạn 1: Cuộc sống đô thị luôn là sự cân bằng giữa cơ hội, phần thưởng với hiểm nguy và căng thẳng; động lực của nó, theo nghĩa rộng nhất, là tiền. Cơ hội kiếm tiền đồng nghĩa với cạnh tranh, mà cạnh tranh thì căng thẳng; nó thường gay gắt nhất ở những thành phố lớn nhất, nơi có nhiều cơ hội nhất. Sự có mặt của lượng người khổng lồ tất yếu kéo theo nhiều xung đột hơn, đi lại nhiều hơn, dịch vụ công quá tải và việc phải tiếp xúc với những kẻ lệch chuẩn, tội phạm bị thu hút bởi món lợi béo bở ở các thành phố lớn. Tội phạm luôn phát triển mạnh trong các cộng đồng đô thị, nơi mọi người thường ít tiếp xúc với nhau, nhưng việc đi lại dễ dàng ngày nay khiến kiểm soát tội phạm khó hơn bao giờ hết; có nhiều bằng chứng cho thấy mức độ tội phạm liên quan trực tiếp tới quy mô cộng đồng. Người dân thành phố có thể bị giam chân trong nhà vì nỗi sợ tội phạm xung quanh. Đoạn 2: Để tự vệ, người dân thành phố thường dùng nhiều cách để giảm áp lực cho bản thân: tiếp xúc với người khác thường ngắn gọn và lạnh nhạt; cửa luôn khoá; số điện thoại có thể không đăng trong danh bạ; việc đi ra ngoài thường vội vã chứ không phải niềm vui. Cũng có những cách thực sự gây hại cho cá nhân, ví dụ làm giảm nhận thức bằng ma tuý hoặc rượu. Hơn nữa, tất cả những kiểu hành vi phòng vệ này đều gây hại cho xã hội nói chung; chúng gây ra nỗi cô đơn lan rộng và phá huỷ sự quan tâm của cộng đồng dành cho các thành viên. Việc thiếu giao tiếp xã hội thân mật và sự thờ ơ trước bất hạnh của người khác, nếu là người mình không quen biết, nằm trong số những nguyên nhân chính gây ra tội phạm đô thị. Đoạn 3: Khu trung tâm thành phố thường bị những người thành đạt hơn rời bỏ và để lại cho những người thất bại trong cuộc cạnh tranh hoặc thuộc các nhóm thiểu số; những người này sau đó bị mắc kẹt về mặt địa lý vì rất nhiều hoạt động kinh tế đã dời ra ngoại ô và xa hơn. Đoạn 4: Kiến trúc và quy hoạch ngày nay đã làm các vấn đề con người của đời sống đô thị trầm trọng hơn rất nhiều. Những khu dân cư lâu đời bị xoá bỏ không thương tiếc bởi cả tổ chức công lẫn tư, thường được thay bằng những công trình khổng lồ, xấu xí, vô cảm. Người dân bị buộc phải rời ngôi nhà thân thuộc, thường để tái định cư trong những toà tháp xám xịt, bất tiện và không có không gian nào cho sự giao lưu hay hỗ trợ giữa con người. Thay vào đó, cần nỗ lực hết sức để bảo tồn môi trường ở quy mô phù hợp với con người và giữ lại những địa điểm thân quen.","qs":[0,1,2,3,4,5,6,7,8,9]}]},{"id":"ck2-5","grp":"Đề luyện","title":"Phần 5","sub":"Câu 28–32 · Điền cụm vào đoạn văn","instr":"Đọc bài, chọn phương án phù hợp nhất cho mỗi chỗ trống.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":28,"p":"Câu 28 – chỗ trống (28):","o":["who seeks better opportunities","that seeking better opportunities","seeking better opportunities","where they are seeking better opportunities"],"g":["người tìm kiếm… (seeks số ít, không hợp migrants)","sai cấu trúc (that + V-ing)","tìm kiếm cơ hội tốt hơn (rút gọn chủ động)","nơi mà họ đang tìm… (where không thay cho người)"],"a":2,"sk":"np","tp":"Rút gọn MĐQH chủ động","ex":"migrants who seek better opportunities → rút gọn chủ động bằng V-ing: migrants seeking better opportunities. A sai vì \"migrants\" số nhiều phải đi với \"seek\".","gi":0},{"t":"mcq","n":29,"p":"Câu 29 – chỗ trống (29):","o":["demanding infrastructure","the infrastructure for demand","infrastructure demanding","the demand for infrastructure"],"g":["cơ sở hạ tầng đòi hỏi cao (sai nghĩa)","cơ sở hạ tầng cho nhu cầu (ngược)","sai trật tự từ","nhu cầu về cơ sở hạ tầng"],"a":3,"sk":"np","tp":"Đảo ngữ với so + cụm the demand for","ex":"As cities expand, so does + S: khi thành phố mở rộng thì … cũng tăng theo. Chủ ngữ hợp nghĩa là \"the demand for infrastructure\" (nhu cầu về cơ sở hạ tầng).","gi":0},{"t":"mcq","n":30,"p":"Câu 30 – chỗ trống (30):","o":["to live and work","when people live and work","the way people live and work","people live and work"],"g":["để sống và làm việc","khi con người sống và làm việc","cách con người sống và làm việc","con người sống và làm việc (mệnh đề)"],"a":2,"sk":"np","tp":"Tân ngữ là cụm danh từ","ex":"reshape + tân ngữ (danh từ) → the way people live and work: định hình lại cách con người sống và làm việc.","gi":0},{"t":"mcq","n":31,"p":"Câu 31 – chỗ trống (31):","o":["ensuring fair access to opportunities","ensured fair access to opportunities","to ensure fair access to opportunities","that ensures fair access to opportunities"],"g":["bảo đảm… (V-ing)","đã bảo đảm… (V-ed)","để bảo đảm… (to V)","điều mà bảo đảm… (MĐQH)"],"a":0,"sk":"np","tp":"Cấu trúc song song","ex":"challenges in managing resources and ______ → hai động từ nối bằng \"and\" sau giới từ \"in\" phải cùng dạng V-ing: managing … and ensuring …","gi":0},{"t":"mcq","n":32,"p":"Câu 32 – chỗ trống (32):","o":["remain a concern pressing worldwide","remain a pressing concern worldwide","remain a worldwide concern pressing","remains a pressing concern worldwide"],"g":["sai trật tự tính từ","vẫn là mối lo cấp bách trên toàn thế giới","sai trật tự tính từ","sai hoà hợp chủ ngữ – động từ"],"a":1,"sk":"np","tp":"Hoà hợp chủ ngữ – động từ + trật tự từ","ex":"Chủ ngữ \"urbanisation's impacts\" số nhiều → remain (loại D). Tính từ đứng trước danh từ: a pressing concern (mối lo cấp bách).","gi":0}],"groups":[{"i":0,"title":"","html":"<p>Urbanisation is the rapid expansion of cities, characterised by urban sprawl and a large number of migrants <span class=\"blank\">(28) ______<\/span>. As cities expand, so does <span class=\"blank\">(29) ______<\/span> to support growing populations. Many migrants move to urban areas to make a living, contributing to the urbanisation trend.<\/p>\n<p>However, with this expansion comes concern about the strain on resources and services. Urbanisation transforms landscapes and societies, reshaping <span class=\"blank\">(30) ______<\/span>. While it offers economic prospects, urbanisation also poses challenges in managing resources and <span class=\"blank\">(31) ______<\/span>. Thus, urbanisation's impacts on communities and environments <span class=\"blank\">(32) ______<\/span>.<\/p>","vi":"Đô thị hoá là sự mở rộng nhanh chóng của các thành phố, với đặc trưng là đô thị lan rộng và số lượng lớn người di cư tìm kiếm cơ hội tốt hơn. Khi các thành phố mở rộng, nhu cầu về cơ sở hạ tầng để phục vụ dân số ngày càng đông cũng tăng theo. Nhiều người di cư chuyển đến các khu đô thị để kiếm sống, góp phần vào xu hướng đô thị hoá. Tuy nhiên, đi cùng sự mở rộng này là mối lo về áp lực lên tài nguyên và dịch vụ. Đô thị hoá biến đổi cảnh quan và xã hội, định hình lại cách con người sống và làm việc. Dù mang lại triển vọng kinh tế, đô thị hoá cũng đặt ra thách thức trong việc quản lý tài nguyên và bảo đảm sự tiếp cận công bằng với các cơ hội. Vì vậy, tác động của đô thị hoá lên cộng đồng và môi trường vẫn là mối lo cấp bách trên toàn thế giới.","qs":[0,1,2,3,4]}]},{"id":"ck2-6","grp":"Đề luyện","title":"Phần 6","sub":"Câu 33–40 · Đọc hiểu: Engines","instr":"Đọc bài và trả lời câu hỏi.","sk":"rd","selfcheck":false,"qs":[{"t":"mcq","n":33,"p":"Which of the following best paraphrases the underlined sentence in paragraph 5?<br><b><u>Alternative energy sources create less pollution and are often renewable sources of energy.<\/u><\/b>","o":["Less pollution is created by non-renewable energy sources than by alternative ones.","People prefer alternative energy sources because they are inexpensive and easy to renew.","Renewable alternative energy sources produce less pollution than traditional fuels.","Alternative sources of energy produce lower levels of pollution and are frequently renewable."],"g":["Năng lượng không tái tạo gây ít ô nhiễm hơn (ngược ý)","Người ta thích vì rẻ và dễ tái tạo (bài không nói)","Năng lượng thay thế TÁI TẠO ĐƯỢC gây ít ô nhiễm hơn nhiên liệu truyền thống (mất ý \"often renewable\")","Các nguồn năng lượng thay thế gây ít ô nhiễm hơn và thường tái tạo được"],"a":3,"sk":"rd","tp":"Câu diễn đạt lại (paraphrase)","ex":"create less pollution = produce lower levels of pollution; often renewable = frequently renewable → D giữ đủ 2 ý. C chỉ nói về loại tái tạo được, bỏ mất ý \"thường tái tạo được\".","vi":"Các nguồn năng lượng thay thế gây ít ô nhiễm hơn và thường là nguồn năng lượng tái tạo.","gi":0},{"t":"mcq","n":34,"p":"The word <b>\"it\"<\/b> in paragraph 3 refers to ______.","o":["electric engine","city driving","hybrid car","gasoline-powered engine"],"g":["động cơ điện","việc lái xe trong thành phố","xe lai","động cơ chạy xăng"],"a":3,"sk":"rd","tp":"Câu quy chiếu","ex":"\"as the gasoline-powered engine runs, it simultaneously recharges the electric engine\" → it = the gasoline-powered engine (động cơ xăng chạy và sạc cho động cơ điện).","gi":0},{"t":"mcq","n":35,"p":"Which paragraph discusses energy sources derived from agricultural crops?","o":["Paragraph 3","Paragraph 4","Paragraph 1","Paragraph 2"],"g":["","","",""],"a":3,"sk":"rd","tp":"Câu tìm đoạn","ex":"agricultural crops (cây nông nghiệp) = corn, soybeans, and sugarcane ở đoạn 2 (nhiên liệu sinh học).","vi":"Đoạn nào nói về nguồn năng lượng lấy từ cây nông nghiệp?","gi":0},{"t":"mcq","n":36,"p":"The author uses corn, soybeans, and sugarcane as examples of ______.","o":["crops that are grown in Brazil","biological materials that grow quickly","things that can be turned into biofuels","plants that can be eaten by people"],"g":["cây trồng ở Brazil","vật liệu sinh học lớn nhanh","những thứ có thể làm thành nhiên liệu sinh học","cây con người ăn được"],"a":2,"sk":"rd","tp":"Câu tìm chi tiết","ex":"Dẫn chứng đoạn 2: \"Biofuels are fuels that are made from biological material, such as corn, soybeans, and sugarcane.\"","gi":0},{"t":"mcq","n":37,"p":"The word <b>\"utilised\"<\/b> in paragraph 3 is CLOSEST in meaning to ______.","o":["repaired","invented","used","replaced"],"g":["được sửa chữa","được phát minh","được sử dụng","được thay thế"],"a":2,"sk":"rd","tp":"Từ đồng nghĩa","ex":"utilise = use: sử dụng. Câu trước cũng dùng \"is used to operate the car\".","gi":0},{"t":"mcq","n":38,"p":"Which paragraph describes a system where operating one engine recharges another power unit?","o":["Paragraph 4","Paragraph 2","Paragraph 3","Paragraph 1"],"g":["","","",""],"a":2,"sk":"rd","tp":"Câu tìm đoạn","ex":"Từ khoá \"recharges\" có nguyên trong đoạn 3: \"as the gasoline-powered engine runs, it simultaneously recharges the electric engine\". Đoạn 2 chỉ nói về nhiên liệu sinh học.","vi":"Đoạn nào miêu tả một hệ thống mà khi một động cơ chạy thì sạc lại cho bộ phận khác?","gi":0},{"t":"mcq","n":39,"p":"Which of the following statements is true about a hybrid car?","o":["It runs on electricity and produces gasoline at the same time.","It relies exclusively on gasoline for power.","It has an electric engine that replaces its gasoline-powered engine.","It has both a gasoline-powered engine and an electric engine."],"g":["Chạy bằng điện và đồng thời tạo ra xăng","Chỉ dựa vào xăng","Có động cơ điện thay cho động cơ xăng","Có cả động cơ xăng lẫn động cơ điện"],"a":3,"sk":"rd","tp":"Câu tìm chi tiết","ex":"Dẫn chứng đoạn 3: \"These are vehicles that have both a gasoline-powered engine and an electric one.\"","gi":0},{"t":"mcq","n":40,"p":"According to paragraph 1, why are many people attempting to switch to alternative energy sources?","o":["Because alternative fuels are easier to extract than fossil fuels.","Because gasoline causes pollution and is non-renewable.","Because internal combustion engines are no longer effective.","Because gasoline is becoming too expensive to produce."],"g":["Vì nhiên liệu thay thế dễ khai thác hơn","Vì xăng gây ô nhiễm và không tái tạo được","Vì động cơ đốt trong không còn hiệu quả","Vì sản xuất xăng ngày càng đắt"],"a":1,"sk":"rd","tp":"Câu tìm chi tiết","ex":"Dẫn chứng đoạn 1: \"because gasoline, which is a fossil fuel, creates pollution and is also a non-renewable resource\".","gi":0}],"groups":[{"i":0,"title":"","html":"<p class=\"para\">An engine is a machine that creates mechanical motion from energy. In order to do this, an engine frequently requires some type of fuel to burn. Nowadays, many engines are used to power cars and other forms of transportation. These vehicles most commonly have an internal combustion engine and rely upon gasoline for power. However, there are several types of engines that can use alternative energy sources. Many people are trying to switch to them because gasoline, which is a fossil fuel, creates pollution and is also a non-renewable resource.<\/p>\n<p class=\"para\">These days, engines that are able to burn biofuels are somewhat common. Biofuels are fuels that are made from biological material, such as corn, soybeans, and sugarcane. These biofuels burn cleanly, so they produce much less pollution than fossil fuels. In some countries, such as Brazil, cars with biofuel engines are standard. In fact, most of the cars in Brazil have engines that can operate on either gasoline or biofuel.<\/p>\n<p class=\"para\">A second type of alternative engine is the electric engine. Cars with electric engines have been common for decades. Most are being used in hybrid cars at the moment. These are vehicles that have both a gasoline-powered engine and an electric one. In many cases, the gasoline-powered engine is used to operate the car at high speeds on expressways. The electric engine is <b>utilised<\/b> for city driving. One benefit of hybrid cars is that as the gasoline-powered engine runs, <b>it<\/b> simultaneously recharges the electric engine.<\/p>\n<p class=\"para\">A third type of alternative engine is the hydrogen engine. It utilises hydrogen fuel cells, which convert hydrogen into electricity that can power the car. These days, there are many cars and buses that rely upon hydrogen engines. However, there are some problems associated with this type of engine. The hydrogen used in the engine must be processed from other materials, and it is also difficult to store. As a result, vehicles that run on hydrogen are expensive.<\/p>\n<p class=\"para\"><b><u>Alternative energy sources create less pollution and are often renewable sources of energy.<\/u><\/b> It is hoped that more and more innovations help the use of alternative energy sources become easier and easier.<\/p>","vi":"Đoạn 1: Động cơ là máy tạo ra chuyển động cơ học từ năng lượng. Để làm được điều này, động cơ thường cần một loại nhiên liệu để đốt. Ngày nay, nhiều động cơ được dùng để vận hành ô tô và các phương tiện khác. Những phương tiện này phổ biến nhất là có động cơ đốt trong và dựa vào xăng. Tuy nhiên, có một số loại động cơ dùng được các nguồn năng lượng thay thế. Nhiều người đang cố chuyển sang chúng vì xăng, một loại nhiên liệu hoá thạch, gây ô nhiễm và cũng là tài nguyên không tái tạo. Đoạn 2: Ngày nay, động cơ đốt được nhiên liệu sinh học khá phổ biến. Nhiên liệu sinh học được làm từ vật liệu sinh học như ngô, đậu nành và mía. Chúng cháy sạch nên gây ít ô nhiễm hơn nhiều so với nhiên liệu hoá thạch. Ở một số nước như Brazil, ô tô có động cơ nhiên liệu sinh học là tiêu chuẩn. Thực tế, hầu hết ô tô ở Brazil có động cơ chạy được bằng xăng hoặc nhiên liệu sinh học. Đoạn 3: Loại động cơ thay thế thứ hai là động cơ điện. Ô tô có động cơ điện đã phổ biến hàng thập kỷ. Hiện nay phần lớn được dùng trong xe lai. Đây là những xe có cả động cơ xăng lẫn động cơ điện. Trong nhiều trường hợp, động cơ xăng dùng để chạy xe ở tốc độ cao trên đường cao tốc, còn động cơ điện dùng khi lái trong thành phố. Một lợi ích của xe lai là khi động cơ xăng chạy, nó đồng thời sạc lại cho động cơ điện. Đoạn 4: Loại thứ ba là động cơ hydro. Nó dùng pin nhiên liệu hydro, chuyển hydro thành điện để vận hành xe. Ngày nay có nhiều ô tô và xe buýt dựa vào động cơ hydro. Tuy nhiên, loại động cơ này có một số vấn đề. Hydro dùng trong động cơ phải được xử lý từ các vật liệu khác và cũng khó lưu trữ. Vì vậy, xe chạy bằng hydro đắt tiền. Đoạn 5: Các nguồn năng lượng thay thế gây ít ô nhiễm hơn và thường là nguồn năng lượng tái tạo. Người ta hi vọng ngày càng nhiều cải tiến sẽ giúp việc sử dụng năng lượng thay thế ngày càng dễ dàng hơn.","qs":[0,1,2,3,4,5,6,7]}]}],"vocab":{"words":[],"phrases":[]},"tips":{"pa":"","gt":"Ôn cụm động từ với turn: turn off, turn on, turn up, turn down.","tv":"Ôn collocation: take place, raise awareness, set goals, attract workers, culturally diverse, serious problems.","np":"Ôn rút gọn MĐQH, đảo ngữ với so, cấu trúc song song, hoà hợp chủ ngữ – động từ, due to, on the other hand.","rd":"Gạch từ khoá, tìm câu dẫn chứng trong bài rồi mới chọn. Câu diễn đạt lại: đối chiếu từng vế. Câu suy luận: cẩn thận unless, only if. Câu từ vựng: xem kỹ CLOSEST hay OPPOSITE.","wr":"Sắp xếp: tìm câu mở đầu, từ nối (First, Besides, Also, Finally, All in all) và từ nhắc lại (such, these)."}};
+var SHEET_URL = window.GWE_SHEET_URL || ''; // link nằm trong config.js (dùng chung mọi trang)
+var UNIT = 'Lớp 12 - Luyện đề kiểm tra cuối HKI số 2 (Unit 3-4)';
+var SECTIONS = DATA.secs, VOCAB = DATA.vocab;
+var SKILLS = {
+ pa:{n:'Phát âm',tip:'Luyện lại quy tắc phát âm và trọng âm, nghe mẫu từng từ.'},
+ tv:{n:'Từ vựng',tip:'Học lại bảng từ vựng, đặt câu với mỗi từ cần ôn.'},
+ np:{n:'Ngữ pháp',tip:'Xem lại công thức sai khiến (have/get), làm thêm bài cùng dạng.'},
+ gt:{n:'Giao tiếp',tip:'Đọc lại mẫu hội thoại.'},
+ rd:{n:'Đọc hiểu',tip:'Xác định loại từ cần điền, đọc cả câu trước khi chọn.'},
+ wr:{n:'Viết',tip:'Chú ý từ nối và thứ tự ý khi sắp xếp đoạn văn.'},
+ ls:{n:'Nghe',tip:'Đọc câu hỏi trước khi nghe.'}
+};
+if(DATA.tips) for(var tk in DATA.tips) SKILLS[tk].tip=DATA.tips[tk];
+var SK_ORDER = ['pa','tv','np','gt','rd','wr','ls'];
+var LEAD = {ex1:'Chọn từ có phần gạch chân phát âm khác với ba từ còn lại.', ex2:'Chọn từ có trọng âm chính khác với ba từ còn lại.', ex5:'Sắp xếp các câu sau thành đoạn văn hợp lý:'};
+var HAS_VOCAB = VOCAB.words.length+VOCAB.phrases.length>0;
+var HOME = HAS_VOCAB?'ref':SECTIONS[0].id;
+var S = {cur:HOME, ans:{}, done:{}, score:{}, warn:{}};
+var $ = function(id){return document.getElementById(id)};
+var L = ['A','B','C','D'];
+function key(s,i){return s+'-'+i}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(t){return String(t).replace(/<[^>]+>/g,'')}
+function secById(id){return SECTIONS.filter(function(s){return s.id===id})[0]}
+function norm(t){return String(t||'').toLowerCase().replace(/\s+/g,' ').trim()}
+function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2600)}
+function scored(sec){return sec.qs.filter(function(q){return q.t!=='trans'})}
+function secLabel(s){return s.grp+' - '+s.title}
+
+var GROUPS = [];
+SECTIONS.forEach(function(s){ if(GROUPS.indexOf(s.grp)<0) GROUPS.push(s.grp) });
+
+function answered(sec,i){
+  var q=sec.qs[i], a=S.ans[key(sec.id,i)];
+  if(q.t==='mcq') return a!==undefined;
+  return norm(a)!=='';
+}
+function missingList(sec){var m=[];sec.qs.forEach(function(q,i){ if(!answered(sec,i)) m.push(i) });return m}
+function isRight(sec,i){
+  var q=sec.qs[i], a=S.ans[key(sec.id,i)];
+  if(q.t==='mcq') return a===q.a || (q.alt||[]).indexOf(a)>=0;
+  if(q.t==='fill'||q.t==='sel') return norm(a)===norm(q.a)||(q.alts||[]).some(function(x){return norm(a)===norm(x)});
+  return false;
+}
+
+/* ---------- Nhận xét theo kỹ năng ---------- */
+function stats(ids){
+  var st={};
+  SECTIONS.forEach(function(s){
+    if(!S.done[s.id]||(ids&&ids.indexOf(s.id)<0)) return;
+    s.qs.forEach(function(q,i){
+      if(q.t==='trans') return;
+      var o=st[q.sk]=st[q.sk]||{got:0,max:0,miss:[]};
+      o.max++;
+      if(isRight(s,i)) o.got++; else if(q.tp && o.miss.indexOf(q.tp)<0) o.miss.push(q.tp);
+    });
+  });
+  return st;
+}
+function lvl(p){return p>=80?['Tốt','ok']:(p>=50?['Khá, cần ôn thêm','mid']:['Cần cải thiện','no'])}
+function pct(o){return Math.round(o.got/o.max*100)}
+function clip(a,n){return a.length>n? a.slice(0,n).join('; ')+'; … (+'+(a.length-n)+')' : a.join('; ')}
+function commentText(st){
+  var good=[],weak=[],lines=[];
+  SK_ORDER.forEach(function(k){ if(!st[k]) return; var p=pct(st[k]);
+    if(p>=80) good.push(SKILLS[k].n); else { weak.push(SKILLS[k].n); lines.push(SKILLS[k].n+' ('+p+'%): cần ôn '+clip(st[k].miss,6)+'.'); } });
+  var t='';
+  if(good.length) t+='Làm tốt: '+good.join(', ')+'. ';
+  if(weak.length) t+='Cần cải thiện: '+weak.join(', ')+'. '+lines.join(' ');
+  else if(good.length) t+='Chưa có phần nào cần ôn lại.';
+  return t.trim();
+}
+function feedbackHTML(st){
+  var h='', any=false;
+  SK_ORDER.forEach(function(k){
+    if(!st[k]) return; any=true;
+    var o=st[k], p=pct(o), l=lvl(p);
+    h+='<div class="sk"><div class="skh"><b>'+SKILLS[k].n+'</b><span class="pill '+l[1]+'">'+l[0]+'</span><span>'+o.got+'/'+o.max+'</span></div><div class="bar '+l[1]+'"><i style="width:'+p+'%"></i></div>';
+    if(o.miss.length) h+='<p class="note"><b>Cần ôn:</b> '+esc(clip(o.miss,8))+'. '+esc(SKILLS[k].tip)+'</p>';
+    h+='</div>';
+  });
+  if(!any) return '<p class="note">Nộp một bài để xem nhận xét.</p>';
+  return '<div class="sum">'+esc(commentText(st))+'</div>'+h;
+}
+
+/* ---------- Gửi kết quả ---------- */
+function payload(latestId){
+  var secs=[],tot=0,max=0;
+  SECTIONS.forEach(function(s){ if(S.done[s.id]&&!s.selfcheck){var m=scored(s).length;secs.push({id:s.id,title:secLabel(s),score:S.score[s.id],max:m});tot+=S.score[s.id];max+=m} });
+  var st=stats(), sk=[]; SK_ORDER.forEach(function(k){ if(st[k]) sk.push({k:k,n:SKILLS[k].n,got:st[k].got,max:st[k].max}) });
+  var lt=latestId?secById(latestId):null;
+  return {ts:new Date().toISOString(),name:$('sName').value.trim(),cls:$('sClass').value.trim(),unit:UNIT,latest:(lt&&!lt.selfcheck)?latestId:null,sections:secs,total:tot,max:max,pct:max?Math.round(tot/max*100):0,skills:sk,comment:commentText(st)};
+}
+function sendResult(latestId,manual){
+  if(!SHEET_URL){ if(manual) toast('Bản xem thử chưa gắn Google Sheet. Em dùng Sao chép kết quả nhé.'); return }
+  try{
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload(latestId))})
+      .then(function(){toast('🎉 Giỏi lắm, em đã hoàn thành bài! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.')},function(){toast('Chưa gửi được. Em bấm Sao chép kết quả rồi gửi Zalo nhé.')});
+  }catch(e){toast('Chưa gửi được. Em bấm Sao chép kết quả rồi gửi Zalo nhé.')}
+}
+
+/* ---------- Giao diện ---------- */
+function groupOf(id){ if(id==='ref')return 'Bảng từ vựng'; if(id==='sum')return 'Tổng kết'; return secById(id).grp }
+function renderTabs(){
+  var cg=groupOf(S.cur), h='';
+  if(HAS_VOCAB) h+='<button class="tab'+(cg==='Bảng từ vựng'?' on':'')+'" data-act="tab" data-id="ref"><b>Bảng từ vựng</b><span>'+VOCAB.words.length+' từ · '+VOCAB.phrases.length+' cụm</span></button>';
+  GROUPS.forEach(function(g){
+    var ss=SECTIONS.filter(function(s){return s.grp===g}), d=ss.filter(function(s){return S.done[s.id]}).length;
+    h+='<button class="tab'+(cg===g?' on':'')+(d===ss.length?' done':'')+'" data-act="grp" data-g="'+esc(g)+'"><b>'+esc(g)+'</b><span>'+d+'/'+ss.length+' bài đã nộp</span></button>';
+  });
+  h+='<button class="tab'+(cg==='Tổng kết'?' on':'')+'" data-act="tab" data-id="sum"><b>★ Tổng kết</b><span>Điểm và nhận xét</span></button>';
+  $('tabs').innerHTML=h;
+  var sh='';
+  if(GROUPS.indexOf(cg)>=0){
+    SECTIONS.filter(function(s){return s.grp===cg}).forEach(function(s){
+      var d=S.done[s.id], sc=S.score[s.id], n=scored(s).length;
+      sh+='<button class="tab'+(S.cur===s.id?' on':'')+(d?' done':'')+'" data-act="tab" data-id="'+s.id+'"><b>'+esc(s.title)+'</b><span>'+(d?(s.selfcheck?'✓ Đã xem':'✓ '+sc+'/'+n):('đã làm '+(s.qs.length-missingList(s).length)+'/'+s.qs.length))+'</span></button>';
+    });
+  }
+  $('subtabs').innerHTML=sh; $('subtabs').hidden=!sh;
+}
+
+function groupHTML(sec,g,done){
+  var h='<div class="passage">'+(g.title?'<h3>'+esc(g.title)+'</h3>':'')+g.html;
+  if(done && g.vi) h+='<div class="pvi"><b>Dịch bài đọc:</b> '+esc(g.vi)+'</div>';
+  return h+'</div>';
+}
+
+function qHTML(sec,q,i){
+  var k=key(sec.id,i), done=S.done[sec.id], h='';
+  if(q.gi!==undefined){ var g=sec.groups[q.gi]; if(g.qs[0]===i) h+=groupHTML(sec,g,done); }
+  var ok=done&&isRight(sec,i), wn=!done&&(S.warn[sec.id]||[]).indexOf(i)>=0;
+  h+='<div class="q'+(wn?' miss':'')+'" data-qi="'+i+'" data-sid="'+sec.id+'"><p class="qt"><span class="qn">'+q.n+'</span>';
+  if(q.t==='mcq'){
+    var lead=LEAD[sec.id]||'';
+    h+=(lead&&!q.p?lead:(lead?lead+'<br>':'')+(q.p||'Chọn đáp án đúng:'))+'</p><div class="opts">';
+    q.o.forEach(function(o,oi){
+      var c='opt';
+      if(done){ if(oi===q.a||(q.alt||[]).indexOf(oi)>=0) c+=' right'; else if(S.ans[k]===oi) c+=' wrong'; }
+      else if(S.ans[k]===oi) c+=' sel';
+      h+='<button class="'+c+'" data-act="pick" data-s="'+sec.id+'" data-q="'+i+'" data-o="'+oi+'"'+(done?' disabled':'')+'><b>'+L[oi]+'.</b>'+o+'</button>';
+    });
+    h+='</div>';
+  } else if(q.t==='fill'){
+    h+=q.p+'</p><input class="txt'+(done?(ok?' right':' wrong'):'')+'" id="in-'+k+'" data-k="'+k+'" value="'+esc(S.ans[k]||'')+'" placeholder="'+esc(q.ph||'Nhập dạng đúng của động từ')+'" autocomplete="off" autocapitalize="off"'+(done?' disabled':'')+'>';
+  } else if(q.t==='sel'){
+    h+=q.p+'</p><select class="txt'+(done?(ok?' right':' wrong'):'')+'" id="in-'+k+'" data-k="'+k+'"'+(done?' disabled':'')+'><option value="">— chọn từ —</option>';
+    q.bank.forEach(function(w){h+='<option value="'+esc(w)+'"'+(S.ans[k]===w?' selected':'')+'>'+esc(w)+'</option>'});
+    h+='</select>';
+  } else {
+    h+=q.p+'</p><textarea class="txt" id="in-'+k+'" data-k="'+k+'" placeholder="'+esc(q.ph||'Em viết bản dịch của mình')+'" '+(done?'disabled':'')+'>'+esc(S.ans[k]||'')+'</textarea>';
+  }
+  if(wn) h+='<div class="warn">Câu này chưa trả lời. Em cần làm đủ mọi câu mới nộp được.</div>';
+  if(done){
+    if(q.t==='trans'){
+      h+='<div class="fb neu"><div><b>Đáp án mẫu (em tự đối chiếu):</b> '+esc(q.model)+'</div>'+(q.ex?'<div><b>Giải thích:</b> '+q.ex+'</div>':'')+'</div>';
+    } else {
+      var mine, right;
+      if(q.t==='mcq'){ mine=S.ans[k]===undefined?'(bỏ trống)':L[S.ans[k]]+'. '+plain(q.o[S.ans[k]]); right=L[q.a]+'. '+plain(q.o[q.a]); }
+      else { mine=S.ans[k]?S.ans[k]:'(bỏ trống)'; right=q.a; }
+      h+='<div class="fb '+(ok?'ok':'no')+'"><strong>'+(ok?'✓ Đúng':'✗ Chưa đúng')+'</strong>';
+      if(!ok) h+='<div>Em chọn/viết: <i>'+esc(mine)+'</i></div><div>Đáp án: <b>'+esc(right)+'</b></div>';
+      if(q.ex) h+='<div><b>Giải thích:</b> '+q.ex+'</div>';
+      if(q.vi) h+='<div class="vn"><b>Dịch câu:</b> '+esc(q.vi)+'</div>';
+      if(q.t==='mcq' && q.g.some(function(x){return x})){
+        h+='<div class="gl">';
+        q.o.forEach(function(o,oi){ var cor=(oi===q.a); h+='<div'+(cor?' class="c"':'')+'><b>'+L[oi]+'.</b> '+o+(q.g[oi]?' <span>— '+esc(q.g[oi])+'</span>':'')+'</div>' });
+        h+='</div>';
+      }
+      h+='</div>';
+    }
+  }
+  return h+'</div>';
+}
+
+function renderSection(sec){
+  var done=S.done[sec.id], n=scored(sec).length;
+  var h='<section class="card sechead"><h2>'+esc(sec.grp)+' · '+esc(sec.title)+'</h2><p>'+esc(sec.sub)+' · '+sec.qs.length+' câu'+(sec.selfcheck?' · tự đối chiếu, không tính điểm':'')+'</p><div class="instr">'+esc(sec.instr)+'</div></section>';
+  if(sec.tip) h+='<div class="tip"><b>Kiến thức trọng tâm</b>'+sec.tip+'</div>';
+  h+='<section class="card">';
+  sec.qs.forEach(function(q,i){h+=qHTML(sec,q,i)});
+  h+='<div class="actions">';
+  if(done) h+= sec.selfcheck ? '<span class="score">Đã xem đáp án mẫu</span>' : '<span class="score">'+S.score[sec.id]+'/'+n+' điểm · đã nộp</span>';
+  else h+='<button class="btn" data-act="submit" data-s="'+sec.id+'">'+(sec.selfcheck?'Xem đáp án mẫu':'Nộp bài này')+'</button><span class="note" id="cnt">Đã làm '+(sec.qs.length-missingList(sec).length)+'/'+sec.qs.length+' câu. '+(sec.selfcheck?'Em viết hết các câu trước rồi mới xem đáp án mẫu.':'Phải làm đủ mọi câu mới nộp được. Nộp xong không sửa lại được.')+'</span>';
+  h+='</div>';
+  if(done && !sec.selfcheck) h+='<div style="margin-top:12px"><b>Nhận xét bài này</b>'+feedbackHTML(stats([sec.id]))+'</div>';
+  h+='</section>';
+  return h;
+}
+
+function revSet(){
+  var r=[]; SECTIONS.forEach(function(s){ if(!S.done[s.id]) return; s.qs.forEach(function(q,i){ if(q.sk==='tv' && q.tp && !isRight(s,i)) r.push(norm(q.tp)) }) });
+  return r;
+}
+function renderRef(){
+  var rev=revSet();
+  function isRev(w){w=norm(w);return rev.some(function(t){return t===w||t.indexOf(w)===0||w.indexOf(t)===0})}
+  var h='<section class="card sechead"><h2>Bảng từ vựng</h2><p>'+VOCAB.words.length+' từ và '+VOCAB.phrases.length+' cụm từ của bài. Từ có thanh đỏ là từ em đã làm sai trong các bài đã nộp.</p><input id="vq" class="vsearch" placeholder="Tìm từ hoặc nghĩa…" autocomplete="off"></section>';
+  h+='<section class="card"><div class="scroll"><table id="vt"><thead><tr><th>Từ vựng</th><th>Loại</th><th>Phiên âm</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead><tbody>';
+  VOCAB.words.forEach(function(w){ h+='<tr class="vrow'+(isRev(w[0])?' rev':'')+'"><td><b>'+esc(w[0])+'</b></td><td>'+esc(w[1])+'</td><td>'+esc(w[2])+'</td><td>'+esc(w[3])+'</td><td><i>'+esc(w[4])+'</i></td></tr>' });
+  VOCAB.phrases.forEach(function(w){ h+='<tr class="vrow'+(isRev(w[0])?' rev':'')+'"><td><b>'+esc(w[0])+'</b></td><td>cụm</td><td></td><td>'+esc(w[1])+'</td><td><i>'+esc(w[2])+'</i></td></tr>' });
+  return h+'</tbody></table></div></section>';
+}
+
+function report(){
+  var p=payload(null), t=UNIT+'\nHọc sinh: '+(p.name||'(chưa nhập tên)')+' | Lớp: '+(p.cls||'(chưa nhập lớp)')+'\n';
+  SECTIONS.forEach(function(s){
+    if(s.selfcheck) return;
+    if(S.done[s.id]){ var wrong=[];s.qs.forEach(function(q,i){if(!isRight(s,i))wrong.push(i+1)});
+      t+='\n'+secLabel(s)+': '+S.score[s.id]+'/'+scored(s).length+(wrong.length?' - Sai câu: '+wrong.join(', '):' - Đúng hết'); }
+    else t+='\n'+secLabel(s)+': chưa nộp';
+  });
+  t+='\n\nTỔNG: '+p.total+'/'+p.max+' ('+p.pct+'%)\nNHẬN XÉT: '+p.comment;
+  return t;
+}
+function renderSummary(){
+  var p=payload(null), rows='';
+  SECTIONS.forEach(function(s){
+    if(s.selfcheck) return; var d=S.done[s.id];
+    rows+='<tr><td>'+esc(secLabel(s))+'</td><td>'+(d?S.score[s.id]+'/'+scored(s).length:'—')+'</td><td>'+(d?'Đã nộp':'Chưa nộp')+'</td></tr>';
+  });
+  var h='<section class="card sechead"><h2>Tổng kết</h2><p>Điểm từng bài và nhận xét theo kỹ năng của các bài đã nộp.</p></section>';
+  h+='<section class="card"><div class="scroll"><table><thead><tr><th>Bài</th><th>Điểm</th><th>Trạng thái</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="score" style="margin:10px 0 0">Tổng: '+p.total+'/'+p.max+(p.max?' ('+p.pct+'%)':'')+'</p></section>';
+  h+='<section class="card"><b>Điểm và nhận xét theo kỹ năng</b>'+feedbackHTML(stats())+'</section>';
+  h+='<section class="card"><b>Gửi kết quả cho giáo viên</b><p class="note" style="margin:4px 0 8px">'+(SHEET_URL?'Kết quả đã tự gửi về bảng tính của cô sau mỗi lần nộp. Bấm Gửi lại nếu mạng bị lỗi.':'Bản xem thử chưa gắn Google Sheet. Bấm Sao chép rồi dán vào Zalo gửi cô.')+'</p><textarea class="rep" id="rep" readonly>'+esc(report())+'</textarea><div class="actions"><button class="btn" data-act="send">Gửi kết quả cho cô</button><button class="btn ghost" data-act="copy">Sao chép kết quả</button><button class="btn ghost" data-act="reset">Làm lại từ đầu</button></div></section>';
+  return h;
+}
+
+function render(){
+  renderTabs();
+  $('main').innerHTML = S.cur==='ref' ? renderRef() : (S.cur==='sum' ? renderSummary() : renderSection(secById(S.cur)));
+}
+
+function submitSec(id){
+  var sec=secById(id);
+  if(!sec.selfcheck && (!$('sName').value.trim()||!$('sClass').value.trim())){toast('Em nhập Họ tên và Lớp trước khi nộp nhé.');$('sName').focus();return}
+  var miss=missingList(sec);
+  if(miss.length){
+    S.warn[id]=miss; render();
+    var f=document.querySelector('.q.miss'); if(f&&f.scrollIntoView) f.scrollIntoView({behavior:'smooth',block:'center'});
+    toast('Còn '+miss.length+' câu chưa làm: câu '+miss.slice(0,8).map(function(x){return x+1}).join(', ')+(miss.length>8?'…':'')+'. Em làm đủ rồi mới nộp nhé.');
+    return;
+  }
+  S.warn[id]=[];
+  var sc=0; sec.qs.forEach(function(q,i){ if(q.t!=='trans' && isRight(sec,i)) sc++ });
+  S.done[id]=true; S.score[id]=sc; render(); window.scrollTo({top:0,behavior:'smooth'});
+  if(sec.selfcheck){toast('Đây là đáp án mẫu, em tự đối chiếu bài của mình.');return}
+  toast('Đã nộp: '+sc+'/'+scored(sec).length+' câu đúng.');
+  sendResult(id,false);
+}
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  var a=b.dataset.act, s=b.dataset.s, q=b.dataset.q, k=s?key(s,q):'';
+  if(a==='tab'){S.cur=b.dataset.id;render();window.scrollTo({top:0})}
+  else if(a==='grp'){
+    var ss=SECTIONS.filter(function(x){return x.grp===b.dataset.g});
+    var nx=ss.filter(function(x){return !S.done[x.id]})[0]||ss[0];
+    S.cur=nx.id;render();window.scrollTo({top:0});
+  }
+  else if(a==='pick'){ if(S.done[s])return; S.ans[k]=+b.dataset.o; S.warn[s]=(S.warn[s]||[]).filter(function(x){return x!==+q}); render() }
+  else if(a==='submit') submitSec(s);
+  else if(a==='send') sendResult(null,true);
+  else if(a==='copy'){
+    var ta=$('rep'); ta.select();
+    try{navigator.clipboard.writeText(ta.value).then(function(){toast('Đã sao chép kết quả.')},function(){toast('Đã chọn sẵn văn bản, hãy sao chép thủ công.')})}
+    catch(x){toast('Đã chọn sẵn văn bản, hãy sao chép thủ công.')}
+  }
+  else if(a==='reset'){S={cur:HOME,ans:{},done:{},score:{},warn:{}};render();window.scrollTo({top:0})}
+});
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.k){
+    S.ans[t.dataset.k]=t.value;
+    var box=t.closest('.q');
+    if(box&&box.dataset.sid){
+      var sid=box.dataset.sid, qi=+box.dataset.qi;
+      if(norm(t.value)!==''){ S.warn[sid]=(S.warn[sid]||[]).filter(function(x){return x!==qi}); box.classList.remove('miss'); var w=box.querySelector('.warn'); if(w) w.remove(); }
+      var c=$('cnt'), sc=secById(sid); if(c&&sc) c.textContent='Đã làm '+(sc.qs.length-missingList(sc).length)+'/'+sc.qs.length+' câu. '+(sc.selfcheck?'Em viết hết các câu trước rồi mới xem đáp án mẫu.':'Phải làm đủ mọi câu mới nộp được. Nộp xong không sửa lại được.');
+    }
+  }
+  if(t.id==='vq'){
+    var v=norm(t.value); var rs=document.querySelectorAll('#vt tbody tr');
+    for(var i=0;i<rs.length;i++) rs[i].hidden = v && norm(rs[i].textContent).indexOf(v)<0;
+  }
+});
+render();
+</script>
+
+</body></html>
