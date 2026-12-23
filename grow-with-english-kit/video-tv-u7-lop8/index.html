@@ -127,7 +127,7 @@ html body.play .banner .hotbox .slg{font-size:12.5px}
 </div>
 
 <script src="../config.js"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 var U = (location.search.match(/[?&]p=(\d)/) || [])[1]; if(!window.GT[U]) U = "1";
 var D = window.GT[U], P = D.parts, L = "ABCDE", KEY = "gwe-video-tv-u7-lop8-p" + U;
@@ -195,7 +195,7 @@ function render(){
         var ans = it.t === 'mcq' ? [].concat(it.k).map(function(k){ return L[k] + '. ' + it.o[k].replace(/[\[\]]/g, ''); }).join(' / ') : it.a[0];
         h += '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (ok ? '✓ Đúng: ' : '✗ Đáp án: ') + esc(ans) + '</p>'
           + (it.t !== 'mcq' && it.a.length > 1 ? '<p class="msg">Cũng đúng: ' + it.a.slice(1).map(esc).join(' · ') + '</p>' : '')
-          + [].concat(it.e).map(function(x, xi){ return '<p>' + (xi ? '' : '<b>Giải thích:</b> ') + esc(x) + '</p>'; }).join('') + (it.v ? '<p class="vi">Dịch: ' + esc(it.v) + '</p>' : '') + '</div>';
+          + [].concat(it.e).map(function(x, xi){ return '<p>' + (xi ? '' : '<b>Giải thích:</b> ') + esc(x).replace(/^Lưu ý:/, '<b>Lưu ý:</b>') + '</p>'; }).join('') + (it.v ? '<p class="vi">Dịch: ' + esc(it.v) + '</p>' : '') + '</div>';
       }
       h += '</div>';
     });

@@ -20,7 +20,7 @@ window.GT = {
       "k": 1,
       "e": [
        "cần động từ; chủ ngữ chính là smoke (không đếm được) → pollutes.",
-       "Mẹo: gạch chân chủ ngữ chính: smoke, không phải factories."
+       "Lưu ý: gạch chân chủ ngữ chính: smoke, không phải factories."
       ],
       "v": "Khói từ các nhà máy làm ô nhiễm không khí ở khu vực này."
      },
@@ -36,7 +36,7 @@ window.GT = {
       "k": 0,
       "e": [
        "release: thải ra; recycle: tái chế; protect: bảo vệ; pick up: nhặt.",
-       "Mẹo: release … into the air: thải … vào không khí."
+       "Lưu ý: release … into the air: thải … vào không khí."
       ],
       "v": "Ô tô thải ra nhiều khí CO2 vào không khí."
      },
@@ -52,7 +52,7 @@ window.GT = {
       "k": 2,
       "e": [
        "cá chết hết → chất thải độc hại: toxic. Reusable: dùng lại được; green: thân thiện với môi trường; safe: an toàn.",
-       "Mẹo: học cả cụm toxic waste: chất thải độc hại."
+       "Lưu ý: học cả cụm toxic waste: chất thải độc hại."
       ],
       "v": "Chất thải độc hại của nhà máy làm chết hết cá dưới sông."
      },
@@ -68,7 +68,7 @@ window.GT = {
       "k": 3,
       "e": [
        "dump … into: đổ, xả … vào. Plant: trồng; reduce: giảm; save: cứu, tiết kiệm.",
-       "Mẹo: thấy rubbish … into the lake thì nghĩ đến dump."
+       "Lưu ý: thấy rubbish … into the lake thì nghĩ đến dump."
       ],
       "v": "Một số người vẫn đổ rác xuống hồ."
      },
@@ -84,7 +84,7 @@ window.GT = {
       "k": 1,
       "e": [
        "be harmful to: có hại cho.",
-       "Mẹo: đuôi -ful = có; đuôi -less = không có."
+       "Lưu ý: đuôi -ful = có; đuôi -less = không có."
       ],
       "v": "Ô nhiễm nước có hại cho sức khỏe của chúng ta."
      },
@@ -100,7 +100,7 @@ window.GT = {
       "k": 1,
       "e": [
        "cụm cố định carbon footprint. Fingerprint: dấu vân tay.",
-       "Mẹo: footprint = foot (bàn chân) + print (dấu in)."
+       "Lưu ý: footprint = foot (bàn chân) + print (dấu in)."
       ],
       "v": "Đạp xe đến trường giúp giảm lượng khí CO2 em thải ra."
      },
@@ -116,7 +116,7 @@ window.GT = {
       "k": 0,
       "e": [
        "cây hút (take in) CO2 và nhả (give out) ô-xy.",
-       "Mẹo: dioxide có di- là hai: CO2 có hai nguyên tử ô-xy."
+       "Lưu ý: dioxide có di- là hai: CO2 có hai nguyên tử ô-xy."
       ],
       "v": "Cây hút khí CO2 và nhả ra khí ô-xy."
      },
@@ -132,7 +132,7 @@ window.GT = {
       "k": 2,
       "e": [
        "trước động từ is cần danh từ → air pollution: ô nhiễm không khí.",
-       "Mẹo: đuôi -tion là danh từ: pollution."
+       "Lưu ý: đuôi -tion là danh từ: pollution."
       ],
       "v": "Ô nhiễm không khí là vấn đề nghiêm trọng ở các thành phố lớn."
      },
@@ -148,7 +148,7 @@ window.GT = {
       "k": 3,
       "e": [
        "toxic substances: chất độc hại. Footprints: dấu chân; habitats: môi trường sống; residents: cư dân.",
-       "Mẹo: học cả cụm toxic substances: chất độc hại."
+       "Lưu ý: học cả cụm toxic substances: chất độc hại."
       ],
       "v": "Đây là những chất độc hại. Chúng có thể làm người ta ốm nặng."
      },
@@ -164,7 +164,7 @@ window.GT = {
       "k": 0,
       "e": [
        "toxic = poisonous: độc. Clean: sạch; fresh: tươi, trong lành; useful: hữu ích.",
-       "Mẹo: poison là chất độc, thêm -ous thành tính từ poisonous."
+       "Lưu ý: poison là chất độc, thêm -ous thành tính từ poisonous."
       ],
       "v": "\"Toxic gas\" nghĩa là \"khí độc\"."
      }
@@ -187,7 +187,7 @@ window.GT = {
       "k": 2,
       "e": [
        "dump waste: xả chất thải. Oxygen: khí ô-xy; health: sức khỏe; footprint: dấu chân.",
-       "Mẹo: học cả cụm dump waste into: xả chất thải vào."
+       "Lưu ý: học cả cụm dump waste into: xả chất thải vào."
       ],
       "v": "Các nhà máy không nên xả chất thải xuống sông."
      },
@@ -203,7 +203,7 @@ window.GT = {
       "k": 1,
       "e": [
        "cần động từ; chủ ngữ plastic bags là số nhiều → pollute.",
-       "Mẹo: chủ ngữ số nhiều thì động từ không thêm -s: bags pollute."
+       "Lưu ý: chủ ngữ số nhiều thì động từ không thêm -s: bags pollute."
       ],
       "v": "Túi ni-lông làm ô nhiễm đại dương mỗi ngày."
      },
@@ -219,7 +219,7 @@ window.GT = {
       "k": 3,
       "e": [
        "release … into the air: thải … vào không khí. Reuse: dùng lại; protect: bảo vệ; recycle: tái chế.",
-       "Mẹo: khí thì release into the air; rác thì dump into the river."
+       "Lưu ý: khí thì release into the air; rác thì dump into the river."
       ],
       "v": "Tối qua nhà máy này thải khí độc vào không khí."
      },
@@ -235,7 +235,7 @@ window.GT = {
       "k": 0,
       "e": [
        "It is + tính từ + to + động từ nguyên mẫu → dump.",
-       "Mẹo: It is wrong / right / easy to + động từ nguyên mẫu."
+       "Lưu ý: It is wrong / right / easy to + động từ nguyên mẫu."
       ],
       "v": "Đổ rác xuống biển là sai."
      },
@@ -251,7 +251,7 @@ window.GT = {
       "k": 2,
       "e": [
        "a dangerous substance: một chất nguy hiểm. Footprint: dấu chân; habitat: môi trường sống; resident: cư dân.",
-       "Mẹo: sau a + tính từ là danh từ: a dangerous substance."
+       "Lưu ý: sau a + tính từ là danh từ: a dangerous substance."
       ],
       "v": "Thủy ngân là một chất nguy hiểm. Nó có thể làm chết cá."
      },
@@ -267,7 +267,7 @@ window.GT = {
       "k": 3,
       "e": [
        "Don't drink (đừng uống) → nước độc hại: toxic. Safe: an toàn; clean: sạch; fresh: trong lành.",
-       "Mẹo: đọc cả câu trước để tìm manh mối: Don't drink."
+       "Lưu ý: đọc cả câu trước để tìm manh mối: Don't drink."
       ],
       "v": "Đừng uống nước đó! Nó độc hại đấy."
      },
@@ -283,7 +283,7 @@ window.GT = {
       "k": 1,
       "e": [
        "be harmful to: có hại cho.",
-       "Mẹo: học cả cụm harmful to, đừng học riêng chữ harmful."
+       "Lưu ý: học cả cụm harmful to, đừng học riêng chữ harmful."
       ],
       "v": "Ô nhiễm không khí có hại cho phổi của bạn."
      },
@@ -299,7 +299,7 @@ window.GT = {
       "k": 0,
       "e": [
        "đốt than thải ra khí CO2 → carbon dioxide. Oxygen: khí ô-xy; litter: rác.",
-       "Mẹo: học cả cụm release carbon dioxide into the air."
+       "Lưu ý: học cả cụm release carbon dioxide into the air."
       ],
       "v": "Khi đốt than, chúng ta thải khí CO2 vào không khí."
      },
@@ -315,7 +315,7 @@ window.GT = {
       "k": 3,
       "e": [
        "your carbon footprint: lượng khí CO2 em thải ra. Substance: chất; pollute là động từ, không đứng sau your.",
-       "Mẹo: sau your, their… thường là carbon footprint."
+       "Lưu ý: sau your, their… thường là carbon footprint."
       ],
       "v": "Hãy đi xe buýt thường xuyên hơn để giảm lượng khí CO2 em thải ra."
      },
@@ -331,7 +331,7 @@ window.GT = {
       "k": 2,
       "e": [
        "noise pollution: ô nhiễm tiếng ồn. Chủ ngữ của keeps cần danh từ → pollution.",
-       "Mẹo: đuôi -tion là danh từ."
+       "Lưu ý: đuôi -tion là danh từ."
       ],
       "v": "Ô nhiễm tiếng ồn từ xe cộ làm mọi người mất ngủ ban đêm."
      }
