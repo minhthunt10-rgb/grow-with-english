@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="/favicon.ico?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bài văn mẫu Unit 3, 4, 5 · Lớp 8</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f7f6f0; --card:#ffffff; --ink:#22301c; --mute:#5d6957; --line:#e2e4d8;
+  --brand:#3f6e2a; --brand-ink:#ffffff; --hi:#fde5d3; --hi-line:#e8a274; --green:#5a923f; --orange:#e8742f;
+  --ok:#17703f; --ok-bg:#e3f1dc; --bad:#b0391a; --bad-bg:#fde8e3; --chip:#eef4e8;
+  --f-display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a11; --card:#1b2418; --ink:#e7eee2; --mute:#a3b09b; --line:#2e3a29;
+  --brand:#8cc56b; --brand-ink:#0f1f08; --hi:#3e2b1d; --hi-line:#a8643a; --green:#8cc56b; --orange:#f0965c;
+  --ok:#8fd99b; --ok-bg:#1b3a22; --bad:#ffa593; --bad-bg:#3d1f1a; --chip:#232f1f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131a11; --card:#1b2418; --ink:#e7eee2; --mute:#a3b09b; --line:#2e3a29;
+  --brand:#8cc56b; --brand-ink:#0f1f08; --hi:#3e2b1d; --hi-line:#a8643a; --green:#8cc56b; --orange:#f0965c;
+  --ok:#8fd99b; --ok-bg:#1b3a22; --bad:#ffa593; --bad-bg:#3d1f1a; --chip:#232f1f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.banner{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px 18px}
+.brandrow{display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:10px;border-bottom:3px solid var(--orange);font:italic 700 15px/1.2 "Times New Roman",Georgia,serif}
+.brandrow img{width:40px;height:40px;object-fit:contain;border-radius:8px;flex:0 0 auto}
+.brandrow .gwe{color:var(--green)} .brandrow .msm{color:var(--orange);margin-left:auto;text-align:right}
+.banner h1{color:var(--brand);font:700 26px/1.2 var(--f-display);margin:4px 0 2px}
+.banner p{margin:0;color:var(--mute)}
+.back{display:inline-block;font-size:13px;font-weight:600;color:var(--brand);text-decoration:none}
+.back[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.info{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.info label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.info input{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);min-width:0}
+.rule{grid-column:1/-1;margin:2px 0 0;color:var(--mute);font-size:13px}
+@media(max-width:560px){.info{grid-template-columns:1fr}}
+h2{font:700 22px/1.2 var(--f-display);margin:0 0 6px;color:var(--brand)}
+h3{font:700 18px/1.3 var(--f-display);margin:22px 0 4px;color:var(--orange)}
+h3:first-child{margin-top:0}
+.lead{margin:0 0 6px;color:var(--mute);font-size:14px}
+/* lý thuyết */
+.th p{margin:6px 0}
+.th .box{background:var(--chip);border-radius:12px;padding:10px 14px;margin:8px 0}
+.th .f{font-weight:700;color:var(--brand)}
+.tw{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+.tb th,.tb td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb th{font-size:12px;color:var(--mute);font-weight:600;background:var(--chip)}
+.tb td b{color:var(--orange)}
+.note{border-left:4px solid var(--orange);background:var(--hi);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px;margin:8px 0}
+/* bài tập */
+.q{border-top:1px dashed var(--line);padding:12px 0 4px}
+.qn{display:inline-grid;place-items:center;min-width:30px;height:24px;border-radius:7px;background:var(--hi);font-weight:700;font-size:12px;margin-right:6px;padding:0 4px}
+.qs{margin:0}
+.blank{font:inherit;width:9.5em;max-width:100%;padding:1px 8px;border:0;border-bottom:2px solid var(--hi-line);background:var(--chip);color:var(--ink);border-radius:6px 6px 0 0}
+.blank:focus{outline:2px solid var(--brand);outline-offset:1px}
+.blank.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.blank.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.bank{display:flex;flex-wrap:wrap;gap:6px;border:1.5px dashed var(--hi-line);border-radius:12px;padding:10px;margin:4px 0 6px}
+.pass{background:var(--chip);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:10px 14px;margin:6px 0 8px;font-size:15px;line-height:1.75}
+.pass p{margin:0 0 8px}.pass p:last-child{margin:0}
+.pass .gap{font-weight:700;color:var(--orange)}
+.opt u{text-decoration-thickness:2px;text-underline-offset:3px;color:var(--orange)}
+.bank span{background:var(--hi);border-radius:7px;padding:2px 9px;font-weight:600;font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){.opts.three{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.opt b{color:var(--orange);margin-right:4px}
+.opt.sel{border-color:var(--brand);background:var(--chip);font-weight:600}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.wbox{display:flex;align-items:flex-start;gap:6px;margin-top:8px}
+.wbox .arr{color:var(--orange);font-weight:700;padding-top:7px}
+.wbox .in{flex:1;min-width:0;border:1.5px solid var(--hi-line);border-radius:10px;background:var(--chip);padding:6px 10px}
+.wbox .st{font-weight:700;color:var(--orange)}
+.wbox textarea{display:block;width:100%;font:inherit;color:var(--ink);background:transparent;border:0;resize:none;padding:2px 0 0;min-height:1.6em;overflow:hidden}
+.wbox textarea:focus{outline:none}
+.wbox .in:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.wbox .in.ok{border-color:var(--ok);background:var(--ok-bg)}
+.wbox .in.bad{border-color:var(--bad);background:var(--bad-bg)}
+.ex{margin-top:8px;border-radius:10px;padding:8px 12px;font-size:14px;background:var(--ok-bg)}
+.ex.bad{background:var(--bad-bg)}
+.ex p{margin:2px 0}
+.ex .ans{font-weight:700}
+.ex .vi{color:var(--mute);font-style:italic}
+.btn{font:600 14px var(--f-body);background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.msg{font-size:13px;color:var(--mute)}
+.msg.warn{color:var(--bad);font-weight:600}
+.msg.ok{color:var(--ok);font-weight:600}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score .big{font:700 34px/1 var(--f-display);color:var(--brand)}
+.th h2{margin:0 0 4px}.th h3{margin:14px 0 4px;font-size:16px}.th p{margin:6px 0}.th .box{background:var(--chip);border-radius:12px;padding:10px 14px;margin:8px 0}.th .f{font-weight:700;color:var(--brand)}.tw{overflow-x:auto}.tb{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.tb th,.tb td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.tb th{font-size:12px;color:var(--mute);font-weight:600;background:var(--chip)}.tb td b,.th .box b{color:var(--orange)}.note{border-left:4px solid var(--orange);background:var(--hi);border-radius:0 10px 10px 0;padding:8px 12px;font-size:14px;margin:8px 0}
+.on summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.on img{display:block;width:100%;height:auto;margin-top:12px;border-radius:12px}
+</style><link rel="stylesheet" href="../kho-giao-dien.css?v=1">
+<style>
+/* Tiêu đề cố định của mọi link: câu slogan + test đầu vào */
+html body .banner a.hot,html body .banner a.hot:not(.back):not(.btn){float:right;margin:2px 0 0 12px;font:500 14px/1.3 var(--f-display);color:#fff;text-decoration:none;text-align:right}
+html body .banner a.hot:hover{text-decoration:underline}
+@media(max-width:560px){html body.play .brandrow .gwe{display:none}html body .banner a.hot,html body .banner a.hot:not(.back):not(.btn){float:none;display:block;margin:0 0 2px;font-size:12px}}
+html body .banner .hotbox{float:right;text-align:right;margin:0 0 0 12px}
+html body .banner .hotbox .slg{display:block;font:italic 600 14px/1.3 var(--f-display);color:#fff}
+html body .banner .hotbox a.hot,html body .banner .hotbox a.hot:not(.back):not(.btn){float:none;display:block;margin:1px 0 0;font-size:11.5px;opacity:.88}
+html body.play .banner .hotbox .slg{font-size:12.5px}
+@media(max-width:560px){html body.play .banner h1{font-size:12.5px;line-height:1.25}html body .banner .hotbox{float:none;text-align:left;margin:0 0 3px}html body .banner .hotbox .slg{font-size:12px}html body .banner .hotbox a.hot,html body .banner .hotbox a.hot:not(.back):not(.btn){font-size:11px;text-align:left}}
+</style>
+<style>
+.bai .de{margin:0 0 2px;font-weight:600}.bai .dv{margin:0 0 10px;color:var(--mute);font-size:14px}
+.bai .van{background:var(--chip);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:0;font-size:17px;line-height:1.8}
+.bai .so{margin:6px 0 0;color:var(--mute);font-size:13px}
+.bai details{margin-top:12px}.bai summary{cursor:pointer;font-weight:600;color:var(--brand);padding:6px 0}
+.bai details p{margin:4px 0 0}.bai h3{margin:16px 0 4px}
+</style>
+</head>
+<body><div class="wrap">
+<header class="banner">
+  <div class="brandrow"><img src="../logo.png" alt="Logo Grow with English"><span class="gwe">Grow with English</span><span class="msm">Tiếng Anh Ms. Minh Thư</span></div><div class="hotbox"><span class="slg">Đồng hành cùng các con học tốt tiếng Anh hơn mỗi ngày</span><a class="hot" href="https://zalo.me/0966101957" target="_blank" rel="noopener">Test đầu vào &amp; học thử miễn phí · Liên hệ 0966.101.957</a></div>
+  <a class="back" href="../#khoi-8">← Kho bài tập · Khối 8</a>
+  <h1>Bài văn mẫu Unit 3, 4, 5</h1>
+  <p>Lớp 8 · 3 bài · mỗi bài 80–100 từ</p>
+</header>
+
+<section class="card bai" id="unit-3">
+<h2>Unit 3 – Teenagers</h2>
+<p class="de" lang="en">Write a paragraph (80–100 words) about the causes of teen stress.</p><p class="dv">Viết về những lý do gây nên áp lực và căng thẳng của trẻ vị thành niên.</p>
+<p class="van" lang="en">Teenagers today face a lot of stress for several reasons. Firstly, schoolwork puts great pressure on them. They have too much homework and many exams, so they often stay up late to study. Secondly, some parents expect too much of their children and compare them with other students. This makes them feel sad and less confident. Thirdly, teens may have problems with their friends. Some are even bullied at school or on social media. In short, schoolwork, parents' expectations and problems with friends are the main causes of teen stress.</p>
+<p class="so">90 từ</p>
+<details><summary>Xem bản dịch tiếng Việt</summary><p>Thanh thiếu niên ngày nay chịu nhiều căng thẳng vì một số lý do. Thứ nhất, việc học ở trường gây áp lực lớn cho các bạn. Các bạn có quá nhiều bài tập về nhà và nhiều bài kiểm tra, nên thường thức khuya để học. Thứ hai, một số cha mẹ kỳ vọng quá nhiều ở con và so sánh con với học sinh khác. Điều này làm các bạn buồn và kém tự tin hơn. Thứ ba, các bạn có thể gặp vấn đề với bạn bè. Một số bạn thậm chí bị bắt nạt ở trường hoặc trên mạng xã hội. Tóm lại, việc học, kỳ vọng của cha mẹ và rắc rối với bạn bè là những nguyên nhân chính gây căng thẳng ở tuổi vị thành niên.</p></details>
+<h3>Cụm từ nên nhớ</h3>
+<table class="tb"><tbody><tr><td lang="en"><b>put pressure on sb</b></td><td>gây áp lực cho ai</td></tr><tr><td lang="en"><b>stay up late</b></td><td>thức khuya</td></tr><tr><td lang="en"><b>expect too much of sb</b></td><td>kỳ vọng quá nhiều ở ai</td></tr><tr><td lang="en"><b>compare sb with sb</b></td><td>so sánh ai với ai</td></tr><tr><td lang="en"><b>be bullied</b></td><td>bị bắt nạt</td></tr><tr><td lang="en"><b>parents' expectations</b></td><td>kỳ vọng của cha mẹ</td></tr></tbody></table>
+</section>
+
+<section class="card bai" id="unit-4">
+<h2>Unit 4 – Ethnic Groups of Viet Nam</h2>
+<p class="de" lang="en">Write a paragraph (80–100 words) about the things you do to help your family.</p><p class="dv">Viết về những việc em làm để giúp đỡ gia đình.</p>
+<p class="van" lang="en">I always try to help my family with the housework. On weekdays, I set the table before dinner and wash the dishes after the meal. I also take out the rubbish every evening. At weekends, I have more free time, so I clean the house and water the plants. Sometimes I go to the market with my mother and help her cook lunch. When my parents are busy, I look after my little brother. These chores are not difficult, but they help my parents relax after work. I feel happy because I can share the work with my family.</p>
+<p class="so">99 từ</p>
+<details><summary>Xem bản dịch tiếng Việt</summary><p>Em luôn cố gắng giúp gia đình làm việc nhà. Vào các ngày trong tuần, em dọn bàn ăn trước bữa tối và rửa chén sau bữa ăn. Em cũng đi đổ rác mỗi buổi tối. Cuối tuần em có nhiều thời gian rảnh hơn, nên em lau dọn nhà cửa và tưới cây. Thỉnh thoảng em đi chợ với mẹ và giúp mẹ nấu bữa trưa. Khi ba mẹ bận, em trông em trai. Những việc nhà này không khó, nhưng chúng giúp ba mẹ em được nghỉ ngơi sau giờ làm. Em thấy vui vì có thể chia sẻ công việc với gia đình.</p></details>
+<h3>Cụm từ nên nhớ</h3>
+<table class="tb"><tbody><tr><td lang="en"><b>help sb with sth</b></td><td>giúp ai việc gì</td></tr><tr><td lang="en"><b>set the table</b></td><td>dọn bàn ăn (bày chén đũa)</td></tr><tr><td lang="en"><b>wash the dishes</b></td><td>rửa chén</td></tr><tr><td lang="en"><b>take out the rubbish</b></td><td>đổ rác</td></tr><tr><td lang="en"><b>water the plants</b></td><td>tưới cây</td></tr><tr><td lang="en"><b>look after sb</b></td><td>chăm sóc, trông ai</td></tr></tbody></table>
+</section>
+
+<section class="card bai" id="unit-5">
+<h2>Unit 5 – Our Customs and Traditions</h2>
+<p class="de" lang="en">Write a paragraph (80–100 words) about a festival you know.</p><p class="dv">Viết về một lễ hội mà em biết (Tết Trung thu).</p>
+<p class="van" lang="en">The Mid-Autumn Festival is my favourite festival in Viet Nam. It takes place on the 15th day of the 8th lunar month, when the moon is full and bright. Before the festival, people buy mooncakes and make colourful lanterns. In the evening, families gather to eat mooncakes, drink tea and admire the full moon. Children wear funny masks, carry lanterns around the neighbourhood and watch lion dances. The festival is also a chance for family members to spend time together. I love it because it brings us joy and sweet memories.</p>
+<p class="so">91 từ</p>
+<details><summary>Xem bản dịch tiếng Việt</summary><p>Tết Trung thu là lễ hội em yêu thích nhất ở Việt Nam. Lễ hội diễn ra vào ngày 15 tháng 8 âm lịch, khi trăng tròn và sáng. Trước lễ hội, mọi người mua bánh trung thu và làm những chiếc lồng đèn nhiều màu sắc. Vào buổi tối, các gia đình quây quần ăn bánh trung thu, uống trà và ngắm trăng tròn. Trẻ em đeo mặt nạ ngộ nghĩnh, rước đèn quanh xóm và xem múa lân. Lễ hội cũng là dịp để các thành viên trong gia đình dành thời gian bên nhau. Em yêu lễ hội này vì nó mang lại niềm vui và những kỷ niệm ngọt ngào.</p></details>
+<h3>Cụm từ nên nhớ</h3>
+<table class="tb"><tbody><tr><td lang="en"><b>take place</b></td><td>diễn ra</td></tr><tr><td lang="en"><b>lunar month</b></td><td>tháng âm lịch</td></tr><tr><td lang="en"><b>mooncake</b></td><td>bánh trung thu</td></tr><tr><td lang="en"><b>admire the full moon</b></td><td>ngắm trăng tròn</td></tr><tr><td lang="en"><b>carry lanterns</b></td><td>rước đèn</td></tr><tr><td lang="en"><b>lion dance</b></td><td>múa lân</td></tr></tbody></table>
+</section>
+</div>
+</body></html>
