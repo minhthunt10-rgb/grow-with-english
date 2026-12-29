@@ -66,22 +66,22 @@ for(const id of IDS){
     out.forEach(it => { if(it.v && it.t === 'write' && /[à-ỹđ]/i.test(it.q.split('(')[0])) delete it.v; }); // câu dịch Việt → Anh: không lặp lại câu tiếng Việt
     return {s:p.s, t:p.t, th:p.th, items:out};
   });
-  const tot = parts.reduce((n, p) => n + p.items.length, 0), dir = path.join(KIT, 'ngu-phap-lay-goc', id); fs.mkdirSync(dir, {recursive:true});
-  fs.writeFileSync(path.join(dir, 'data.js'), '/* Sinh tự động bằng cong-cu/gen-lay-goc.js */\nwindow.LG = ' + JSON.stringify({id, name:C.name, unit:C.unit, parts}, null, 1) + ';\n');
+  const tot = parts.reduce((n, p) => n + p.items.length, 0), dir = C.out ? path.join(KIT, C.out) : path.join(KIT, 'ngu-phap-lay-goc', id), nhan = C.nhan || 'Ngữ pháp lấy gốc', up = C.out ? '../' : '../../'; /* C.out = thư mục riêng ngoài ngu-phap-lay-goc (trang theo khối) */ fs.mkdirSync(dir, {recursive:true});
+  fs.writeFileSync(path.join(dir, 'data.js'), '/* Sinh tự động bằng cong-cu/gen-lay-goc.js */\nwindow.LG = ' + JSON.stringify({id, nhan:C.nhan, name:C.name, unit:C.unit, parts}, null, 1) + ';\n');
   let head = fs.readFileSync(path.join(KIT, 'tong-on-hk1-lop7/index.html'), 'utf8').split('<section class="card info">')[0];
-  head = head.replace(/<title>.*?<\/title>/, '<title>' + C.name + ' · Ngữ pháp lấy gốc</title>').replace(/"\.\.\//g, '"../../').replace(/<a class="back".*?<\/a>/, '<a class="back" href="../../#lay-goc" data-gv hidden>← Kho bài tập · Ngữ pháp lấy gốc</a>')
-    .replace(/<h1>.*?<\/h1>/, '<h1>' + C.name + '</h1>').replace(/(<h1>.*?<\/h1>\s*)<p>.*?<\/p>/, '$1<p>Ngữ pháp lấy gốc · ' + C.sub + ' · ' + parts.length + ' phần, ' + tot + ' câu.</p>')
+  head = head.replace(/<title>.*?<\/title>/, '<title>' + C.name + ' · ' + nhan + '</title>').replace(/"\.\.\//g, '"' + up).replace(/<a class="back".*?<\/a>/, '<a class="back" href="' + up + '#' + (C.menu || 'lay-goc') + '" data-gv hidden>← Kho bài tập · ' + nhan + '</a>')
+    .replace(/<h1>.*?<\/h1>/, '<h1>' + C.name + '</h1>').replace(/(<h1>.*?<\/h1>\s*)<p>.*?<\/p>/, '$1<p>' + (C.dong || nhan + ' · ' + C.sub) + ' · ' + parts.length + ' phần, ' + tot + ' câu.</p>')
     .replace('</head>', '<style>details.thd{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}details.thd>summary{cursor:pointer}.thd table p{margin:0}.th .tb td b,.th p b{color:var(--orange)}</style>\n</head>');
   fs.writeFileSync(path.join(dir, 'index.html'), head + `<section class="card info">
   <label>Họ và tên học sinh *<input id="sName" autocomplete="name" placeholder="VD: Nguyễn Minh Anh"></label>
-  <label>Lớp *<input id="sClass" placeholder="VD: 6A1"></label>
+  <label>Lớp *<input id="sClass" placeholder="VD: ${C.lop || '6A1'}"></label>
   <p class="rule" id="rule"></p>
 </section>
 <section class="card" id="main"></section>
 </div>
-<script src="../../config.js"></script>
+<script src="${up}config.js"></script>
 <script src="data.js?v=2"></script>
-<script src="../app.js?v=2"></script>
+<script src="${C.out ? '../ngu-phap-lay-goc/' : '../'}app.js?v=3"></script>
 </body></html>
 `);
   console.log(id, tot, 'câu:', parts.map(p => p.s + ' ' + p.items.length).join(' · '));

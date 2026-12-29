@@ -18,7 +18,7 @@ function loadWho(){ try{ var o = JSON.parse(localStorage.getItem('gwe-who') || '
 function clean(s){ return String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"“”()\-–—]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function norm(s){
   s = clean(s).replace(/\byes (\w+)'(m|s|re)$/, 'yes $1 viettat');
-  s = s.replace(/\bamn't\b/g, 'amnt').replace(/\bcan't\b/g, 'cannot').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'s\b/g, ' is');
+  s = s.replace(/\bamn't\b/g, 'amnt').replace(/\bcan't\b|\bcan not\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'s\b/g, ' is');
   return s.replace(/\bcolor\b/g, 'colour').replace(/\bvietnam\b/g, 'viet nam').replace(/\s+/g, ' ').trim();
 }
 function syn(s){
@@ -89,7 +89,7 @@ function send(pi){
   var secs = [], sm = summary(), pct = Math.round(sm.got / sm.max * 100);
   P.forEach(function(p, k){ if(S.first[k] !== undefined) secs.push({id:'p' + k, title:LT[k] + '. ' + p.s, score:S.first[k], max:p.items.length}); });
   var payload = {name:$('sName').value.trim(), cls:$('sClass').value.trim(), unit:D.unit, latest:'p' + pi, sections:secs, total:sm.got, max:sm.max, pct:pct, skills:[{k:'np', got:sm.got, max:sm.max}],
-    comment:'Ngữ pháp lấy gốc – ' + D.name + ': đã nộp ' + sm.cnt + '/' + P.length + ' phần, ' + pct + '%: ' + (pct >= 80 ? 'làm tốt.' : pct >= 50 ? 'cần xem lại giải thích các câu sai.' : 'cần học lại lý thuyết rồi làm lại.')};
+    comment:(D.nhan || 'Ngữ pháp lấy gốc') + ' – ' + D.name + ': đã nộp ' + sm.cnt + '/' + P.length + ' phần, ' + pct + '%: ' + (pct >= 80 ? 'làm tốt.' : pct >= 50 ? 'cần xem lại giải thích các câu sai.' : 'cần học lại lý thuyết rồi làm lại.')};
   fetch(SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
     .then(function(){ S.sent[pi] = true; save(); if(S.tab === pi && !S.rev[pi] && $('sendMsg')){ $('sendMsg').className = 'msg ok'; $('sendMsg').textContent = KHEN; } })
     .catch(function(){ var m = $('sendMsg'); if(m && S.tab === pi){ m.className = 'msg warn'; m.innerHTML = 'Chưa gửi được (mất mạng?). <button class="btn ghost" data-act="resend">Gửi lại</button>'; } });
