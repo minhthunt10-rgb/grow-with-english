@@ -18,16 +18,17 @@ function loadWho(){ try{ var o = JSON.parse(localStorage.getItem('gwe-who') || '
 function clean(s){ return String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:"“”()\-–—]/g, ' ').replace(/\s+/g, ' ').trim(); }
 function norm(s){
   s = clean(s).replace(/\byes (\w+)'(m|s|re)$/, 'yes $1 viettat');
-  s = s.replace(/\bamn't\b/g, 'amnt').replace(/\bcan't\b|\bcan not\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'s\b/g, ' is');
-  return s.replace(/\bcolor\b/g, 'colour').replace(/\bvietnam\b/g, 'viet nam').replace(/\s+/g, ' ').trim();
+  s = s.replace(/\bamn't\b/g, 'amnt').replace(/\bcan't\b|\bcan not\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'m\b/g, ' am').replace(/'s\b/g, ' is');
+  return s.replace(/\bcolor\b/g, 'colour').replace(/\bvietnam\b/g, 'viet nam').replace(/\bhanoi\b/g, 'ha noi').replace(/\bdanang\b/g, 'da nang').replace(/\s+/g, ' ').trim();
 }
 function syn(s){
-  return norm(s).replace(/\bstudent\b/g, 'pupil').replace(/\b(mother|mom|mummy)\b/g, 'mum').replace(/\b(father|daddy)\b/g, 'dad').replace(/\bgrandfather\b/g, 'grandpa')
+  return norm(s).replace(/\bnot so (\w+) as\b/g, 'not as $1 as').replace(/\bfurther\b/g, 'farther').replace(/\bfurthest\b/g, 'farthest').replace(/\borganiz/g, 'organis').replace(/\bstudent\b/g, 'pupil').replace(/\b(mother|mom|mummy)\b/g, 'mum').replace(/\b(father|daddy)\b/g, 'dad').replace(/\bgrandfather\b/g, 'grandpa')
     .replace(/\bgrandmother\b/g, 'grandma').replace(/\b(little|small) sister\b/g, 'younger sister').replace(/\bgrade\b/g, 'class').replace(/\bschoolbag\b/g, 'school bag')
     .replace(/\bsoccer\b/g, 'football').replace(/\bo'clock\b/g, '').replace(/\s+/g, ' ').trim();
 }
 function rightAns(it, a){
   if(it.t === 'mcq') return a === it.k;
+  if(it.re) return new RegExp(it.re).test(norm(a)); /* câu mở: chấm theo cấu trúc */
   var f = it.x ? clean : it.t === 'write' ? syn : norm, v = f(a);
   return !!v && it.a.some(function(r){ return f(r) === v; });
 }
@@ -69,7 +70,7 @@ function render(){
       }).join('') + '</div>';
     } else h += no + fmt(it.q) + '</p><div class="wbox"><span class="arr">→</span><div class="in' + st + '"><textarea rows="1"' + at + '>' + esc(a || '') + '</textarea></div></div>';
     if(done){
-      h += '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (ok ? '✓ Đúng: ' : '✗ Đáp án: ') + esc(it.t === 'mcq' ? L[it.k] + '. ' + it.o[it.k] : it.a[0]) + '</p>'
+      h += '<div class="ex' + (ok ? '' : ' bad') + '"><p class="ans">' + (it.re ? (ok ? '✓ Đúng cấu trúc. Câu mẫu: ' : '✗ Chưa đúng cấu trúc. Câu mẫu: ') : ok ? '✓ Đúng: ' : '✗ Đáp án: ') + esc(it.t === 'mcq' ? L[it.k] + '. ' + it.o[it.k] : it.a[0]) + '</p>'
         + (!ok && thieuDau(it, a) ? '<p>✏️ Em viết thiếu dấu phẩy trên (\').</p>' : '')
         + (it.t !== 'mcq' && it.a.length > 1 ? '<p class="msg">Cũng đúng: ' + it.a.slice(1).map(esc).join(' · ') + '</p>' : '')
         + (it.e ? '<p><b>Giải thích:</b> ' + esc(it.e) + '</p>' : '') + (it.v ? '<p class="vi">Dịch: ' + esc(it.v) + '</p>' : '') + '</div>';

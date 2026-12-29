@@ -81,7 +81,7 @@ for(const id of IDS){
 </div>
 <script src="${up}config.js"></script>
 <script src="data.js?v=2"></script>
-<script src="${C.out ? '../ngu-phap-lay-goc/' : '../'}app.js?v=3"></script>
+<script src="${C.out ? '../ngu-phap-lay-goc/' : '../'}app.js?v=4"></script>
 </body></html>
 `);
   console.log(id, tot, 'câu:', parts.map(p => p.s + ' ' + p.items.length).join(' · '));
