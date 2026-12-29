@@ -2,7 +2,7 @@ const R = (a, b) => Array.from({length:b - a + 1}, (_, i) => a + i);
 const LOAI = ['Tên, nghề nghiệp', 'Tính chất, cảm xúc', 'Tuổi', 'Nơi chốn (ở đâu)', 'Quê quán, quốc tịch', 'Thời tiết, giờ'];
 module.exports = {src:'laygoc-cd01.src.html', name:'Động từ To be (am / is / are)', unit:'Lay goc - Dong tu To be', sub:'khẳng định, phủ định, câu hỏi, từ hỏi, lỗi hay sai',
 parts:(d, pick) => [
-{s:'am / is / are', t:'Chủ ngữ và am / is / are', th:d.TH.A, items:pick(d.T[0], R(1, 20)), nhom:{1:'Câu 1–10: Điền am / is / are.', 11:'Câu 11–20: Viết phần gạch chân ở dạng viết tắt.'}, giai:`
+{s:'am / is / are', lay:[1,2,3,4,5,7,8,10,11,12,13,18], t:'Chủ ngữ và am / is / are', th:d.TH.A, items:pick(d.T[0], R(1, 20)), nhom:{1:'Câu 1–10: Điền am / is / are.', 11:'Câu 11–20: Viết phần gạch chân ở dạng viết tắt.'}, giai:`
 i | Tôi là Nam.
 1:She | Cô ấy là cô giáo của tôi.
 n:They | Họ là bạn của tôi.
@@ -23,7 +23,7 @@ n:The apples | Những quả táo màu đỏ.
 | Lan chín tuổi.
 | Tôi đến từ Việt Nam.
 | Cô ấy ở trong bếp.`},
-{s:'Phủ định', t:'Câu phủ định', th:d.TH.B, items:pick(d.T[1], R(1, 20)), nhom:{1:'Câu 1–10: Viết lại thành câu phủ định.', 11:'Câu 11–20: Điền am not / isn\'t / aren\'t.'}, giai:`
+{s:'Phủ định', lay:[1,2,3,6,8,9,12,14,15,20], t:'Câu phủ định', th:d.TH.B, items:pick(d.T[1], R(1, 20)), nhom:{1:'Câu 1–10: Viết lại thành câu phủ định.', 11:'Câu 11–20: Điền am not / isn\'t / aren\'t.'}, giai:`
 thêm not sau am. Không có dạng “amn't”, viết I'm not. | Tôi không mệt.
 1:She | Cô ấy không phải là ca sĩ.
 n:They | Họ không ở sở thú.
@@ -44,7 +44,7 @@ n:We | Chúng tôi không buồn.
 n:The windows | Các cửa sổ không mở.
 i | Tôi không phải là giáo viên. Tôi là học sinh. | 'm not
 1:The cake | Cái bánh không ngọt.`},
-{s:'Yes / No', t:'Câu hỏi Yes / No và câu trả lời ngắn', th:d.TH.C, items:pick(d.T[2], R(1, 20)), nhom:{1:'Câu 1–10: Đổi thành câu hỏi Yes / No.', 11:'Câu 11–20: Trả lời ngắn theo gợi ý (có / không).'}, giai:`
+{s:'Yes / No', lay:[1,2,5,6,7,11,12,15,16,18], t:'Câu hỏi Yes / No và câu trả lời ngắn', th:d.TH.C, items:pick(d.T[2], R(1, 20)), nhom:{1:'Câu 1–10: Đổi thành câu hỏi Yes / No.', 11:'Câu 11–20: Trả lời ngắn theo gợi ý (có / không).'}, giai:`
 đưa is lên đầu câu, trước she. | Cô ấy là vũ công phải không?
 đưa are lên đầu câu, trước they. | Họ là bạn của bạn phải không?
 đưa is lên đầu câu, trước it. | Đó là con mèo phải không?
@@ -65,7 +65,7 @@ the box = it; “không” → isn't. | – Cái hộp có nặng không? – Kh
 Lan and Hoa = they. Câu trả lời Yes không viết tắt. | – Lan và Hoa là bạn à? – Đúng vậy.
 hỏi Am I …? → trả lời bằng you. | – Tôi đúng không? – Đúng.
 your brother = he; “không” → isn't. | – Anh trai bạn có cao không? – Không.`},
-{s:'Từ hỏi Wh-', t:'Câu hỏi có từ hỏi với to be', th:d.TH.D, items:pick(d.T[3], R(1, 20)), nhom:{1:'Câu 1–10: Điền từ hỏi What, Where, Who, How old, How, What colour.', 11:'Câu 11–20: Điền am / is / are.'}, giai:`
+{s:'Từ hỏi Wh-', lay:[1,2,3,4,5,6,12,14,15,16], t:'Câu hỏi có từ hỏi với to be', th:d.TH.D, items:pick(d.T[3], R(1, 20)), nhom:{1:'Câu 1–10: Điền từ hỏi What, Where, Who, How old, How, What colour.', 11:'Câu 11–20: Điền am / is / are.'}, giai:`
 trả lời tên → hỏi What (gì). | – Tên bạn là gì? – Tên mình là Ben.
 trả lời tuổi (six) → hỏi How old. | – Em gái bạn bao nhiêu tuổi? – Em ấy sáu tuổi.
 trả lời nơi chốn (under the bed) → hỏi Where. | – Con mèo ở đâu? – Nó ở dưới gầm giường.
@@ -86,7 +86,7 @@ n:your shoes | Giày của bạn màu gì?
 1:your English teacher | Giáo viên tiếng Anh của bạn là ai?
 i | Tôi đang ở đâu?
 n:their names | Tên của họ là gì?`},
-{s:'Cách dùng', t:'Cách dùng to be', th:d.TH.E, items:pick(d.T[4], R(1, 20)).map(x => x.n < 11 ? x : {t:'mcq', q:x.q.replace(' → ___', ''), o:LOAI, k:+x.a[0] - 1}), nhom:{1:'Câu 1–10: Điền am / is / are.', 11:'Câu 11–20: To be trong câu dùng để nói về gì?'}, giai:`
+{s:'Cách dùng', lay:[1,3,6,9,11,12,13,14,15,16], t:'Cách dùng to be', th:d.TH.E, items:pick(d.T[4], R(1, 20)).map(x => x.n < 11 ? x : {t:'mcq', q:x.q.replace(' → ___', ''), o:LOAI, k:+x.a[0] - 1}), nhom:{1:'Câu 1–10: Điền am / is / are.', 11:'Câu 11–20: To be trong câu dùng để nói về gì?'}, giai:`
 nói về thời tiết dùng It → is. | Hôm nay trời mưa.
 1:My uncle | Chú tôi là cảnh sát.
 nói tuổi dùng to be: I → am (không dùng have). | Tôi tám tuổi.
@@ -107,7 +107,7 @@ doctors (bác sĩ) là nghề nghiệp. | Họ là bác sĩ.
 cold (lạnh) là tính từ chỉ tính chất của sữa. | Sữa lạnh.
 near the river (gần dòng sông) là nơi chốn. | Trường chúng tôi ở gần dòng sông.
 half past nine (chín giờ rưỡi) là giờ. | Bây giờ là chín giờ rưỡi.`},
-{s:'Be hay V', t:'Phân biệt to be và động từ thường', th:d.TH.F, items:pick(d.T[5], R(1, 20)), nhom:{1:'Câu 1–10: Chọn từ đúng trong ngoặc và viết vào chỗ trống.', 11:'Câu 11–20: Câu thừa hoặc thiếu to be. Viết lại câu đúng.'}, giai:`
+{s:'Be hay V', lay:[1,2,3,4,8,11,12,13,14,16], t:'Phân biệt to be và động từ thường', th:d.TH.F, items:pick(d.T[5], R(1, 20)), nhom:{1:'Câu 1–10: Chọn từ đúng trong ngoặc và viết vào chỗ trống.', 11:'Câu 11–20: Câu thừa hoặc thiếu to be. Viết lại câu đúng.'}, giai:`
 nói về sở thích → động từ thường likes. | Anh trai tôi thích bóng đá.
 tall (cao) là tính từ → cần to be. | Anh trai tôi cao.
 “có” một con chó → động từ thường have. | Tôi có một con chó.
@@ -128,7 +128,7 @@ big là tính từ, thiếu to be → thêm is. | Căn phòng to.
 love là động từ thường → bỏ am. | Tôi yêu bố.
 nói tuổi cần to be → thêm is. | Tom mười tuổi.
 nói thời tiết: It is + tính từ. | Hôm nay trời lạnh.`},
-{s:'Sửa lỗi sai', t:'Lỗi hay sai', th:d.TH.G, items:pick(d.T[6], R(1, 20)), nhom:{1:'Mỗi câu có một lỗi sai. Viết lại cả câu cho đúng (câu hỏi – đáp thì chỉ cần viết câu trả lời).'}, giai:`
+{s:'Sửa lỗi sai', lay:[1,2,5,6,7,8,9,10,18,20], t:'Lỗi hay sai', th:d.TH.G, items:pick(d.T[6], R(1, 20)), nhom:{1:'Mỗi câu có một lỗi sai. Viết lại cả câu cho đúng (câu hỏi – đáp thì chỉ cần viết câu trả lời).'}, giai:`
 I đi với am. | Tôi là học sinh.
 My dogs là số nhiều. | Những con chó của tôi nhỏ. | My dog is small.
 She là số ít. | Cô ấy là cô của tôi.
@@ -149,7 +149,7 @@ Câu hỏi: to be đứng trước chủ ngữ. | Bạn bao nhiêu tuổi?
 My books là số nhiều. | Sách của tôi không ở trên bàn học. | My book isn't on the desk.
 Câu trả lời thiếu to be. | – Đó là con chim à? – Không phải.
 Tom and his sister là hai người. | Tom và em gái đến từ nước Úc.`},
-{s:'Tổng hợp', t:'Luyện tập tổng hợp', items:[...pick(d.T[7], R(1, 10)), ...pick(d.T[8], R(1, 10)).map(x => x.n === 6 ? {t:'fill', q:'___ your teacher kind? – Yes, she is.', a:['Is']} : x), ...pick(d.T[10], R(1, 10)), ...pick(d.T[12], R(1, 10))],
+{s:'Viết câu', lay:[21,23,24,29,30,33,34,36,37,38], t:'Viết câu', items:[...pick(d.T[7], R(1, 10)), ...pick(d.T[8], R(1, 10)).map(x => x.n === 6 ? {t:'fill', q:'___ your teacher kind? – Yes, she is.', a:['Is']} : x), ...pick(d.T[10], R(1, 10)), ...pick(d.T[12], R(1, 10))],
  nhom:{1:'Câu 1–10: Chọn đáp án đúng.', 11:'Câu 11–20: Điền am / is / are. Câu có (not) thì viết dạng phủ định.', 21:'Câu 21–25: Sắp xếp từ thành câu.', 26:'Câu 26–30: Viết lại câu theo yêu cầu.', 31:'Câu 31–40: Dịch sang tiếng Anh.'}, giai:`
 1:My name
 n:We
@@ -191,7 +191,7 @@ Where + is + your school bag? | Cặp sách của bạn ở đâu? | Where is yo
 nói thời tiết: It is + tính từ. | Hôm nay trời nắng. | Today it is sunny. ; It is a sunny day today.
 be from = đến từ; We → are. | Chúng tôi đến từ Việt Nam. | We come from Viet Nam.
 1:My English teacher | Cô giáo tiếng Anh của tôi rất tốt bụng.`},
-{s:'Kiểm tra', t:'Kiểm tra cuối chuyên đề', items:[...pick(d.TEST, R(1, 28)), ...pick(d.T[16], R(29, 36)), ...pick(d.T[17], [39, 37, 38, 40, 41, 42]), ...pick(d.T[19], R(47, 50))],
+{s:'Kiểm tra', lay:[1,2,3,4,10,12,19,20,23,24,25,26,27,28,37,41,44,46], t:'Kiểm tra cuối chuyên đề', items:[...pick(d.TEST, R(1, 28)), ...pick(d.T[16], R(29, 36)), ...pick(d.T[17], [39, 37, 38, 40, 41, 42]), ...pick(d.T[19], R(47, 50))],
  nhom:{1:'Câu 1–18: Chọn đáp án đúng.', 19:'Câu 19–22: Chọn từ gạch chân bị sai, cần sửa.', 23:'Câu 23–28: Đọc đoạn văn và chọn đáp án đúng cho mỗi chỗ trống.', 29:'Câu 29–36: Điền dạng đúng của to be trong ngoặc.', 37:'Câu 37–42: Sắp xếp / viết lại câu theo yêu cầu.', 43:'Câu 43–46: Dịch sang tiếng Anh.'},
  doan:{23:'Hello! My name (23) ___ Sophie. I (24) ___ from London. I (25) ___ ten years old. My father is a pilot (phi công) and my mother (26) ___ a nurse. My brother Jack is six. He (27) ___ tall, but he is very funny. We have a dog. His name is Max. Max (28) ___ big and brown.'}, giai:`
 i | Xin chào! Tớ là Mai.

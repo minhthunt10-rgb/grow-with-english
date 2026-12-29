@@ -1,7 +1,7 @@
 /* Ngữ pháp lấy gốc: mỗi chủ điểm 1 trang (thư mục con), dữ liệu window.LG trong data.js.
    Mỗi tab = 1 phần, có lý thuyết thu gọn, nộp riêng từng phần (lần nộp đầu gửi cô). */
 var SHEET_URL = window.GWE_SHEET_URL || '';
-var D = window.LG, P = D.parts, L = 'ABCDEF', LT = 'ABCDEFGHIJKLMN', KEY = 'gwe-lay-goc-' + D.id;
+var D = window.LG, P = D.parts, L = 'ABCDEF', LT = 'ABCDEFGHIJKLMN', KEY = 'gwe-lay-goc-v2-' + D.id;
 var S = {a:{}, tab:0, dn:{}, first:{}, sent:{}, rev:{}};
 var TOTAL = P.reduce(function(n, p){ return n + p.items.length; }, 0);
 var KHEN = '🎉 Giỏi lắm, em đã hoàn thành phần này! Nhớ chụp ảnh màn hình kết quả gửi Ms. Minh Thư qua Zalo nhé.';

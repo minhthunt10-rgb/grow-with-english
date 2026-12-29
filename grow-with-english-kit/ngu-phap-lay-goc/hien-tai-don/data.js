@@ -17,7 +17,7 @@ window.LG = {
      ],
      "e": "Trước y là nguyên âm a → chỉ thêm -s.",
      "v": "chơi",
-     "h": "Câu 1–10: Viết dạng của động từ khi đi với he / she / it."
+     "h": "Câu 1–6: Viết dạng của động từ khi đi với he / she / it."
     },
     {
      "t": "fill",
@@ -57,24 +57,6 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "read → ___",
-     "a": [
-      "reads"
-     ],
-     "e": "Thường thêm -s.",
-     "v": "đọc"
-    },
-    {
-     "t": "fill",
-     "q": "wash → ___",
-     "a": [
-      "washes"
-     ],
-     "e": "Tận cùng -sh → thêm -es.",
-     "v": "rửa, giặt"
-    },
-    {
-     "t": "fill",
      "q": "fly → ___",
      "a": [
       "flies"
@@ -84,31 +66,13 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "do → ___",
-     "a": [
-      "does"
-     ],
-     "e": "Tận cùng -o → thêm -es.",
-     "v": "làm"
-    },
-    {
-     "t": "fill",
-     "q": "swim → ___",
-     "a": [
-      "swims"
-     ],
-     "e": "Thường thêm -s (không gấp đôi m).",
-     "v": "bơi"
-    },
-    {
-     "t": "fill",
      "q": "My dad (drink) ___ coffee every morning.",
      "a": [
       "drinks"
      ],
      "e": "My dad = he → thêm -s.",
      "v": "Bố tôi uống cà phê mỗi sáng.",
-     "h": "Câu 11–20: Chia động từ trong ngoặc."
+     "h": "Câu 7–14: Chia động từ trong ngoặc."
     },
     {
      "t": "fill",
@@ -139,30 +103,12 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "The cat (sleep) ___ a lot.",
-     "a": [
-      "sleeps"
-     ],
-     "e": "The cat = it → thêm -s.",
-     "v": "Con mèo ngủ rất nhiều."
-    },
-    {
-     "t": "fill",
      "q": "My brother (study) ___ at night.",
      "a": [
       "studies"
      ],
      "e": "My brother = he; study → bỏ y, thêm -ies.",
      "v": "Anh trai tôi học bài vào buổi tối."
-    },
-    {
-     "t": "fill",
-     "q": "I (like) ___ ice cream.",
-     "a": [
-      "like"
-     ],
-     "e": "I → giữ nguyên động từ.",
-     "v": "Tôi thích kem."
     },
     {
      "t": "fill",
@@ -206,7 +152,7 @@ window.LG = {
      ],
      "e": "I → don't + động từ nguyên mẫu.",
      "v": "Tôi không thích cá.",
-     "h": "Câu 1–10: Viết lại thành câu phủ định."
+     "h": "Câu 1–7: Viết lại thành câu phủ định."
     },
     {
      "t": "write",
@@ -237,39 +183,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "We have English today.",
-     "a": [
-      "We don't have English today."
-     ],
-     "e": "We → don't + động từ nguyên mẫu.",
-     "v": "Hôm nay chúng tôi không có môn tiếng Anh."
-    },
-    {
-     "t": "write",
      "q": "My mum works on Sunday.",
      "a": [
       "My mum doesn't work on Sunday."
      ],
      "e": "My mum = she → doesn't; works trở về work.",
      "v": "Mẹ tôi không làm việc vào Chủ nhật."
-    },
-    {
-     "t": "write",
-     "q": "The dog eats rice.",
-     "a": [
-      "The dog doesn't eat rice."
-     ],
-     "e": "The dog = it → doesn't; eats trở về eat.",
-     "v": "Con chó không ăn cơm."
-    },
-    {
-     "t": "write",
-     "q": "I drink milk.",
-     "a": [
-      "I don't drink milk."
-     ],
-     "e": "I → don't + động từ nguyên mẫu.",
-     "v": "Tôi không uống sữa."
     },
     {
      "t": "write",
@@ -297,7 +216,7 @@ window.LG = {
      ],
      "e": "You → Do đứng đầu câu.",
      "v": "Bạn có chơi cờ không?",
-     "h": "Câu 11–20: Đổi thành câu hỏi Yes / No."
+     "h": "Câu 8–14: Đổi thành câu hỏi Yes / No."
     },
     {
      "t": "write",
@@ -338,30 +257,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "You walk to school.",
-     "a": [
-      "Do you walk to school?"
-     ],
-     "e": "You → Do đứng đầu câu.",
-     "v": "Bạn có đi bộ đến trường không?"
-    },
-    {
-     "t": "write",
      "q": "She has a brother.",
      "a": [
       "Does she have a brother?"
      ],
      "e": "She → Does; has trở về have.",
      "v": "Cô ấy có anh trai không?"
-    },
-    {
-     "t": "write",
-     "q": "The shop opens at eight.",
-     "a": [
-      "Does the shop open at eight?"
-     ],
-     "e": "The shop = it → Does; opens trở về open.",
-     "v": "Cửa hàng có mở cửa lúc tám giờ không?"
     },
     {
      "t": "write",
@@ -372,15 +273,6 @@ window.LG = {
      ],
      "e": "Your friends = they → Do.",
      "v": "Các bạn của bạn có nói tiếng Anh không?"
-    },
-    {
-     "t": "write",
-     "q": "It rains a lot here.",
-     "a": [
-      "Does it rain a lot here?"
-     ],
-     "e": "It → Does; rains trở về rain.",
-     "v": "Ở đây có mưa nhiều không?"
     }
    ]
   },
@@ -397,7 +289,7 @@ window.LG = {
      ],
      "e": "You → do.",
      "v": "Bạn sống ở đâu?",
-     "h": "Câu 1–10: Điền do hoặc does."
+     "h": "Câu 1–7: Điền do hoặc does."
     },
     {
      "t": "fill",
@@ -428,15 +320,6 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "When ___ we have English?",
-     "a": [
-      "do"
-     ],
-     "e": "We → do.",
-     "v": "Khi nào chúng ta có môn tiếng Anh?"
-    },
-    {
-     "t": "fill",
      "q": "Where ___ your parents work?",
      "a": [
       "do"
@@ -446,30 +329,12 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "What ___ your sister like?",
-     "a": [
-      "does"
-     ],
-     "e": "Your sister = she → does.",
-     "v": "Em gái bạn thích gì?"
-    },
-    {
-     "t": "fill",
      "q": "Why ___ he like cats? (why: tại sao)",
      "a": [
       "does"
      ],
      "e": "He → does.",
      "v": "Tại sao cậu ấy thích mèo?"
-    },
-    {
-     "t": "fill",
-     "q": "How often ___ you play badminton? (how often: bao lâu một lần)",
-     "a": [
-      "do"
-     ],
-     "e": "You → do.",
-     "v": "Bạn chơi cầu lông bao lâu một lần?"
     },
     {
      "t": "fill",
@@ -488,7 +353,7 @@ window.LG = {
      ],
      "e": "Hỏi you → trả lời I; Yes → do.",
      "v": "– Bạn có thích sữa không? – Có.",
-     "h": "Câu 11–20: Trả lời ngắn theo gợi ý (có / không)."
+     "h": "Câu 8–14: Trả lời ngắn theo gợi ý (có / không)."
     },
     {
      "t": "write",
@@ -543,33 +408,6 @@ window.LG = {
      ],
      "e": "Lan and Mai = they; hỏi Do → do.",
      "v": "– Lan và Mai đi bộ đến trường à? – Đúng vậy."
-    },
-    {
-     "t": "write",
-     "q": "Does your brother study English? (có)",
-     "a": [
-      "Yes, he does."
-     ],
-     "e": "Your brother = he; hỏi Does → does.",
-     "v": "– Anh trai bạn có học tiếng Anh không? – Có."
-    },
-    {
-     "t": "write",
-     "q": "Do your friends speak English? (không)",
-     "a": [
-      "No, they don't."
-     ],
-     "e": "Your friends = they; No → don't.",
-     "v": "– Các bạn của bạn có nói tiếng Anh không? – Không."
-    },
-    {
-     "t": "write",
-     "q": "Does it rain a lot in summer? (có) (summer: mùa hè)",
-     "a": [
-      "Yes, it does."
-     ],
-     "e": "Hỏi Does it → Yes, it does.",
-     "v": "– Mùa hè có mưa nhiều không? – Có."
     }
    ]
   },
@@ -580,31 +418,13 @@ window.LG = {
    "items": [
     {
      "t": "fill",
-     "q": "I (play) ___ football every Sunday.",
-     "a": [
-      "play"
-     ],
-     "e": "Every Sunday → hiện tại đơn; I → giữ nguyên.",
-     "v": "Tôi chơi bóng đá mỗi Chủ nhật.",
-     "h": "Chia động từ trong ngoặc ở thì hiện tại đơn."
-    },
-    {
-     "t": "fill",
      "q": "They usually (go) ___ to bed at nine.",
      "a": [
       "go"
      ],
      "e": "Usually → hiện tại đơn; They → giữ nguyên.",
-     "v": "Họ thường đi ngủ lúc chín giờ."
-    },
-    {
-     "t": "fill",
-     "q": "My dad (drink) ___ tea every morning.",
-     "a": [
-      "drinks"
-     ],
-     "e": "Every morning → hiện tại đơn; My dad = he → thêm -s.",
-     "v": "Bố tôi uống trà mỗi sáng."
+     "v": "Họ thường đi ngủ lúc chín giờ.",
+     "h": "Chia động từ trong ngoặc ở thì hiện tại đơn."
     },
     {
      "t": "fill",
@@ -707,42 +527,6 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "She often (read) ___ books at night.",
-     "a": [
-      "reads"
-     ],
-     "e": "Often → hiện tại đơn; She → thêm -s.",
-     "v": "Cô ấy thường đọc sách vào buổi tối."
-    },
-    {
-     "t": "fill",
-     "q": "Every day, I (get) ___ up at six.",
-     "a": [
-      "get"
-     ],
-     "e": "Every day → hiện tại đơn; I → giữ nguyên.",
-     "v": "Mỗi ngày, tớ dậy lúc sáu giờ."
-    },
-    {
-     "t": "fill",
-     "q": "My mum (make) ___ breakfast for us.",
-     "a": [
-      "makes"
-     ],
-     "e": "My mum = she → thêm -s.",
-     "v": "Mẹ tớ làm bữa sáng cho cả nhà."
-    },
-    {
-     "t": "fill",
-     "q": "My dad (drive) ___ me to school every day.",
-     "a": [
-      "drives"
-     ],
-     "e": "My dad = he → thêm -s.",
-     "v": "Bố tớ lái xe chở tớ đến trường mỗi ngày."
-    },
-    {
-     "t": "fill",
      "q": "My little sister (not go) ___ to school. She is only three.",
      "a": [
       "doesn't go"
@@ -823,15 +607,6 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "Tom watchs TV at night.",
-     "a": [
-      "Tom watches TV at night."
-     ],
-     "e": "watchs → watches. watch tận cùng -ch → thêm -es.",
-     "v": "Tom xem ti vi vào buổi tối."
-    },
-    {
-     "t": "write",
      "q": "Are you like music?",
      "a": [
       "Do you like music?"
@@ -868,24 +643,6 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "She go to bed at ten every night.",
-     "a": [
-      "She goes to bed at ten every night."
-     ],
-     "e": "go → goes. She; go tận cùng -o → thêm -es.",
-     "v": "Cô ấy đi ngủ lúc mười giờ mỗi tối."
-    },
-    {
-     "t": "write",
-     "q": "Does Mai likes dogs?",
-     "a": [
-      "Does Mai like dogs?"
-     ],
-     "e": "likes → like. Sau Does dùng động từ nguyên mẫu.",
-     "v": "Mai có thích chó không?"
-    },
-    {
-     "t": "write",
      "q": "My dad don't drink coffee.",
      "a": [
       "My dad doesn't drink coffee."
@@ -895,57 +652,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "The bird flys in the sky.",
-     "a": [
-      "The bird flies in the sky."
-     ],
-     "e": "flys → flies. Phụ âm l + y → bỏ y, thêm -ies.",
-     "v": "Con chim bay trên bầu trời."
-    },
-    {
-     "t": "write",
-     "q": "Do she speak French?",
-     "a": [
-      "Does she speak French?"
-     ],
-     "e": "Do → Does. she → Does.",
-     "v": "Cô ấy có nói tiếng Pháp không?"
-    },
-    {
-     "t": "write",
-     "q": "The cat sleep a lot.",
-     "a": [
-      "The cat sleeps a lot."
-     ],
-     "e": "sleep → sleeps. The cat = it → thêm -s.",
-     "v": "Con mèo ngủ rất nhiều."
-    },
-    {
-     "t": "write",
-     "q": "They doesn't like fish.",
-     "a": [
-      "They don't like fish."
-     ],
-     "e": "doesn't → don't. They → don't.",
-     "v": "Họ không thích cá."
-    },
-    {
-     "t": "write",
      "q": "Where does you live?",
      "a": [
       "Where do you live?"
      ],
      "e": "does → do. you → do.",
      "v": "Bạn sống ở đâu?"
-    },
-    {
-     "t": "write",
-     "q": "Mai doesn't has a bike.",
-     "a": [
-      "Mai doesn't have a bike."
-     ],
-     "e": "has → have. Sau doesn't dùng động từ nguyên mẫu have.",
-     "v": "Mai không có xe đạp."
     }
    ]
   },
@@ -1000,7 +712,7 @@ window.LG = {
      ],
      "e": "She → doesn't; plays trở về play.",
      "v": "Cô ấy không chơi cầu lông.",
-     "h": "Câu 5–8: Viết lại câu theo yêu cầu."
+     "h": "Câu 5–6: Viết lại câu theo yêu cầu."
     },
     {
      "t": "write",
@@ -1013,31 +725,13 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "He likes cartoons. (phủ định)",
-     "a": [
-      "He doesn't like cartoons."
-     ],
-     "e": "He → doesn't; likes trở về like.",
-     "v": "Cậu ấy không thích phim hoạt hình."
-    },
-    {
-     "t": "write",
-     "q": "You play the piano. (câu hỏi)",
-     "a": [
-      "Do you play the piano?"
-     ],
-     "e": "You → Do đứng đầu câu.",
-     "v": "Bạn có chơi đàn piano không?"
-    },
-    {
-     "t": "write",
      "q": "Tôi đi học mỗi ngày. (go to school: đi học)",
      "a": [
       "I go to school every day.",
       "Every day I go to school."
      ],
      "e": "I → giữ nguyên động từ; mỗi ngày = every day.",
-     "h": "Câu 9–20: Dịch sang tiếng Anh."
+     "h": "Câu 7–12: Dịch sang tiếng Anh."
     },
     {
      "t": "write",
@@ -1057,37 +751,11 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "Bạn có thích bơi không? (swim: bơi)",
-     "a": [
-      "Do you like swimming?",
-      "Do you like to swim?"
-     ],
-     "e": "You → Do; sau like dùng V-ing hoặc to V."
-    },
-    {
-     "t": "write",
      "q": "Cô ấy sống ở đâu? (live: sống)",
      "a": [
       "Where does she live?"
      ],
      "e": "Từ hỏi + does + she + động từ nguyên mẫu?"
-    },
-    {
-     "t": "write",
-     "q": "Bố tôi đi làm lúc bảy giờ. (go to work: đi làm)",
-     "a": [
-      "My father goes to work at seven.",
-      "My father goes to work at 7."
-     ],
-     "e": "My father = he → goes."
-    },
-    {
-     "t": "write",
-     "q": "Lan không thích sữa. (milk: sữa)",
-     "a": [
-      "Lan doesn't like milk."
-     ],
-     "e": "Lan = she → doesn't + động từ nguyên mẫu."
     },
     {
      "t": "write",
@@ -1107,33 +775,6 @@ window.LG = {
       "She always arrives at school on time."
      ],
      "e": "Always đứng trước động từ; She → goes."
-    },
-    {
-     "t": "write",
-     "q": "Anh trai bạn làm nghề gì? (do: làm)",
-     "a": [
-      "What does your brother do?",
-      "What is your brother's job?"
-     ],
-     "e": "Your brother = he → does; hỏi nghề: What does … do?"
-    },
-    {
-     "t": "write",
-     "q": "Anh ấy chơi bóng đá mỗi chiều. (afternoon: buổi chiều)",
-     "a": [
-      "He plays football every afternoon.",
-      "Every afternoon he plays football."
-     ],
-     "e": "He → thêm -s; mỗi chiều = every afternoon."
-    },
-    {
-     "t": "write",
-     "q": "Bạn có thích vẽ không? (draw: vẽ)",
-     "a": [
-      "Do you like drawing?",
-      "Do you like to draw?"
-     ],
-     "e": "You → Do; sau like dùng V-ing hoặc to V."
     }
    ]
   },
@@ -1153,7 +794,7 @@ window.LG = {
      "k": 0,
      "e": "My dad = he → goes.",
      "v": "Bố tôi đi làm bằng ô tô.",
-     "h": "Câu 1–19: Chọn đáp án đúng."
+     "h": "Câu 1–10: Chọn đáp án đúng."
     },
     {
      "t": "mcq",
@@ -1170,19 +811,6 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "___ you speak English?",
-     "o": [
-      "Does",
-      "Do",
-      "Are",
-      "Is"
-     ],
-     "k": 1,
-     "e": "You → Do; speak là động từ thường nên không dùng Are.",
-     "v": "Bạn có nói tiếng Anh không?"
-    },
-    {
-     "t": "mcq",
      "q": "Tom ___ TV every evening.",
      "o": [
       "watches",
@@ -1193,19 +821,6 @@ window.LG = {
      "k": 0,
      "e": "Every evening → hiện tại đơn; watch tận cùng -ch → thêm -es.",
      "v": "Tom xem ti vi mỗi tối."
-    },
-    {
-     "t": "mcq",
-     "q": "We never ___ to bed late.",
-     "o": [
-      "goes",
-      "are going",
-      "go",
-      "going"
-     ],
-     "k": 2,
-     "e": "Never → hiện tại đơn; We → giữ nguyên go.",
-     "v": "Chúng tôi không bao giờ đi ngủ muộn."
     },
     {
      "t": "mcq",
@@ -1248,45 +863,6 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "He usually ___ his bike to school.",
-     "o": [
-      "ride",
-      "is riding",
-      "riding",
-      "rides"
-     ],
-     "k": 3,
-     "e": "Usually → hiện tại đơn; He → thêm -s.",
-     "v": "Cậu ấy thường đạp xe đến trường."
-    },
-    {
-     "t": "mcq",
-     "q": "My sister ___ English every day.",
-     "o": [
-      "study",
-      "studys",
-      "studies",
-      "studying"
-     ],
-     "k": 2,
-     "v": "Chị tôi học tiếng Anh mỗi ngày.",
-     "e": "Every day → hiện tại đơn; My sister = she; study → studies."
-    },
-    {
-     "t": "mcq",
-     "q": "He ___ like vegetables.",
-     "o": [
-      "don't",
-      "isn't",
-      "aren't",
-      "doesn't"
-     ],
-     "k": 3,
-     "v": "Anh ấy không thích rau.",
-     "e": "He → doesn't."
-    },
-    {
-     "t": "mcq",
      "q": "Lan ___ two brothers.",
      "o": [
       "have",
@@ -1300,32 +876,6 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "___ your brother play the guitar?",
-     "o": [
-      "Do",
-      "Does",
-      "Is",
-      "Are"
-     ],
-     "k": 1,
-     "v": "Anh trai bạn có chơi đàn ghi-ta không?",
-     "e": "Your brother = he → Does."
-    },
-    {
-     "t": "mcq",
-     "q": "We usually ___ to school by bus.",
-     "o": [
-      "go",
-      "goes",
-      "are going",
-      "going"
-     ],
-     "k": 0,
-     "v": "Chúng tôi thường đi học bằng xe buýt.",
-     "e": "Usually → hiện tại đơn; We → giữ nguyên go."
-    },
-    {
-     "t": "mcq",
      "q": "The sun ___ in the east.",
      "o": [
       "rise",
@@ -1336,32 +886,6 @@ window.LG = {
      "k": 1,
      "v": "Mặt trời mọc ở hướng đông.",
      "e": "Sự thật hiển nhiên → hiện tại đơn; The sun = it → thêm -s."
-    },
-    {
-     "t": "mcq",
-     "q": "My parents ___ in a hospital. (hospital: bệnh viện)",
-     "o": [
-      "works",
-      "work",
-      "working",
-      "is work"
-     ],
-     "k": 1,
-     "e": "My parents = they → giữ nguyên động từ.",
-     "v": "Bố mẹ tôi làm việc ở bệnh viện."
-    },
-    {
-     "t": "mcq",
-     "q": "What time ___ Nam go to bed?",
-     "o": [
-      "do",
-      "is",
-      "does",
-      "are"
-     ],
-     "k": 2,
-     "e": "Nam = he → does.",
-     "v": "Nam đi ngủ lúc mấy giờ?"
     },
     {
      "t": "mcq",
@@ -1401,7 +925,7 @@ window.LG = {
      "k": 1,
      "e": "Sửa don't → doesn't (She).",
      "v": "Cô ấy không thích sữa.",
-     "h": "Câu 20–22: Chọn từ gạch chân bị sai, cần sửa."
+     "h": "Câu 11–13: Chọn từ gạch chân bị sai, cần sửa."
     },
     {
      "t": "mcq",
@@ -1431,7 +955,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (23)",
+     "q": "Chỗ trống (14)",
      "o": [
       "lives",
       "live",
@@ -1441,12 +965,12 @@ window.LG = {
      "k": 1,
      "e": "I → giữ nguyên động từ.",
      "v": "Tớ sống ở một thị trấn nhỏ.",
-     "h": "Câu 23–26: Đọc đoạn văn và chọn đáp án đúng cho mỗi chỗ trống.",
-     "pass": "My name is Hoa. I (23) ___ in a small town. Every morning, I (24) ___ up at half past five. My mother (25) ___ breakfast and my father reads the news. On weekdays, I (26) ___ to school by bike."
+     "h": "Câu 14–17: Đọc đoạn văn và chọn đáp án đúng cho mỗi chỗ trống.",
+     "pass": "My name is Hoa. I (14) ___ in a small town. Every morning, I (15) ___ up at half past five. My mother (16) ___ breakfast and my father reads the news. On weekdays, I (17) ___ to school by bike."
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (24)",
+     "q": "Chỗ trống (15)",
      "o": [
       "get",
       "gets",
@@ -1459,7 +983,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (25)",
+     "q": "Chỗ trống (16)",
      "o": [
       "cook",
       "is cook",
@@ -1472,7 +996,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (26)",
+     "q": "Chỗ trống (17)",
      "o": [
       "goes",
       "go",
@@ -1485,22 +1009,13 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "My grandma (get) ___ up very early.",
-     "a": [
-      "gets"
-     ],
-     "e": "My grandma = she → thêm -s.",
-     "v": "Bà tôi dậy rất sớm.",
-     "h": "Câu 27–30: Chia động từ trong ngoặc ở thì hiện tại đơn."
-    },
-    {
-     "t": "fill",
      "q": "(your brother / play) ___ the guitar?",
      "a": [
       "Does your brother play"
      ],
      "e": "Your brother = he → Does + chủ ngữ + động từ nguyên mẫu.",
-     "v": "Anh trai bạn có chơi đàn ghi-ta không?"
+     "v": "Anh trai bạn có chơi đàn ghi-ta không?",
+     "h": "Câu 18–20: Chia động từ trong ngoặc ở thì hiện tại đơn."
     },
     {
      "t": "fill",

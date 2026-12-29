@@ -17,7 +17,7 @@ window.LG = {
      ],
      "e": "Chủ ngữ là I → am.",
      "v": "Tôi là Nam.",
-     "h": "Câu 1–10: Điền am / is / are."
+     "h": "Câu 1–8: Điền am / is / are."
     },
     {
      "t": "fill",
@@ -57,15 +57,6 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "It ___ a pen.",
-     "a": [
-      "is"
-     ],
-     "e": "“It” là số ít (một người / một vật) → is.",
-     "v": "Nó là một cây bút."
-    },
-    {
-     "t": "fill",
      "q": "You ___ tall. (tall: cao)",
      "a": [
       "are"
@@ -81,15 +72,6 @@ window.LG = {
      ],
      "e": "“Lan and Mai” là số nhiều → are.",
      "v": "Lan và Mai là chị em."
-    },
-    {
-     "t": "fill",
-     "q": "My father ___ a doctor. (doctor: bác sĩ)",
-     "a": [
-      "is"
-     ],
-     "e": "“My father” là số ít (một người / một vật) → is.",
-     "v": "Bố tôi là bác sĩ."
     },
     {
      "t": "fill",
@@ -109,7 +91,7 @@ window.LG = {
      ],
      "e": "“I am” viết tắt là “I'm”.",
      "v": "Tôi vui.",
-     "h": "Câu 11–20: Viết phần gạch chân ở dạng viết tắt."
+     "h": "Câu 9–12: Viết phần gạch chân ở dạng viết tắt."
     },
     {
      "t": "fill",
@@ -134,72 +116,12 @@ window.LG = {
     {
      "t": "fill",
      "x": 1,
-     "q": "[He is] my brother. → ___ my brother.",
-     "a": [
-      "He's"
-     ],
-     "e": "“He is” viết tắt là “He's”.",
-     "v": "Anh ấy là anh trai tôi."
-    },
-    {
-     "t": "fill",
-     "x": 1,
-     "q": "[We are] hungry. → ___ hungry. (hungry: đói)",
-     "a": [
-      "We're"
-     ],
-     "e": "“We are” viết tắt là “We're”.",
-     "v": "Chúng tôi đói."
-    },
-    {
-     "t": "fill",
-     "x": 1,
-     "q": "[It is] a big house. → ___ a big house.",
-     "a": [
-      "It's"
-     ],
-     "e": "“It is” viết tắt là “It's”.",
-     "v": "Đó là một ngôi nhà to."
-    },
-    {
-     "t": "fill",
-     "x": 1,
-     "q": "[You are] kind. → ___ kind. (kind: tốt bụng)",
-     "a": [
-      "You're"
-     ],
-     "e": "“You are” viết tắt là “You're”.",
-     "v": "Bạn tốt bụng."
-    },
-    {
-     "t": "fill",
-     "x": 1,
      "q": "[Lan is] nine. → ___ nine.",
      "a": [
       "Lan's"
      ],
      "e": "“Lan is” viết tắt là “Lan's”.",
      "v": "Lan chín tuổi."
-    },
-    {
-     "t": "fill",
-     "x": 1,
-     "q": "[I am] from Viet Nam. → ___ from Viet Nam.",
-     "a": [
-      "I'm"
-     ],
-     "e": "“I am” viết tắt là “I'm”.",
-     "v": "Tôi đến từ Việt Nam."
-    },
-    {
-     "t": "fill",
-     "x": 1,
-     "q": "[She is] in the kitchen. → ___ in the kitchen. (kitchen: nhà bếp)",
-     "a": [
-      "She's"
-     ],
-     "e": "“She is” viết tắt là “She's”.",
-     "v": "Cô ấy ở trong bếp."
     }
    ]
   },
@@ -216,7 +138,7 @@ window.LG = {
      ],
      "e": "Thêm not sau am. Không có dạng “amn't”, viết I'm not.",
      "v": "Tôi không mệt.",
-     "h": "Câu 1–10: Viết lại thành câu phủ định."
+     "h": "Câu 1–6: Viết lại thành câu phủ định."
     },
     {
      "t": "write",
@@ -238,39 +160,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "My bag is new. (new: mới)",
-     "a": [
-      "My bag isn't new."
-     ],
-     "e": "“My bag” là số ít (một người / một vật) → isn't.",
-     "v": "Cặp của tôi không mới."
-    },
-    {
-     "t": "write",
-     "q": "We are in Class 4B.",
-     "a": [
-      "We aren't in Class 4B."
-     ],
-     "e": "“We” là số nhiều → aren't.",
-     "v": "Chúng tôi không học lớp 4B."
-    },
-    {
-     "t": "write",
      "q": "It is hot today. (hot: nóng)",
      "a": [
       "It isn't hot today."
      ],
      "e": "“It” là số ít (một người / một vật) → isn't.",
      "v": "Hôm nay trời không nóng."
-    },
-    {
-     "t": "write",
-     "q": "Tom is ten.",
-     "a": [
-      "Tom isn't ten."
-     ],
-     "e": "“Tom” là số ít (một người / một vật) → isn't.",
-     "v": "Tom không phải mười tuổi."
     },
     {
      "t": "write",
@@ -291,25 +186,6 @@ window.LG = {
      "v": "Bạn không đến muộn."
     },
     {
-     "t": "write",
-     "q": "My grandma is old. (old: già)",
-     "a": [
-      "My grandma isn't old."
-     ],
-     "e": "“My grandma” là số ít (một người / một vật) → isn't.",
-     "v": "Bà tôi không già."
-    },
-    {
-     "t": "fill",
-     "q": "My shoes ___ clean. (clean: sạch)",
-     "a": [
-      "aren't"
-     ],
-     "e": "“My shoes” là số nhiều → aren't.",
-     "v": "Giày của tôi không sạch.",
-     "h": "Câu 11–20: Điền am not / isn't / aren't."
-    },
-    {
      "t": "fill",
      "q": "I ___ hungry.",
      "a": [
@@ -317,16 +193,8 @@ window.LG = {
       "'m not"
      ],
      "e": "Chủ ngữ là I → am not.",
-     "v": "Tôi không đói."
-    },
-    {
-     "t": "fill",
-     "q": "The dog ___ big.",
-     "a": [
-      "isn't"
-     ],
-     "e": "“The dog” là số ít (một người / một vật) → isn't.",
-     "v": "Con chó không to."
+     "v": "Tôi không đói.",
+     "h": "Câu 7–10: Điền am not / isn't / aren't."
     },
     {
      "t": "fill",
@@ -345,43 +213,6 @@ window.LG = {
      ],
      "e": "“It” là số ít (một người / một vật) → isn't.",
      "v": "Đó không phải bút chì của tôi."
-    },
-    {
-     "t": "fill",
-     "q": "We ___ sad. (sad: buồn)",
-     "a": [
-      "aren't"
-     ],
-     "e": "“We” là số nhiều → aren't.",
-     "v": "Chúng tôi không buồn."
-    },
-    {
-     "t": "fill",
-     "q": "My mother ___ at work. (at work: ở chỗ làm)",
-     "a": [
-      "isn't"
-     ],
-     "e": "“My mother” là số ít (một người / một vật) → isn't.",
-     "v": "Mẹ tôi không ở chỗ làm."
-    },
-    {
-     "t": "fill",
-     "q": "The windows ___ open. (window: cửa sổ)",
-     "a": [
-      "aren't"
-     ],
-     "e": "“The windows” là số nhiều → aren't.",
-     "v": "Các cửa sổ không mở."
-    },
-    {
-     "t": "fill",
-     "q": "I ___ a teacher. I am a pupil.",
-     "a": [
-      "am not",
-      "'m not"
-     ],
-     "e": "Chủ ngữ là I → am not.",
-     "v": "Tôi không phải là giáo viên. Tôi là học sinh."
     },
     {
      "t": "fill",
@@ -407,7 +238,7 @@ window.LG = {
      ],
      "e": "Đưa is lên đầu câu, trước she.",
      "v": "Cô ấy là vũ công phải không?",
-     "h": "Câu 1–10: Đổi thành câu hỏi Yes / No."
+     "h": "Câu 1–5: Đổi thành câu hỏi Yes / No."
     },
     {
      "t": "write",
@@ -417,24 +248,6 @@ window.LG = {
      ],
      "e": "Đưa are lên đầu câu, trước they.",
      "v": "Họ là bạn của bạn phải không?"
-    },
-    {
-     "t": "write",
-     "q": "It is a cat.",
-     "a": [
-      "Is it a cat?"
-     ],
-     "e": "Đưa is lên đầu câu, trước it.",
-     "v": "Đó là con mèo phải không?"
-    },
-    {
-     "t": "write",
-     "q": "You are cold. (cold: lạnh)",
-     "a": [
-      "Are you cold?"
-     ],
-     "e": "Đưa are lên đầu câu, trước you.",
-     "v": "Bạn có lạnh không?"
     },
     {
      "t": "write",
@@ -465,40 +278,13 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "We are late.",
-     "a": [
-      "Are we late?"
-     ],
-     "e": "Đưa are lên đầu câu, trước we.",
-     "v": "Chúng ta có bị muộn không?"
-    },
-    {
-     "t": "write",
-     "q": "Mai is eight.",
-     "a": [
-      "Is Mai eight?"
-     ],
-     "e": "Đưa is lên đầu câu, trước Mai.",
-     "v": "Mai tám tuổi phải không?"
-    },
-    {
-     "t": "write",
-     "q": "Your pens are blue. (blue: màu xanh dương)",
-     "a": [
-      "Are your pens blue?"
-     ],
-     "e": "Đưa are lên đầu câu, trước your pens.",
-     "v": "Những cây bút của bạn màu xanh dương phải không?"
-    },
-    {
-     "t": "write",
      "q": "Are you a pupil? (có) (pupil: học sinh)",
      "a": [
       "Yes, I am."
      ],
      "e": "Hỏi you → trả lời bằng I. Câu trả lời Yes không viết tắt.",
      "v": "– Em là học sinh à? – Vâng ạ.",
-     "h": "Câu 11–20: Trả lời ngắn theo gợi ý (có / không)."
+     "h": "Câu 6–10: Trả lời ngắn theo gợi ý (có / không)."
     },
     {
      "t": "write",
@@ -508,24 +294,6 @@ window.LG = {
      ],
      "e": "Hỏi he → trả lời he; “không” → isn't.",
      "v": "– Ông ấy là chú của bạn à? – Không phải."
-    },
-    {
-     "t": "write",
-     "q": "Is it a dog? (có)",
-     "a": [
-      "Yes, it is."
-     ],
-     "e": "Hỏi it → trả lời it. Câu trả lời Yes không viết tắt.",
-     "v": "– Đó là con chó à? – Đúng vậy."
-    },
-    {
-     "t": "write",
-     "q": "Are they at home? (không)",
-     "a": [
-      "No, they aren't."
-     ],
-     "e": "Hỏi they → trả lời they; “không” → aren't.",
-     "v": "– Họ có ở nhà không? – Không."
     },
     {
      "t": "write",
@@ -547,39 +315,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "Is the box heavy? (không) (heavy: nặng)",
-     "a": [
-      "No, it isn't."
-     ],
-     "e": "The box = it; “không” → isn't.",
-     "v": "– Cái hộp có nặng không? – Không."
-    },
-    {
-     "t": "write",
      "q": "Are Lan and Hoa friends? (có)",
      "a": [
       "Yes, they are."
      ],
      "e": "Lan and Hoa = they. Câu trả lời Yes không viết tắt.",
      "v": "– Lan và Hoa là bạn à? – Đúng vậy."
-    },
-    {
-     "t": "write",
-     "q": "Am I right? (có) (right: đúng)",
-     "a": [
-      "Yes, you are."
-     ],
-     "e": "Hỏi Am I …? → trả lời bằng you.",
-     "v": "– Tôi đúng không? – Đúng."
-    },
-    {
-     "t": "write",
-     "q": "Is your brother tall? (không)",
-     "a": [
-      "No, he isn't."
-     ],
-     "e": "Your brother = he; “không” → isn't.",
-     "v": "– Anh trai bạn có cao không? – Không."
     }
    ]
   },
@@ -596,7 +337,7 @@ window.LG = {
      ],
      "e": "Trả lời tên → hỏi What (gì).",
      "v": "– Tên bạn là gì? – Tên mình là Ben.",
-     "h": "Câu 1–10: Điền từ hỏi What, Where, Who, How old, How, What colour."
+     "h": "Câu 1–6: Điền từ hỏi What, Where, Who, How old, How, What colour."
     },
     {
      "t": "fill",
@@ -645,67 +386,13 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "___ are your parents? – They're at work. (parents: bố mẹ)",
-     "a": [
-      "Where"
-     ],
-     "e": "Trả lời nơi chốn (at work) → hỏi Where.",
-     "v": "– Bố mẹ bạn ở đâu? – Họ ở chỗ làm."
-    },
-    {
-     "t": "fill",
-     "q": "___ are they? – They're my classmates. (classmate: bạn cùng lớp)",
-     "a": [
-      "Who"
-     ],
-     "e": "Trả lời về người (my classmates) → hỏi Who.",
-     "v": "– Họ là ai? – Họ là bạn cùng lớp của mình."
-    },
-    {
-     "t": "fill",
-     "q": "___ is your grandpa? – He's seventy. (seventy: bảy mươi)",
-     "a": [
-      "How old"
-     ],
-     "e": "Trả lời tuổi (seventy) → hỏi How old.",
-     "v": "– Ông bạn bao nhiêu tuổi? – Ông bảy mươi tuổi."
-    },
-    {
-     "t": "fill",
-     "q": "___ is this? – It's a ruler. (ruler: thước kẻ)",
-     "a": [
-      "What"
-     ],
-     "e": "Trả lời đồ vật (a ruler) → hỏi What.",
-     "v": "– Đây là cái gì? – Đó là cái thước kẻ."
-    },
-    {
-     "t": "fill",
-     "q": "Where ___ my book?",
-     "a": [
-      "is"
-     ],
-     "e": "“my book” là số ít (một người / một vật) → is.",
-     "v": "Quyển sách của tôi ở đâu?",
-     "h": "Câu 11–20: Điền am / is / are."
-    },
-    {
-     "t": "fill",
      "q": "How old ___ you?",
      "a": [
       "are"
      ],
      "e": "You luôn đi với are.",
-     "v": "Bạn bao nhiêu tuổi?"
-    },
-    {
-     "t": "fill",
-     "q": "What ___ your favourite colour? (favourite: yêu thích)",
-     "a": [
-      "is"
-     ],
-     "e": "“your favourite colour” là số ít (một người / một vật) → is.",
-     "v": "Màu yêu thích của bạn là gì?"
+     "v": "Bạn bao nhiêu tuổi?",
+     "h": "Câu 7–10: Điền am / is / are."
     },
     {
      "t": "fill",
@@ -733,42 +420,6 @@ window.LG = {
      ],
      "e": "“the children” là số nhiều → are.",
      "v": "Bọn trẻ ở đâu?"
-    },
-    {
-     "t": "fill",
-     "q": "What colour ___ your shoes?",
-     "a": [
-      "are"
-     ],
-     "e": "“your shoes” là số nhiều → are.",
-     "v": "Giày của bạn màu gì?"
-    },
-    {
-     "t": "fill",
-     "q": "Who ___ your English teacher?",
-     "a": [
-      "is"
-     ],
-     "e": "“your English teacher” là số ít (một người / một vật) → is.",
-     "v": "Giáo viên tiếng Anh của bạn là ai?"
-    },
-    {
-     "t": "fill",
-     "q": "Where ___ I? (Tôi đang ở đâu?)",
-     "a": [
-      "am"
-     ],
-     "e": "Chủ ngữ là I → am.",
-     "v": "Tôi đang ở đâu?"
-    },
-    {
-     "t": "fill",
-     "q": "What ___ their names? (their: của họ)",
-     "a": [
-      "are"
-     ],
-     "e": "“their names” là số nhiều → are.",
-     "v": "Tên của họ là gì?"
     }
    ]
   },
@@ -785,16 +436,7 @@ window.LG = {
      ],
      "e": "Nói về thời tiết dùng It → is.",
      "v": "Hôm nay trời mưa.",
-     "h": "Câu 1–10: Điền am / is / are."
-    },
-    {
-     "t": "fill",
-     "q": "My uncle ___ a police officer. (police officer: cảnh sát)",
-     "a": [
-      "is"
-     ],
-     "e": "“My uncle” là số ít (một người / một vật) → is.",
-     "v": "Chú tôi là cảnh sát."
+     "h": "Câu 1–4: Điền am / is / are."
     },
     {
      "t": "fill",
@@ -807,24 +449,6 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "The children ___ in the playground. (playground: sân chơi)",
-     "a": [
-      "are"
-     ],
-     "e": "“The children” là số nhiều → are.",
-     "v": "Bọn trẻ ở sân chơi."
-    },
-    {
-     "t": "fill",
-     "q": "Anna ___ from England. (England: nước Anh)",
-     "a": [
-      "is"
-     ],
-     "e": "“Anna” là số ít (một người / một vật) → is.",
-     "v": "Anna đến từ nước Anh."
-    },
-    {
-     "t": "fill",
      "q": "The flowers ___ beautiful. (beautiful: đẹp)",
      "a": [
       "are"
@@ -834,39 +458,12 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "It ___ seven o'clock.",
-     "a": [
-      "is"
-     ],
-     "e": "Nói về giờ dùng It → is.",
-     "v": "Bây giờ là bảy giờ."
-    },
-    {
-     "t": "fill",
-     "q": "We ___ very excited. (excited: hào hứng)",
-     "a": [
-      "are"
-     ],
-     "e": "“We” là số nhiều → are.",
-     "v": "Chúng tôi rất hào hứng."
-    },
-    {
-     "t": "fill",
      "q": "My grandparents ___ from Da Nang. (grandparents: ông bà)",
      "a": [
       "are"
      ],
      "e": "“My grandparents” là số nhiều → are.",
      "v": "Ông bà tôi đến từ Đà Nẵng."
-    },
-    {
-     "t": "fill",
-     "q": "Mr Long ___ our music teacher. (music: âm nhạc)",
-     "a": [
-      "is"
-     ],
-     "e": "“Mr Long” là số ít (một người / một vật) → is.",
-     "v": "Thầy Long là giáo viên âm nhạc của chúng tôi."
     },
     {
      "t": "mcq",
@@ -882,7 +479,7 @@ window.LG = {
      "k": 0,
      "e": "A teacher (giáo viên) là nghề nghiệp.",
      "v": "Mẹ tôi là giáo viên.",
-     "h": "Câu 11–20: To be trong câu dùng để nói về gì?"
+     "h": "Câu 5–10: To be trong câu dùng để nói về gì?"
     },
     {
      "t": "mcq",
@@ -958,66 +555,6 @@ window.LG = {
      "k": 5,
      "e": "Windy (có gió) nói về thời tiết, chủ ngữ It.",
      "v": "Trời có gió."
-    },
-    {
-     "t": "mcq",
-     "q": "They are doctors.",
-     "o": [
-      "Tên, nghề nghiệp",
-      "Tính chất, cảm xúc",
-      "Tuổi",
-      "Nơi chốn (ở đâu)",
-      "Quê quán, quốc tịch",
-      "Thời tiết, giờ"
-     ],
-     "k": 0,
-     "e": "Doctors (bác sĩ) là nghề nghiệp.",
-     "v": "Họ là bác sĩ."
-    },
-    {
-     "t": "mcq",
-     "q": "The milk is cold.",
-     "o": [
-      "Tên, nghề nghiệp",
-      "Tính chất, cảm xúc",
-      "Tuổi",
-      "Nơi chốn (ở đâu)",
-      "Quê quán, quốc tịch",
-      "Thời tiết, giờ"
-     ],
-     "k": 1,
-     "e": "Cold (lạnh) là tính từ chỉ tính chất của sữa.",
-     "v": "Sữa lạnh."
-    },
-    {
-     "t": "mcq",
-     "q": "Our school is near the river. (near: gần)",
-     "o": [
-      "Tên, nghề nghiệp",
-      "Tính chất, cảm xúc",
-      "Tuổi",
-      "Nơi chốn (ở đâu)",
-      "Quê quán, quốc tịch",
-      "Thời tiết, giờ"
-     ],
-     "k": 3,
-     "e": "Near the river (gần dòng sông) là nơi chốn.",
-     "v": "Trường chúng tôi ở gần dòng sông."
-    },
-    {
-     "t": "mcq",
-     "q": "It is half past nine. (half past nine: chín giờ rưỡi)",
-     "o": [
-      "Tên, nghề nghiệp",
-      "Tính chất, cảm xúc",
-      "Tuổi",
-      "Nơi chốn (ở đâu)",
-      "Quê quán, quốc tịch",
-      "Thời tiết, giờ"
-     ],
-     "k": 5,
-     "e": "Half past nine (chín giờ rưỡi) là giờ.",
-     "v": "Bây giờ là chín giờ rưỡi."
     }
    ]
   },
@@ -1034,7 +571,7 @@ window.LG = {
      ],
      "e": "Nói về sở thích → động từ thường likes.",
      "v": "Anh trai tôi thích bóng đá.",
-     "h": "Câu 1–10: Chọn từ đúng trong ngoặc và viết vào chỗ trống."
+     "h": "Câu 1–5: Chọn từ đúng trong ngoặc và viết vào chỗ trống."
     },
     {
      "t": "fill",
@@ -1065,59 +602,12 @@ window.LG = {
     },
     {
      "t": "fill",
-     "q": "They ___ in the yard. (are / play) (yard: sân)",
-     "a": [
-      "are",
-      "play"
-     ],
-     "e": "Nói họ đang ở đâu → to be: are (câu 6 mới nói về hành động “chơi”).",
-     "v": "Họ ở ngoài sân."
-    },
-    {
-     "t": "fill",
-     "q": "They ___ in the yard. (are / play)",
-     "a": [
-      "play",
-      "are"
-     ],
-     "e": "Câu này nói về hành động “chơi” → play.",
-     "v": "Họ chơi ở ngoài sân."
-    },
-    {
-     "t": "fill",
-     "q": "The soup ___ hot. (is / has) (soup: món súp)",
-     "a": [
-      "is"
-     ],
-     "e": "Hot (nóng) là tính từ → cần to be.",
-     "v": "Món súp nóng."
-    },
-    {
-     "t": "fill",
      "q": "Lan ___ long hair. (is / has) (long hair: tóc dài)",
      "a": [
       "has"
      ],
      "e": "“có” mái tóc dài → động từ thường has.",
      "v": "Lan có mái tóc dài."
-    },
-    {
-     "t": "fill",
-     "q": "We ___ good friends. (are / like)",
-     "a": [
-      "are"
-     ],
-     "e": "Good friends là danh từ (là bạn tốt) → to be.",
-     "v": "Chúng tôi là bạn tốt."
-    },
-    {
-     "t": "fill",
-     "q": "We ___ music. (are / like)",
-     "a": [
-      "like"
-     ],
-     "e": "Nói về sở thích → động từ thường like.",
-     "v": "Chúng tôi thích âm nhạc."
     },
     {
      "t": "write",
@@ -1127,7 +617,7 @@ window.LG = {
      ],
      "e": "Happy là tính từ, thiếu to be → thêm is.",
      "v": "Cô ấy vui.",
-     "h": "Câu 11–20: Câu thừa hoặc thiếu to be. Viết lại câu đúng."
+     "h": "Câu 6–10: Câu thừa hoặc thiếu to be. Viết lại câu đúng."
     },
     {
      "t": "write",
@@ -1158,57 +648,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "My mother very kind.",
-     "a": [
-      "My mother is very kind."
-     ],
-     "e": "Kind là tính từ, thiếu to be → thêm is.",
-     "v": "Mẹ tôi rất tốt bụng."
-    },
-    {
-     "t": "write",
      "q": "We are go to school.",
      "a": [
       "We go to school."
      ],
      "e": "Go là động từ thường → bỏ are.",
      "v": "Chúng tôi đi học."
-    },
-    {
-     "t": "write",
-     "q": "The room big. (room: căn phòng)",
-     "a": [
-      "The room is big."
-     ],
-     "e": "Big là tính từ, thiếu to be → thêm is.",
-     "v": "Căn phòng to."
-    },
-    {
-     "t": "write",
-     "q": "I am love my dad.",
-     "a": [
-      "I love my dad."
-     ],
-     "e": "Love là động từ thường → bỏ am.",
-     "v": "Tôi yêu bố."
-    },
-    {
-     "t": "write",
-     "q": "Tom ten years old.",
-     "a": [
-      "Tom is ten years old."
-     ],
-     "e": "Nói tuổi cần to be → thêm is.",
-     "v": "Tom mười tuổi."
-    },
-    {
-     "t": "write",
-     "q": "It cold today.",
-     "a": [
-      "It is cold today."
-     ],
-     "e": "Nói thời tiết: It is + tính từ.",
-     "v": "Hôm nay trời lạnh."
     }
    ]
   },
@@ -1236,24 +681,6 @@ window.LG = {
      ],
      "e": "is → are. My dogs là số nhiều.",
      "v": "Những con chó của tôi nhỏ."
-    },
-    {
-     "t": "write",
-     "q": "She are my aunt.",
-     "a": [
-      "She is my aunt."
-     ],
-     "e": "are → is. She là số ít.",
-     "v": "Cô ấy là cô của tôi."
-    },
-    {
-     "t": "write",
-     "q": "Mai and I is in Class 5C.",
-     "a": [
-      "Mai and I are in Class 5C."
-     ],
-     "e": "is → are. Mai and I = we (hai người).",
-     "v": "Mai và tôi học lớp 5C."
     },
     {
      "t": "write",
@@ -1312,71 +739,6 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "I amn't sad.",
-     "a": [
-      "I am not sad."
-     ],
-     "e": "amn't → am not. Không có dạng “amn't”.",
-     "v": "Tôi không buồn."
-    },
-    {
-     "t": "write",
-     "q": "The cat are under the chair. (chair: ghế)",
-     "a": [
-      "The cat is under the chair.",
-      "The cats are under the chair."
-     ],
-     "e": "are → is. The cat là số ít.",
-     "v": "Con mèo ở dưới ghế."
-    },
-    {
-     "t": "write",
-     "q": "What colour your bag is?",
-     "a": [
-      "What colour is your bag?"
-     ],
-     "e": "your bag is → is your bag. Câu hỏi: to be đứng trước chủ ngữ.",
-     "v": "Cặp của bạn màu gì?"
-    },
-    {
-     "t": "write",
-     "q": "– Is Lan nine? – Yes, she's.",
-     "a": [
-      "Yes, she is.",
-      "– Is Lan nine? – Yes, she is."
-     ],
-     "e": "she's → she is. Trả lời “Yes” không viết tắt.",
-     "v": "– Lan chín tuổi phải không? – Đúng vậy."
-    },
-    {
-     "t": "write",
-     "q": "We is happy today.",
-     "a": [
-      "We are happy today."
-     ],
-     "e": "is → are. We là số nhiều.",
-     "v": "Hôm nay chúng tôi vui."
-    },
-    {
-     "t": "write",
-     "q": "He am a farmer.",
-     "a": [
-      "He is a farmer."
-     ],
-     "e": "am → is. He là số ít.",
-     "v": "Ông ấy là nông dân."
-    },
-    {
-     "t": "write",
-     "q": "How old you are?",
-     "a": [
-      "How old are you?"
-     ],
-     "e": "you are → are you. Câu hỏi: to be đứng trước chủ ngữ.",
-     "v": "Bạn bao nhiêu tuổi?"
-    },
-    {
-     "t": "write",
      "q": "My books isn't on the desk. (desk: bàn học)",
      "a": [
       "My books aren't on the desk.",
@@ -1384,16 +746,6 @@ window.LG = {
      ],
      "e": "isn't → aren't. My books là số nhiều.",
      "v": "Sách của tôi không ở trên bàn học."
-    },
-    {
-     "t": "write",
-     "q": "– Is it a bird? – No, it not.",
-     "a": [
-      "No, it isn't.",
-      "– Is it a bird? – No, it isn't."
-     ],
-     "e": "it not → it isn't. Câu trả lời thiếu to be.",
-     "v": "– Đó là con chim à? – Không phải."
     },
     {
      "t": "write",
@@ -1407,232 +759,9 @@ window.LG = {
    ]
   },
   {
-   "s": "Tổng hợp",
-   "t": "Luyện tập tổng hợp",
+   "s": "Viết câu",
+   "t": "Viết câu",
    "items": [
-    {
-     "t": "mcq",
-     "q": "My name ___ Lan.",
-     "o": [
-      "am",
-      "is",
-      "are",
-      "be"
-     ],
-     "k": 1,
-     "v": "Tên tôi là Lan.",
-     "e": "“My name” là số ít (một người / một vật) → is.",
-     "h": "Câu 1–10: Chọn đáp án đúng."
-    },
-    {
-     "t": "mcq",
-     "q": "We ___ in Class 4A.",
-     "o": [
-      "is",
-      "am",
-      "are",
-      "be"
-     ],
-     "k": 2,
-     "v": "Chúng tôi học lớp 4A.",
-     "e": "“We” là số nhiều → are."
-    },
-    {
-     "t": "mcq",
-     "q": "I ___ eight years old.",
-     "o": [
-      "am",
-      "is",
-      "are",
-      "have"
-     ],
-     "k": 0,
-     "v": "Tôi tám tuổi.",
-     "e": "Nói tuổi dùng to be: I → am (không dùng have)."
-    },
-    {
-     "t": "mcq",
-     "q": "– Is your brother a pupil? – Yes, he ___.",
-     "o": [
-      "isn't",
-      "are",
-      "am",
-      "is"
-     ],
-     "k": 3,
-     "v": "– Anh của bạn là học sinh à? – Đúng vậy.",
-     "e": "Hỏi he, trả lời Yes → is."
-    },
-    {
-     "t": "mcq",
-     "q": "___ old is your sister?",
-     "o": [
-      "How",
-      "What",
-      "Who",
-      "Where"
-     ],
-     "k": 0,
-     "v": "Chị của bạn bao nhiêu tuổi?",
-     "e": "Hỏi tuổi: How old + to be + chủ ngữ?"
-    },
-    {
-     "t": "mcq",
-     "q": "My shoes ___ new.",
-     "o": [
-      "aren't",
-      "isn't",
-      "am not",
-      "not"
-     ],
-     "k": 0,
-     "v": "Giày của tôi không mới.",
-     "e": "“My shoes” là số nhiều → aren't."
-    },
-    {
-     "t": "mcq",
-     "q": "___ is my pencil? – It's in your bag.",
-     "o": [
-      "What",
-      "Who",
-      "How",
-      "Where"
-     ],
-     "k": 3,
-     "v": "Bút chì của tôi đâu? – Nó ở trong cặp của bạn.",
-     "e": "Trả lời nơi chốn (in your bag) → hỏi Where."
-    },
-    {
-     "t": "mcq",
-     "q": "Lan and Hoa ___ my best friends.",
-     "o": [
-      "is",
-      "am",
-      "are",
-      "be"
-     ],
-     "k": 2,
-     "v": "Lan và Hoa là bạn thân nhất của tôi.",
-     "e": "“Lan and Hoa” là số nhiều → are."
-    },
-    {
-     "t": "mcq",
-     "q": "– Are you hungry? – No, I ___.",
-     "o": [
-      "not",
-      "'m not",
-      "aren't",
-      "isn't"
-     ],
-     "k": 1,
-     "v": "– Bạn có đói không? – Không.",
-     "e": "Trả lời No với I → I'm not."
-    },
-    {
-     "t": "mcq",
-     "q": "The weather ___ cold today. (weather: thời tiết)",
-     "o": [
-      "are",
-      "am",
-      "is",
-      "be"
-     ],
-     "k": 2,
-     "v": "Hôm nay thời tiết lạnh.",
-     "e": "“The weather” là số ít (một người / một vật) → is."
-    },
-    {
-     "t": "fill",
-     "q": "My grandma ___ seventy years old.",
-     "a": [
-      "is"
-     ],
-     "e": "“My grandma” là số ít (một người / một vật) → is.",
-     "v": "Bà tôi bảy mươi tuổi.",
-     "h": "Câu 11–20: Điền am / is / are. Câu có (not) thì viết dạng phủ định."
-    },
-    {
-     "t": "fill",
-     "q": "Ben and I ___ classmates.",
-     "a": [
-      "are"
-     ],
-     "e": "Ben and I = we (hai người) → are.",
-     "v": "Ben và tôi là bạn cùng lớp."
-    },
-    {
-     "t": "fill",
-     "q": "I ___ (not) at school today.",
-     "a": [
-      "am not",
-      "'m not"
-     ],
-     "e": "Chủ ngữ là I → am not.",
-     "v": "Hôm nay tôi không ở trường."
-    },
-    {
-     "t": "fill",
-     "q": "The pencils ___ in the box.",
-     "a": [
-      "are"
-     ],
-     "e": "“The pencils” là số nhiều → are.",
-     "v": "Những cây bút chì ở trong hộp."
-    },
-    {
-     "t": "fill",
-     "q": "It ___ (not) a cat. It's a dog.",
-     "a": [
-      "isn't"
-     ],
-     "e": "“It” là số ít (một người / một vật) → isn't.",
-     "v": "Đó không phải là con mèo. Đó là con chó."
-    },
-    {
-     "t": "fill",
-     "q": "___ your teacher kind? – Yes, she is.",
-     "a": [
-      "Is"
-     ],
-     "e": "“your teacher” là số ít (một người / một vật) → is.",
-     "v": "Cô giáo của bạn có tốt bụng không? – Có."
-    },
-    {
-     "t": "fill",
-     "q": "Where ___ my socks? (socks: tất)",
-     "a": [
-      "are"
-     ],
-     "e": "“my socks” là số nhiều → are.",
-     "v": "Tất của tôi ở đâu?"
-    },
-    {
-     "t": "fill",
-     "q": "My house ___ near the park. (park: công viên)",
-     "a": [
-      "is"
-     ],
-     "e": "“My house” là số ít (một người / một vật) → is.",
-     "v": "Nhà tôi ở gần công viên."
-    },
-    {
-     "t": "fill",
-     "q": "They ___ (not) from Ha Noi.",
-     "a": [
-      "aren't"
-     ],
-     "e": "“They” là số nhiều → aren't.",
-     "v": "Họ không đến từ Hà Nội."
-    },
-    {
-     "t": "fill",
-     "q": "How ___ your grandparents?",
-     "a": [
-      "are"
-     ],
-     "e": "“your grandparents” là số nhiều → are.",
-     "v": "Ông bà bạn có khoẻ không?"
-    },
     {
      "t": "write",
      "q": "name / my / Minh / is / .",
@@ -1641,16 +770,7 @@ window.LG = {
      ],
      "e": "Chủ ngữ My name + is + tên.",
      "v": "Tên tôi là Minh.",
-     "h": "Câu 21–25: Sắp xếp từ thành câu."
-    },
-    {
-     "t": "write",
-     "q": "are / we / tired / not / .",
-     "a": [
-      "We are not tired."
-     ],
-     "e": "We + are + not + tính từ.",
-     "v": "Chúng tôi không mệt."
+     "h": "Câu 1–3: Sắp xếp từ thành câu."
     },
     {
      "t": "write",
@@ -1672,51 +792,14 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "you / are / old / how / ?",
-     "a": [
-      "How old are you?"
-     ],
-     "e": "How old + are + you?",
-     "v": "Bạn bao nhiêu tuổi?"
-    },
-    {
-     "t": "write",
-     "q": "She is a teacher. (phủ định)",
-     "a": [
-      "She isn't a teacher."
-     ],
-     "e": "Thêm not sau is.",
-     "v": "Cô ấy không phải là giáo viên.",
-     "h": "Câu 26–30: Viết lại câu theo yêu cầu."
-    },
-    {
-     "t": "write",
-     "q": "They are in the garden. (câu hỏi Yes / No)",
-     "a": [
-      "Are they in the garden?"
-     ],
-     "e": "Đưa are lên đầu câu.",
-     "v": "Họ có ở trong vườn không?"
-    },
-    {
-     "t": "write",
-     "q": "I am eight. (bắt đầu bằng \"My cousin …\")",
-     "a": [
-      "My cousin is eight.",
-      "My cousin is eight years old."
-     ],
-     "e": "My cousin là số ít → is.",
-     "v": "Anh họ tôi tám tuổi."
-    },
-    {
-     "t": "write",
      "q": "My bag is [red]. (đặt câu hỏi cho phần gạch chân)",
      "a": [
       "What colour is your bag?",
       "What colour is my bag?"
      ],
      "e": "Red là màu → hỏi What colour; my đổi thành your.",
-     "v": "Cặp của bạn màu gì?"
+     "v": "Cặp của bạn màu gì?",
+     "h": "Câu 4–5: Viết lại câu theo yêu cầu."
     },
     {
      "t": "write",
@@ -1729,30 +812,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "Tôi là học sinh lớp 3. (pupil: học sinh; Class 3: lớp 3)",
-     "a": [
-      "I am a pupil in Class 3.",
-      "I am a Class 3 pupil.",
-      "I am in Class 3."
-     ],
-     "e": "Chủ ngữ là I → am.",
-     "h": "Câu 31–40: Dịch sang tiếng Anh."
-    },
-    {
-     "t": "write",
-     "q": "Bố tôi là bác sĩ. (father: bố; doctor: bác sĩ)",
-     "a": [
-      "My father is a doctor."
-     ],
-     "e": "“My father” là số ít (một người / một vật) → is."
-    },
-    {
-     "t": "write",
      "q": "Họ không phải là anh em. (brothers: anh em trai)",
      "a": [
       "They aren't brothers."
      ],
-     "e": "“They” là số nhiều → aren't."
+     "e": "“They” là số nhiều → aren't.",
+     "h": "Câu 6–10: Dịch sang tiếng Anh."
     },
     {
      "t": "write",
@@ -1761,14 +826,6 @@ window.LG = {
       "Are you tired?"
      ],
      "e": "You → Are đứng đầu câu hỏi; tired là tính từ."
-    },
-    {
-     "t": "write",
-     "q": "Con chó của tôi rất nhỏ. (dog: con chó; small: nhỏ)",
-     "a": [
-      "My dog is very small."
-     ],
-     "e": "“My dog” là số ít (một người / một vật) → is."
     },
     {
      "t": "write",
@@ -1797,23 +854,6 @@ window.LG = {
       "It is a sunny day today."
      ],
      "e": "Nói thời tiết: It is + tính từ."
-    },
-    {
-     "t": "write",
-     "q": "Chúng tôi đến từ Việt Nam. (be from: đến từ)",
-     "a": [
-      "We are from Viet Nam.",
-      "We come from Viet Nam."
-     ],
-     "e": "Be from = đến từ; We → are."
-    },
-    {
-     "t": "write",
-     "q": "Cô giáo tiếng Anh của tôi rất tốt bụng. (English teacher: giáo viên tiếng Anh; kind: tốt bụng)",
-     "a": [
-      "My English teacher is very kind."
-     ],
-     "e": "“My English teacher” là số ít (một người / một vật) → is."
     }
    ]
   },
@@ -1833,7 +873,7 @@ window.LG = {
      "k": 0,
      "e": "Chủ ngữ là I → am.",
      "v": "Xin chào! Tớ là Mai.",
-     "h": "Câu 1–18: Chọn đáp án đúng."
+     "h": "Câu 1–6: Chọn đáp án đúng."
     },
     {
      "t": "mcq",
@@ -1876,71 +916,6 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "My brother ___ a pupil.",
-     "o": [
-      "am",
-      "are",
-      "is",
-      "be"
-     ],
-     "k": 2,
-     "e": "“My brother” là số ít (một người / một vật) → is.",
-     "v": "Anh trai tôi là học sinh."
-    },
-    {
-     "t": "mcq",
-     "q": "___ you from Ha Noi?",
-     "o": [
-      "Are",
-      "Is",
-      "Am",
-      "Do"
-     ],
-     "k": 0,
-     "e": "You luôn đi với are.",
-     "v": "Bạn đến từ Hà Nội phải không?"
-    },
-    {
-     "t": "mcq",
-     "q": "Mai and I ___ good friends.",
-     "o": [
-      "is",
-      "am",
-      "be",
-      "are"
-     ],
-     "k": 3,
-     "e": "Mai and I = we (hai người) → are.",
-     "v": "Mai và tôi là bạn tốt."
-    },
-    {
-     "t": "mcq",
-     "q": "I ___ hungry now.",
-     "o": [
-      "isn't",
-      "am not",
-      "aren't",
-      "not"
-     ],
-     "k": 1,
-     "e": "Chủ ngữ là I → am not.",
-     "v": "Bây giờ tôi không đói."
-    },
-    {
-     "t": "mcq",
-     "q": "___ is your name? – My name is Hoa.",
-     "o": [
-      "Who",
-      "Where",
-      "What",
-      "How"
-     ],
-     "k": 2,
-     "e": "Trả lời tên → hỏi What (gì).",
-     "v": "– Tên bạn là gì? – Tên mình là Hoa."
-    },
-    {
-     "t": "mcq",
      "q": "– Is your father a doctor? – No, he ___.",
      "o": [
       "isn't",
@@ -1951,19 +926,6 @@ window.LG = {
      "k": 0,
      "e": "Trả lời No → phủ định; he → isn't.",
      "v": "– Bố bạn là bác sĩ à? – Không phải."
-    },
-    {
-     "t": "mcq",
-     "q": "How old ___ your grandparents?",
-     "o": [
-      "is",
-      "am",
-      "be",
-      "are"
-     ],
-     "k": 3,
-     "e": "“your grandparents” là số nhiều → are.",
-     "v": "Ông bà bạn bao nhiêu tuổi?"
     },
     {
      "t": "mcq",
@@ -1980,84 +942,6 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "The pens ___ in my pencil case. (pencil case: hộp bút)",
-     "o": [
-      "is",
-      "are",
-      "am",
-      "be"
-     ],
-     "k": 1,
-     "e": "“The pens” là số nhiều → are.",
-     "v": "Những cây bút ở trong hộp bút của tôi."
-    },
-    {
-     "t": "mcq",
-     "q": "– Are you nine? – Yes, I ___.",
-     "o": [
-      "am",
-      "'m",
-      "are",
-      "is"
-     ],
-     "k": 0,
-     "e": "Trả lời Yes không viết tắt → Yes, I am.",
-     "v": "– Bạn chín tuổi phải không? – Đúng vậy."
-    },
-    {
-     "t": "mcq",
-     "q": "My cat ___ black and white.",
-     "o": [
-      "is",
-      "are",
-      "am",
-      "be"
-     ],
-     "k": 0,
-     "e": "“My cat” là số ít (một người / một vật) → is.",
-     "v": "Con mèo của tôi màu đen trắng."
-    },
-    {
-     "t": "mcq",
-     "q": "I ___ ten years old.",
-     "o": [
-      "have",
-      "has",
-      "is",
-      "am"
-     ],
-     "k": 3,
-     "e": "Nói tuổi dùng to be: I → am (không dùng have).",
-     "v": "Tôi mười tuổi."
-    },
-    {
-     "t": "mcq",
-     "q": "___ are my shoes? – They're under the bed.",
-     "o": [
-      "What",
-      "Who",
-      "Where",
-      "How old"
-     ],
-     "k": 2,
-     "e": "Trả lời nơi chốn (under the bed) → hỏi Where.",
-     "v": "– Giày của tôi đâu? – Chúng ở dưới gầm giường."
-    },
-    {
-     "t": "mcq",
-     "q": "It ___ sunny today. Let's go to the park.",
-     "o": [
-      "are",
-      "is",
-      "am",
-      "be"
-     ],
-     "k": 1,
-     "e": "Nói thời tiết: It → is.",
-     "v": "Hôm nay trời nắng. Chúng ta đi công viên đi."
-    },
-    {
-     "t": "mcq",
      "q": "My [sister] [are] [a] [singer].",
      "o": [
       "sister",
@@ -2068,7 +952,7 @@ window.LG = {
      "k": 1,
      "e": "Sửa are → is (My sister là số ít).",
      "v": "Chị tôi là ca sĩ.",
-     "h": "Câu 19–22: Chọn từ gạch chân bị sai, cần sửa."
+     "h": "Câu 7–8: Chọn từ gạch chân bị sai, cần sửa."
     },
     {
      "t": "mcq",
@@ -2085,33 +969,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "My grandparents [are] [very] [kind] and they [is] funny.",
-     "o": [
-      "are",
-      "very",
-      "kind",
-      "is"
-     ],
-     "k": 3,
-     "e": "Sửa is → are (they là số nhiều).",
-     "v": "Ông bà tôi rất tốt bụng và họ vui tính."
-    },
-    {
-     "t": "mcq",
-     "q": "[How] [old] [your brother is] [now]?",
-     "o": [
-      "How",
-      "old",
-      "your brother is",
-      "now"
-     ],
-     "k": 2,
-     "e": "Sửa thành “is your brother”: câu hỏi thì to be đứng trước chủ ngữ.",
-     "v": "Bây giờ em trai bạn bao nhiêu tuổi?"
-    },
-    {
-     "t": "mcq",
-     "q": "Chỗ trống (23)",
+     "q": "Chỗ trống (9)",
      "o": [
       "am",
       "is",
@@ -2121,12 +979,12 @@ window.LG = {
      "k": 1,
      "e": "“My name” là số ít (một người / một vật) → is.",
      "v": "Tên tớ là Sophie.",
-     "h": "Câu 23–28: Đọc đoạn văn và chọn đáp án đúng cho mỗi chỗ trống.",
-     "pass": "Hello! My name (23) ___ Sophie. I (24) ___ from London. I (25) ___ ten years old. My father is a pilot (phi công) and my mother (26) ___ a nurse. My brother Jack is six. He (27) ___ tall, but he is very funny. We have a dog. His name is Max. Max (28) ___ big and brown."
+     "h": "Câu 9–14: Đọc đoạn văn và chọn đáp án đúng cho mỗi chỗ trống.",
+     "pass": "Hello! My name (9) ___ Sophie. I (10) ___ from London. I (11) ___ ten years old. My father is a pilot (phi công) and my mother (12) ___ a nurse. My brother Jack is six. He (13) ___ tall, but he is very funny. We have a dog. His name is Max. Max (14) ___ big and brown."
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (24)",
+     "q": "Chỗ trống (10)",
      "o": [
       "am",
       "are",
@@ -2139,7 +997,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (25)",
+     "q": "Chỗ trống (11)",
      "o": [
       "have",
       "is",
@@ -2152,7 +1010,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (26)",
+     "q": "Chỗ trống (12)",
      "o": [
       "are",
       "is",
@@ -2165,7 +1023,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (27)",
+     "q": "Chỗ trống (13)",
      "o": [
       "aren't",
       "am not",
@@ -2178,7 +1036,7 @@ window.LG = {
     },
     {
      "t": "mcq",
-     "q": "Chỗ trống (28)",
+     "q": "Chỗ trống (14)",
      "o": [
       "are",
       "am",
@@ -2190,79 +1048,6 @@ window.LG = {
      "v": "Max to và có màu nâu."
     },
     {
-     "t": "fill",
-     "q": "My aunt ___ (be) a cook. (cook: đầu bếp)",
-     "a": [
-      "is"
-     ],
-     "e": "“My aunt” là số ít (một người / một vật) → is.",
-     "v": "Cô tôi là đầu bếp.",
-     "h": "Câu 29–36: Điền dạng đúng của to be trong ngoặc."
-    },
-    {
-     "t": "fill",
-     "q": "___ (be) you ready? – Yes, I am. (ready: sẵn sàng)",
-     "a": [
-      "Are"
-     ],
-     "e": "You luôn đi với are.",
-     "v": "– Bạn sẵn sàng chưa? – Rồi."
-    },
-    {
-     "t": "fill",
-     "q": "The children ___ (not be) in the classroom.",
-     "a": [
-      "aren't"
-     ],
-     "e": "“The children” là số nhiều → aren't.",
-     "v": "Bọn trẻ không ở trong lớp học."
-    },
-    {
-     "t": "fill",
-     "q": "I ___ (be) from Can Tho.",
-     "a": [
-      "am"
-     ],
-     "e": "Chủ ngữ là I → am.",
-     "v": "Tôi đến từ Cần Thơ."
-    },
-    {
-     "t": "fill",
-     "q": "Where ___ (be) your school?",
-     "a": [
-      "is"
-     ],
-     "e": "“your school” là số ít (một người / một vật) → is.",
-     "v": "Trường của bạn ở đâu?"
-    },
-    {
-     "t": "fill",
-     "q": "My friends ___ (be) very nice.",
-     "a": [
-      "are"
-     ],
-     "e": "“My friends” là số nhiều → are.",
-     "v": "Các bạn của tôi rất tốt."
-    },
-    {
-     "t": "fill",
-     "q": "It ___ (not be) cold today.",
-     "a": [
-      "isn't"
-     ],
-     "e": "“It” là số ít (một người / một vật) → isn't.",
-     "v": "Hôm nay trời không lạnh."
-    },
-    {
-     "t": "fill",
-     "q": "How old ___ (be) your brother?",
-     "a": [
-      "is"
-     ],
-     "e": "“your brother” là số ít (một người / một vật) → is.",
-     "v": "Anh trai bạn bao nhiêu tuổi?"
-    },
-    {
      "t": "write",
      "q": "you / are / where / from / ?",
      "a": [
@@ -2270,34 +1055,7 @@ window.LG = {
      ],
      "e": "Where + are + you + from?",
      "v": "Bạn đến từ đâu?",
-     "h": "Câu 37–42: Sắp xếp / viết lại câu theo yêu cầu."
-    },
-    {
-     "t": "write",
-     "q": "He is a farmer. (phủ định)",
-     "a": [
-      "He isn't a farmer."
-     ],
-     "e": "Thêm not sau is.",
-     "v": "Ông ấy không phải là nông dân."
-    },
-    {
-     "t": "write",
-     "q": "They are at the zoo. (câu hỏi Yes / No)",
-     "a": [
-      "Are they at the zoo?"
-     ],
-     "e": "Đưa are lên đầu câu.",
-     "v": "Họ có ở sở thú không?"
-    },
-    {
-     "t": "write",
-     "q": "I am happy. (bắt đầu bằng \"We …\")",
-     "a": [
-      "We are happy."
-     ],
-     "e": "We → are.",
-     "v": "Chúng tôi vui."
+     "h": "Câu 15–16: Sắp xếp / viết lại câu theo yêu cầu."
     },
     {
      "t": "write",
@@ -2311,37 +1069,12 @@ window.LG = {
     },
     {
      "t": "write",
-     "q": "Lan is [eight] years old. (đặt câu hỏi cho phần gạch chân)",
-     "a": [
-      "How old is Lan?"
-     ],
-     "e": "Eight years old là tuổi → hỏi How old.",
-     "v": "Lan bao nhiêu tuổi?"
-    },
-    {
-     "t": "write",
-     "q": "Tôi là học sinh. (pupil: học sinh)",
-     "a": [
-      "I am a pupil."
-     ],
-     "e": "Chủ ngữ là I → am.",
-     "h": "Câu 43–46: Dịch sang tiếng Anh."
-    },
-    {
-     "t": "write",
      "q": "Mẹ của bạn có phải là giáo viên không? (mother: mẹ; teacher: giáo viên)",
      "a": [
       "Is your mother a teacher?"
      ],
-     "e": "Your mother là số ít → Is đứng đầu câu."
-    },
-    {
-     "t": "write",
-     "q": "Những con mèo của tôi không ở trong nhà. (cat: con mèo; in the house: trong nhà)",
-     "a": [
-      "My cats aren't in the house."
-     ],
-     "e": "My cats là số nhiều → aren't."
+     "e": "Your mother là số ít → Is đứng đầu câu.",
+     "h": "Câu 17–18: Dịch sang tiếng Anh."
     },
     {
      "t": "write",

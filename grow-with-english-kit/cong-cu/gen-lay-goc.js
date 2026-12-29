@@ -56,8 +56,12 @@ for(const id of IDS){
   const parts = C.parts(d, pick).map(p => {
     const lines = p.giai.trim().split('\n'); const items = p.items;
     if(lines.length !== items.length) throw Error(id + ' · ' + p.s + ': ' + items.length + ' câu nhưng ' + lines.length + ' lời giải');
-    const out = items.map((it, i) => giai(it, lines[i]));
-    Object.entries(p.nhom || {}).forEach(([i, h]) => { out[i - 1].h = h; }); Object.entries(p.doan || {}).forEach(([i, h]) => { out[i - 1].pass = h; });
+    /* p.lay = số thứ tự câu được giữ (theo danh sách đầy đủ); tiêu đề nhóm và số chỗ trống tự đánh lại */
+    const lay = p.lay || items.map((_, i) => i + 1), out = lay.map(n => giai(items[n - 1], lines[n - 1])), moi = n => lay.indexOf(+n) + 1;
+    const G = Object.keys(p.nhom || {}).map(Number);
+    G.forEach((g, gi) => { const c = lay.filter(n => n >= g && n < (G[gi + 1] || 1e9)).map(moi); if(c.length) out[c[0] - 1].h = (G.length > 1 ? 'Câu ' + c[0] + (c.length > 1 ? '–' + c[c.length - 1] : '') + ': ' : '') + p.nhom[g].replace(/^Câu [\d–]+: /, ''); });
+    Object.entries(p.doan || {}).forEach(([i, h]) => { out[moi(i) - 1].pass = h.replace(/\((\d+)\) ___/g, (m, n) => { if(!moi(n)) throw Error('thiếu chỗ trống ' + n); return '(' + moi(n) + ') ___'; }); });
+    out.forEach((it, i) => { it.q = it.q.replace(/^Chỗ trống \(\d+\)/, 'Chỗ trống (' + (i + 1) + ')'); });
     out.forEach((it, i) => { if(!it.e || !it.v && it.t !== 'fill' && !/Chỗ trống/.test(it.q) || it.t === 'fill' && it.q.split('___').length !== 2 || it.t === 'mcq' && !(it.o.length >= 4 && it.k >= 0)) console.log('XEM LẠI', p.s, i + 1, JSON.stringify(it)); });
     out.forEach(it => { if(it.v && it.t === 'write' && /[à-ỹđ]/i.test(it.q.split('(')[0])) delete it.v; }); // câu dịch Việt → Anh: không lặp lại câu tiếng Việt
     return {s:p.s, t:p.t, th:p.th, items:out};
@@ -76,8 +80,8 @@ for(const id of IDS){
 <section class="card" id="main"></section>
 </div>
 <script src="../../config.js"></script>
-<script src="data.js?v=1"></script>
-<script src="../app.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="../app.js?v=2"></script>
 </body></html>
 `);
   console.log(id, tot, 'câu:', parts.map(p => p.s + ' ' + p.items.length).join(' · '));
