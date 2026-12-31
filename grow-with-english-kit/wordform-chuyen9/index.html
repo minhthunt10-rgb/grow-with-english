@@ -142,6 +142,11 @@ html body .banner .hotbox a.hot:hover{text-decoration:underline}
 <script src="data-13.js"></script>
 <script src="data-14.js"></script>
 <script src="data-15.js"></script>
+<script src="data-16.js"></script>
+<script src="data-17.js"></script>
+<script src="data-18.js"></script>
+<script src="data-19.js"></script>
+<script src="data-20.js"></script>
 <script src="kiem-tra-data.js"></script>
 <script>
 var SHEET_URL = window.GWE_SHEET_URL || '';
@@ -217,11 +222,12 @@ function qHtml(i){
   }
   return h + '</div>';
 }
-/* câu B có nghĩa gần nhau trong cùng phần → gợi ý chữ cái đầu để HS phân biệt (số câu trong kho, 1–900) */
+/* câu B có nghĩa gần nhau trong cùng phần → gợi ý chữ cái đầu để HS phân biệt (số câu trong kho, 1–1200) */
 var BHINT = [42,43, 67,68,69,73,74,77,78, 170,172,173, 197,202,203,205, 211,212,215,232, 247,248,249, 271,275,276,296,297,
   302,303,307,309,310,311,312, 338,339,348, 396,407,413,414,416, 423,424,427, 452,458,467,474,475,476, 483,484,492,496, 538,539, 545,548, 581,582,
   691,692,694,695,697,701,702,715,716,718, 722,725,738,739,744,747, 777,780, 784,785,786,788,802,804,806,807,808,
-  816,823,828,829,830,831,832, 850,852,865,866, 873,877,878,879,882,885,886,889,892];
+  816,823,828,829,830,831,832, 850,852,865,866, 873,877,878,879,882,885,886,889,892,
+  908,910,914,918,922,925,928,930,939,941,942,945,946,953,971,972,974,977,989,990,1000,1004,1006,1010,1014,1030,1031,1033,1034,1035,1036,1039,1076,1077,1092,1097,1098,1109,1113,1115,1121,1122,1123,1124,1125,1127,1131,1132,1133,1135,1136,1144,1145,1146,1147,1148,1149,1162,1163,1168,1169,1170,1184,1187];
 function bHtml(i, n){
   var q = WF[i], got = S.b[i] || '', show = S.done, right = show && isRightB(i, got);
   var h = '<div class="q"><p class="qs vq"><span class="qn">' + n + '</span><span class="tag">' + esc(q[3]) + '</span><span class="mean">' + esc(q[4]) + (BHINT.indexOf(i + 1) >= 0 ? ' <span class="hint">(chữ đầu: ' + esc(q[1][0].charAt(0)) + ')</span>' : '') + ':</span>'
